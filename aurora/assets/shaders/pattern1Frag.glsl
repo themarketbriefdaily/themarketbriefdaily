@@ -1,0 +1,2 @@
+#define GLSLIFY 1
+uniform sampler2D uNoiseTex;uniform float uNoise;uniform float uContour;uniform float uTheme;uniform int uPatternType;varying vec2 vUv;float random(vec2 p){return fract(sin(dot(p.xy,vec2(12.9898,78.233)))*43758.5453);}void main(void){vec3 o=vec3(0.0);vec2 uv=vUv;vec4 noise=texture2D(uNoiseTex,uv*1.0);o.x+=smoothstep(0.5,1.0,noise.x);o.y+=smoothstep(0.2,1.0,noise.y);o.z+=smoothstep(0.0,1.0,noise.z);o.xyz*=vec3(0.3,0.4,0.6)*2.0;gl_FragColor=vec4(o,1.0);}

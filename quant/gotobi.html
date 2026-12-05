@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gotobi USD/JPY | Karlo Weeks</title>
+<meta name="description" content="A paper-trading test of a USD/JPY calendar effect around the Tokyo fixing, with rules and review points fixed before the first trade.">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://themarketbriefdaily.com/quant/gotobi.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gotobi USD/JPY | Karlo Weeks">
+<meta property="og:description" content="A paper-trading test of a USD/JPY calendar effect around the Tokyo fixing, with rules and review points fixed before the first trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;850&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tbp-theme.css">
+<link rel="stylesheet" href="/assets/tbp-premium.css">
+<link rel="stylesheet" href="/assets/site-shell.css?v=aurora-integration-1"><script src="/assets/site-shell.js?v=aurora-integration-1" defer></script>
+<link rel="stylesheet" href="/assets/site-transitions.css?v=2"><script src="/assets/site-transitions.js?v=2"></script>
+<link rel="stylesheet" href="/assets/site-loader.css?v=5"><script src="/assets/site-loader.js?v=5"></script>
+<link rel="stylesheet" href="/assets/v2.css?v=1">
+
+</head>
+<body class="tbp mbd-shell mbd-shell-flow">
+<!-- MBD:SITE-LOADER -->
+<div id="mbd-loader"><canvas aria-hidden="true"></canvas><div class="mbd-intro-shade" aria-hidden="true"></div><div class="mbd-intro-meta" aria-hidden="true"><span class="mbd-intro-mark">MB</span><span>INDEPENDENT RESEARCH / LONDON</span></div><div class="mbd-intro-centre" aria-hidden="true"><span class="mbd-intro-title" data-loader-name>THE MARKET BRIEF DAILY</span><span class="mbd-intro-caption">MARKETS · RESEARCH · PERSPECTIVE</span></div><div class="mbd-intro-footer"><span aria-hidden="true">THE MARKET BRIEF DAILY / KARLO WEEKS</span><button type="button" aria-label="Skip loading introduction">Enter site ↗</button></div></div>
+<!-- /MBD:SITE-LOADER -->
+<!-- MBD:SITE-HEADER -->
+<header class="mbd-site-header" id="header"><div class="mbd-header-inner"><a class="mbd-brand" href="/" aria-label="The Market Brief Daily — Home"><img src="/assets/mbd-monogram.svg" alt="" width="28" height="28"><span>The Market Brief Daily</span></a><nav class="mbd-primary-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/research.html" class="is-active" aria-current="page">Research</a><a href="/education.html">Education</a><a href="/about.html">About</a></nav><a class="mbd-substack" href="/education.html#newsletter">Subscribe</a><button type="button" class="mbd-menu-toggle" aria-label="Open site menu" aria-controls="mbd-mobile-navigation" aria-expanded="false"><span aria-hidden="true">☰</span><span>Menu</span></button></div></header><div id="mbd-mobile-navigation" class="mbd-mobile-nav" hidden><nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/research.html" class="is-active" aria-current="page">Research</a><a href="/education.html">Education</a><a href="/about.html">About</a><a class="mbd-mobile-substack" href="/education.html#newsletter">Subscribe</a></nav></div>
+<!-- /MBD:SITE-HEADER -->
+<main id="main" class="v2">
+
+<section class="hero first" style="padding-bottom:clamp(36px,5vw,64px)">
+ <div class="wrap">
+  <p style="margin-bottom:18px"><a href="/research.html#strategies" class="small" style="text-underline-offset:4px">Research / Systematic strategies</a></p>
+  <h1>Gotobi USD/JPY</h1>
+  <p class="lede" style="margin-top:22px">A short, rules-based test of a calendar effect around the Tokyo fixing. Paper trading only, with the rules and review points fixed before the first trade.</p>
+  <div style="margin-top:26px"><span class="chip paper">Paper</span> <span class="small" style="margin-left:10px">First trade Wednesday 25 November 2026. No results yet.</span></div>
+ </div>
+</section>
+
+<section class="first" style="border-top:1px solid var(--v2-line)">
+ <div class="wrap split">
+  <div class="side"><h2>The rule</h2><p>Gotobi days are the 5th, 10th, 15th, 20th, 25th and 30th of the month. When one falls on a weekend or Japanese holiday, it moves to the previous business day.</p></div>
+  <dl class="facts">
+   <dt>Direction</dt><dd>Short USD/JPY</dd>
+   <dt>Entry</dt><dd>09:55 Tokyo time (00:55 UTC)</dd>
+   <dt>Stop</dt><dd>12 pips above the entry</dd>
+   <dt>Exit</dt><dd>10:30 Tokyo time (01:30 UTC), if the stop has not been hit</dd>
+   <dt>Prices</dt><dd>One-minute indicative mid prices, so the test ignores the real bid-offer spread</dd>
+   <dt>Costs</dt><dd>An assumed 1.3 pips per round trip. This is an assumption, not a measured spread.</dd>
+   <dt>Source</dt><dd>A community post and Itto &amp; Yamada (2017), as described in a video. I have not verified the original claims independently.</dd>
+  </dl>
+ </div>
+</section>
+
+<section>
+ <div class="wrap split">
+  <div class="side"><h2>How it will be judged</h2><p>Review points are set in advance, so the rules cannot drift after seeing results.</p></div>
+  <div>
+   <ul class="list">
+    <li><div class="item"><span class="meta">After 2 trades</span><h3>Mechanics</h3><p>Entry, stop and exit happen at the right times, and the position size matches the rule.</p></div></li>
+    <li><div class="item"><span class="meta">After 30 trades</span><h3>Cost and streak check</h3><p>Is the real all-in cost close to the assumed 1.3 pips? Do winning streaks still predict anything?</p></div></li>
+    <li><div class="item"><span class="meta">After about 70 trades</span><h3>Full review</h3><p>Enough trades to judge whether any edge survives costs. Results will be published here after the 30-trade check.</p></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap split">
+  <div class="side"><h2>Next trade days</h2><p>Dates are calculated from the rule above. Japanese holidays for 2027 are not yet verified.</p></div>
+  <div>
+   <div class="dates"><span>Wed 25 Nov</span><span>Mon 30 Nov</span><span>Fri 4 Dec</span><span>Thu 10 Dec</span><span>Tue 15 Dec</span><span>Fri 18 Dec</span><span>Fri 25 Dec</span><span>Wed 30 Dec</span></div>
+   <p class="note" style="margin-top:32px"><strong>Paper only.</strong> No broker, no orders and no account access are involved. This is educational research, not investment advice.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+<!-- MBD:SITE-FOOTER -->
+<footer class="mbd-site-footer" role="contentinfo"><div class="mbd-footer-inner"><div class="mbd-footer-top"><div><a href="/" class="mbd-footer-brand">The Market<br>Brief Daily.</a><p>Independent research and finance education.<br>A portfolio by Karlo Weeks.</p></div><div><h2>Explore</h2><nav class="mbd-footer-primary" aria-label="Footer navigation"><a href="/">Home</a><a href="/research.html">Research</a><a href="/education.html">Education</a><a href="/about.html">About</a></nav></div><div><h2>Resources &amp; contact</h2><nav class="mbd-footer-resources" aria-label="Resources"><a href="/?view=static">Site index</a><a href="/methodology.html">Methodology</a><a href="/glossary.html">Glossary</a><a href="/contact.html">Contact</a><a href="/disclaimer.html">Disclaimer</a><a href="/disclaimer.html#privacy">Privacy</a><a href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener noreferrer">Substack ↗</a></nav></div></div><div class="mbd-footer-bottom"><span>© 2026 The Market Brief Daily. Educational research only; not investment advice. No client capital managed.</span><a href="/disclaimer.html">Full disclaimer</a></div></div></footer>
+<!-- /MBD:SITE-FOOTER -->
+<script src="/assets/tbp.js" defer></script>
+
+</body>
+</html>
