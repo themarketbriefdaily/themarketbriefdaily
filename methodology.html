@@ -1,298 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Methodology, The Market Brief Daily</title>
-  <meta name="description" content="How we build model portfolios, what data sources we use, and our analytical framework. Read the methodology before drawing conclusions." />
-  <meta name="theme-color" content="#faf9f6" />
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;850&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/tbp-theme.css" />
-  <link rel="stylesheet" href="/assets/tbp-premium.css" />
-  <style>
-    .method-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .method-block {
-      display: grid;
-      grid-template-columns: 120px minmax(0, 1fr);
-      gap: clamp(20px, 3vw, 56px);
-      padding: 36px 0;
-      border-top: 1px solid var(--tbp-line);
-    }
-    .method-block:last-child { border-bottom: 1px solid var(--tbp-line); }
-    @media (max-width: 720px) {
-      .method-block { grid-template-columns: 1fr; gap: 14px; }
-    }
-    .method-num {
-      font-family: 'Inter Tight', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: -.01em;
-      color: var(--tbp-muted);
-    }
-    .method-content h3 {
-      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
-      font-weight: 800;
-      letter-spacing: -.02em;
-      margin: 0 0 16px;
-    }
-    .method-content p {
-      font-size: 1rem; line-height: 1.7;
-      color: var(--tbp-ink-2);
-      margin: 0 0 14px;
-      max-width: 70ch;
-    }
-    .method-content ul {
-      list-style: none; padding: 0; margin: 14px 0 0;
-      max-width: 70ch;
-    }
-    .method-content li {
-      font-size: 14.5px;
-      color: var(--tbp-ink-2);
-      line-height: 1.65;
-      padding: 10px 0 10px 22px;
-      position: relative;
-      border-bottom: 1px solid var(--tbp-line-soft);
-    }
-    .method-content li:last-child { border-bottom: 0; }
-    .method-content li::before {
-      content: "→";
-      position: absolute;
-      left: 0; top: 10px;
-      color: var(--tbp-muted);
-    }
-    .method-content strong { color: var(--tbp-ink); font-weight: 700; }
-    .method-content code {
-      font-family: ui-monospace, Menlo, monospace;
-      font-size: 13px;
-      background: var(--tbp-bg-alt);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .method-content a { color: var(--tbp-ink); border-bottom: 1px solid var(--tbp-ink); padding-bottom: 1px; }
-    .method-content a:hover { color: var(--tbp-blue); border-color: var(--tbp-blue); }
-    .method-meta {
-      font-size: 11px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--tbp-muted);
-      margin-bottom: 8px;
-    }
-  </style>
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology | The Market Brief Daily</title>
+<meta name="description" content="How each piece of research is built and tested: the seven-step pipeline, stage labels, worked examples, a scorecard of every test, and what the tests cannot show.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=1">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://themarketbriefdaily.com/methodology.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Methodology | The Market Brief Daily"><meta property="og:description" content="How each piece of research is built and tested: the seven-step pipeline, stage labels, worked examples, a scorecard of every test, and what the tests cannot show."><meta property="og:url" content="https://themarketbriefdaily.com/methodology.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html" aria-current="page">Methodology</a><a href="/education.html">Education</a><a href="/about.html">About</a><a class="ac" href="#institutional">Request access</a></nav>
+</div></header>
 
-<body class="tbp">
-  <header class="tbp-header" role="banner">
-    <div class="tbp-container tbp-header-inner">
-      <a class="tbp-brand" href="/" aria-label="The Market Brief Daily">
-        <span class="mark">M</span>
-        <span>The Market Brief Daily</span>
-      </a>
-                              <nav class="tbp-nav" aria-label="Primary">
-        <a class="is-active" href="/">Home</a>
-        <a href="/investments.html">Model Portfolios</a>
-        <a href="/posts.html">Research</a>
-        
-        <a href="/quant/">Quant</a>
-        <a href="/education.html">Education</a>
-        <a href="/about.html">About</a>
-      </nav>
-      <a class="tbp-cta-mini" href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">
-        Subscribe <span class="arrow">↗</span>
-      </a>
-      <button class="tbp-burger" aria-label="Open menu"><span></span></button>
-    </div>
-  </header>
-          <div class="tbp-mobile-menu" role="navigation" aria-label="Mobile">
-    <a href="/">Home</a>
-    <a href="/investments.html">Model Portfolios</a>
-    <a href="/posts.html">Research</a>
-    
-        <a href="/quant/">Quant</a>
-    <a href="/education.html">Education</a>
-    <a href="/about.html">About</a>
-    <a href="/subscription.html">Subscribe ↗</a>
-  </div>
+<main id="main">
+<div class="phead"><img src="/assets/images/library-research.jpg" alt="A research library">
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / Methodology</div><h1>How we test</h1><p>How an idea becomes a published result, which tests it has to pass, and where the tests fall short. Read this before relying on any figure on the site.</p></div></div>
+<div class="sec"><div class="wrap page">
+<nav class="toc" aria-label="On this page"><a href="#questions">Five questions</a><a href="#pipeline">The pipeline</a><a href="#stages">Stage labels</a><a href="#audit">Example: v5c audit</a><a href="#placebo">Example: placebo test</a><a href="#scorecard">Scorecard</a><a href="#costs">Costs</a><a href="#glossary">The tests explained</a><a href="#checklist">Checklist</a><a href="#limits">What tests cannot show</a><a href="#independence">Independence</a></nav>
+<div>
+<style>
+.lim{list-style:none;margin-top:18px;border-top:2px solid var(--ink)}.lim li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--ink2);max-width:78ch}.lim b{color:var(--ink);font-weight:600}
+.stg{display:grid;border-top:2px solid var(--ink);margin-top:20px}.stg>div{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--hair)}.stg b{display:flex;gap:10px;align-items:center}.stg i{width:9px;height:9px;background:var(--c)}.stg p{color:var(--ink2);max-width:70ch}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;border-top:2px solid var(--ink);border-left:1px solid var(--hair)}.pipe>div{padding:18px 18px 20px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);position:relative}
+.pipe .n{font:600 13px var(--sans);color:var(--brass);display:block;margin-bottom:6px}.pipe h3{font-size:17px;font-weight:600;margin:0 0 6px}.pipe p{font-size:14.5px;color:var(--ink2)}.pipe .g{display:block;margin-top:10px;font-size:13px;color:var(--ink);border-top:1px dashed var(--hair);padding-top:8px}.pipe .g b{color:#0E6B4A}
+.q5{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink);margin-top:20px}.q5>div{padding:16px 16px 16px 0}.q5>div+div{padding-left:16px;border-left:1px solid var(--hair)}.q5 b{display:block;font-size:16px;margin-bottom:4px}.q5 span{font-size:14px;color:var(--ink2)}
+table.t.l td,table.t.l th{text-align:left;vertical-align:top}.v{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border:1px solid;white-space:nowrap}.v.p{color:#0E6B4A;border-color:#0E6B4A}.v.w{color:#8A5A00;border-color:#C28A2C;background:#FBF3E1}.v.f{color:#9A3B2E;border-color:#9A3B2E}.v.n{color:#5B6B65;border-color:#9AA8A3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}details.gl{border-bottom:1px solid var(--hair)}details.gl summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}details.gl summary::after{content:"+";color:var(--brass);font-size:20px;line-height:1}details.gl[open] summary::after{content:"\2212"}details.gl dl{padding:0 0 16px;display:grid;grid-template-columns:130px 1fr;gap:6px 20px;color:var(--ink2);font-size:15px;max-width:78ch}details.gl dt{color:var(--ink);font-weight:600}.glw{border-top:2px solid var(--ink);margin-top:20px}
+.chk{list-style:none;margin-top:18px;columns:2;column-gap:40px}.chk li{padding:0 0 12px 30px;position:relative;break-inside:avoid;color:var(--ink2);font-size:15.5px}.chk li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border:2px solid #118A5E}.chk li::after{content:"";position:absolute;left:4px;top:6px;width:6px;height:3px;border-left:2px solid #118A5E;border-bottom:2px solid #118A5E;transform:rotate(-45deg)}
+@media(max-width:900px){.pipe{grid-template-columns:1fr 1fr}.q5{grid-template-columns:1fr 1fr}.q5>div{padding:14px 0!important;border-left:0!important;border-bottom:1px solid var(--hair)}.two{grid-template-columns:1fr}.chk{columns:1}}
+@media(max-width:700px){.stg>div{grid-template-columns:1fr;gap:4px}.pipe{grid-template-columns:1fr}details.gl dl{grid-template-columns:1fr}}</style>
+<div class="blk" id="questions"><h2>Five questions every result has to answer</h2><p class="lead">Each strategy page is organised around these. If a question can't be answered, the page says so.</p>
+<div class="q5"><div><b>Could it be luck?</b><span>Significance tests and placebo runs.</span></div><div><b>Is it real money?</b><span>One-day delay and costs charged on every trade.</span></div><div><b>Does it need exact settings?</b><span>Every neighbouring setting is run.</span></div><div><b>Is one period carrying it?</b><span>Leave-one-year-out and split-sample.</span></div><div><b>Is it still working?</b><span>Rolling windows and paper trading.</span></div></div></div>
 
+<div class="blk" id="pipeline"><h2>From idea to published</h2><p class="lead">Work moves through seven steps. A strategy that fails a gate stays unpublished, or is published as retired with the reason.</p>
+<div class="pipe">
+<div><span class="n">1</span><h3>Write the rules</h3><p>Entry, exit, sizing and costs are written down before any result is seen.</p><span class="g"><b>Gate:</b> rules and source are stated</span></div>
+<div><span class="n">2</span><h3>Build the backtest</h3><p>Signals are traded the next day, never the day they are computed.</p><span class="g"><b>Gate:</b> look-ahead audit</span></div>
+<div><span class="n">3</span><h3>Charge the costs</h3><p>Spreads, fees and financing on every trade, with a cost range shown.</p><span class="g"><b>Gate:</b> edge survives realistic costs</span></div>
+<div><span class="n">4</span><h3>Test significance</h3><p>Is the result bigger than chance, allowing for correlation?</p><span class="g"><b>Gate:</b> t-statistics and baselines</span></div>
+<div><span class="n">5</span><h3>Try to break it</h3><p>Move the settings, drop each year, shift the dates, raise the costs.</p><span class="g"><b>Gate:</b> no single setting or year carries it</span></div>
+<div><span class="n">6</span><h3>Run it forward</h3><p>Paper trade or demo trade on live prices, with review points fixed in advance.</p><span class="g"><b>Gate:</b> reviews at 2, 30 and 70 trades</span></div>
+<div><span class="n">7</span><h3>Publish and revisit</h3><p>Results, failures and limits go on the page together, and are updated.</p><span class="g"><b>Gate:</b> corrections are marked, never silent</span></div>
+<div><span class="n">&#10003;</span><h3>Retire if it fails</h3><p>Failed work stays up, labelled retired, with what went wrong.</p><span class="g"><b>Example:</b> VP-MACD, retired November 2026</span></div>
+</div></div>
 
+<div class="blk" id="stages"><h2>What the stage labels mean</h2><p class="lead">Every piece of research carries one label, so you can tell at a glance how far it has been tested.</p>
+<div class="stg">
+<div><b style="--c:#8A9893"><i></i>Modelled</b><p>A valuation or deal model built from stated assumptions. Checked for arithmetic, not tested against outcomes. Examples: Project Harbour, Unilever, Shell.</p></div>
+<div><b style="--c:var(--line)"><i></i>Backtested</b><p>Rules fixed in code, run on historical data with costs and a signal delay, then put through the tests below. Example: v5c.</p></div>
+<div><b style="--c:var(--brass)"><i></i>Paper traded</b><p>Run forward on live prices in a simulated book, with review points written down before the first trade. Example: Gotobi USD/JPY.</p></div>
+<div><b style="--c:var(--ink)"><i></i>Reviewed or retired</b><p>Looked at again after a period live, or stopped. Retired work stays published, with the reason it stopped.</p></div>
+<div><b style="--c:#6F8FA6"><i></i>Simulated or research</b><p>Academic or exploratory work, or portfolios whose returns are simulated and do not reflect a live account.</p></div>
+</div></div>
 
-  <section class="tbp-hero">
-    <div class="tbp-container">
-      <div data-tbp-reveal>
-        <div class="tbp-eyebrow" style="margin-bottom: 36px;">Methodology</div>
-        <h1 class="tbp-h1" style="max-width: 18ch;">
-          How the model portfolios are <em>constructed.</em>
-        </h1>
-        <p class="tbp-lead" style="margin-top: 28px;">
-          Everything published here is documented openly. Below is how each fund is built,
-          what benchmarks it's compared to, and where the data comes from.
-          Read this before drawing conclusions from any return figure on this site.
-        </p>
-      </div>
-    </div>
-  </section>
+<div class="blk" id="audit"><h2>A worked example: auditing v5c</h2><p class="lead">When I audited v5c, some weights had used same-day information and no trading costs were charged. Fixing both cost it performance, and the published figures are the corrected ones.</p>
+<div class="chart" id="ch-audit"><h3>Sharpe ratio after each fix</h3><div class="csub">v5c, 2008 to June 2026, in sterling. Hover for the annual return at each step.</div></div>
+<div class="two"><div><h3 style="font-size:17px;margin:0 0 6px">The look-ahead fix</h3><p style="color:var(--ink2)">Weights set at a month end or by the daily de-risk rule used that same day's prices. A one-day lag means a signal can only be traded after it exists. This took the Sharpe ratio from 1.06 to 1.01.</p></div><div><h3 style="font-size:17px;margin:0 0 6px">The cost fix</h3><p style="color:var(--ink2)">The strategy turns over about 4.9 times its value a year, mostly in a 3x ETF. Charging trading costs of about 0.6% a year took the Sharpe ratio to 0.98 and the annual return from 21.5% to 20.8%.</p></div></div></div>
 
-  <!-- RESEARCH BANNER -->
-  <figure style="margin:0; max-height:340px; overflow:hidden; border-top:1px solid var(--tbp-line); border-bottom:1px solid var(--tbp-line);">
-    <img src="/assets/images/library-research.jpg" alt="Research library and documented analytical workspace" loading="lazy" style="display:block; width:100%; height:340px; object-fit:cover; object-position:center 45%;" />
-  </figure>
+<div class="blk" id="placebo"><h2>A worked example: the placebo test</h2><p class="lead">Gotobi averages +1.65 pips a trade. Is that the payment-day calendar, or would any 554 days do? I ran the same trade on 10,000 random calendars of 554 ordinary business days.</p>
+<div class="chart" id="ch-plac"><h3>Average pips per trade, after costs</h3><div class="csub">The random calendars average slightly below zero. None of the 10,000 reached the Gotobi average.</div></div>
+<p style="color:var(--ink2);max-width:74ch">Shifting the real calendar by one or two business days gives between −0.43 and +0.30 pips, so the edge is tied to the payment dates. The tests that failed are on the scorecard too: the typical Gotobi trade is not significantly positive, and 2026 has been weak.</p></div>
 
-  <section class="tbp-section tight">
-    <div class="tbp-container">
-      <div class="method-stack" style="max-width: 1080px;">
-        <div class="method-block">
-          <div class="method-num">01</div>
-          <div class="method-content">
-            <div class="method-meta">Purpose &amp; status</div>
-            <h3>Educational research project.</h3>
-            <p>The Market Brief Daily is an <strong>educational research project</strong>. The model portfolios are illustrative, they do not represent any live fund, trading account, or advisory product. No client capital is allocated to them. Returns are simulated.</p>
-            <p>Nothing on this site constitutes investment advice. The site exists to make analytical frameworks visible, not to recommend trades or solicit subscriptions to financial products.</p>
-          </div>
-        </div>
+<div class="blk" id="scorecard"><h2>Scorecard</h2><p class="lead">Every test run on the two backtested strategies, with the result as published and a plain verdict.</p>
+<div class="scroll"><table class="t l"><thead><tr><th scope="col">What is tested</th><th scope="col"><a href="/quant/v5c.html">v5c</a></th><th scope="col"><a href="/quant/gotobi.html">Gotobi</a></th><th scope="col">Reading</th></tr></thead><tbody><tr><td>Average return above zero</td><td>t = 4.57 <span class="v p">Pass</span></td><td>t = 3.36 <span class="v p">Pass</span></td><td>Both are significant after allowing for correlation.</td></tr><tr><td>Beats a random or passive baseline</td><td>Alpha 10.7% a year, t = 2.99 <span class="v p">Pass</span></td><td>0 of 10,000 placebo calendars beat it <span class="v p">Pass</span></td><td>Alpha is measured against the S&amp;P 500.</td></tr><tr><td>Lead over the benchmark Sharpe</td><td>+0.25, p = 0.059 <span class="v w">Not proven</span></td><td>Not applicable <span class="v n">n/a</span></td><td>Likely, but not significant at 5%.</td></tr><tr><td>Survives many-trials correction</td><td>0.98, 0.72 or 0.06 by assumption <span class="v w">Depends</span></td><td>Not applicable <span class="v n">n/a</span></td><td>Robust only if the designs tried were similar.</td></tr><tr><td>Robust to settings</td><td>All 50 variations beat the index <span class="v p">Pass</span></td><td>Shifting the calendar removes the edge <span class="v p">Pass</span></td><td>Settings are not at a peak.</td></tr><tr><td>Not driven by one period</td><td>Split-sample 1.05 against 0.78 <span class="v p">Pass</span></td><td>Leave-one-year-out t from 2.64 to 3.55 <span class="v p">Pass</span></td><td>The split tests settings, not the design.</td></tr><tr><td>Typical trade also positive</td><td>Not applicable <span class="v n">n/a</span></td><td>Wilcoxon p = 0.132; sign test p = 0.188 <span class="v f">Fails</span></td><td>The edge comes from a minority of large days.</td></tr><tr><td>Still working recently</td><td>Ahead in 53% of rolling three-year windows <span class="v w">Mixed</span></td><td>2026 averages +0.45 pips <span class="v w">Weak</span></td><td>Weak recent years are why Gotobi is only paper traded.</td></tr></tbody></table></div>
+<p class="note">Pass means the result clears the usual bar for that test. It does not mean the strategy will keep working.</p></div>
 
-        <div class="method-block" id="structure">
-          <div class="method-num">M1</div>
-          <div class="method-content">
-            <div class="method-meta">Frame · Market structure</div>
-            <h3>Where the marginal trade clears.</h3>
-            <p>Order-flow telemetry, dealer positioning, futures–physical linkage, settlement incentives, and the microstructure effects that drive short-window price formation.</p>
-            <p style="font-size: 14px; color: var(--tbp-muted);">Common failure modes: confusing flow with edge; over-fitting to a single venue's tape; ignoring funding constraints that govern when a structure trade actually pays off.</p>
-          </div>
-        </div>
+<div class="blk" id="costs"><h2>How costs change the answer</h2><p class="lead">A result that only exists at zero cost is not a result. Each strategy page shows its own cost curve. This is v5c's.</p>
+<div class="chart" id="ch-cost2"><h3>v5c Sharpe ratio as trading costs rise</h3><div class="csub">Cost per unit of turnover, in basis points. The S&amp;P 500 line is 0.73.</div></div></div>
 
-        <div class="method-block" id="supply">
-          <div class="method-num">M2</div>
-          <div class="method-content">
-            <div class="method-meta">Frame · Physical tightness</div>
-            <h3>When paper and physical diverge.</h3>
-            <p>Inventory buffers, lease and funding regimes, delivery windows, and conditions where the futures curve mis-prices the cash market.</p>
-            <p style="font-size: 14px; color: var(--tbp-muted);">Common failure modes: extrapolating one squeeze cycle to all commodities; forgetting that warehousing arbitrage caps how tight things can get; underestimating how fast a tight market loosens.</p>
-          </div>
-        </div>
+<div class="blk" id="glossary"><h2>The tests in plain English</h2><p class="lead">What each test asks, what it assumes, and how it can mislead. Open any row.</p><div class="glw"><details class="gl"><summary>Newey-West t-statistic</summary><dl><dt>Question</dt><dd>Is the average return different from zero?</dd><dt>Assumes</dt><dd>No average return, with daily returns that can be correlated or change in volatility.</dd><dt>A pass looks like</dt><dd>A t-statistic above about 2, after allowing for correlation over 10 days.</dd><dt>How it misleads</dt><dd>Says nothing about how many designs were tried, so it flatters a strategy picked from a search.</dd></dl></details><details class="gl"><summary>Block bootstrap</summary><dl><dt>Question</dt><dd>How wide is the uncertainty around the Sharpe ratio?</dd><dt>Assumes</dt><dd>Returns are resampled in runs of about 20 days, which keeps the correlation between neighbouring days.</dd><dt>A pass looks like</dt><dd>A 95% interval that sits wholly above zero.</dd><dt>How it misleads</dt><dd>With few independent events the interval can look tighter than it should.</dd></dl></details><details class="gl"><summary>Alpha regression</summary><dl><dt>Question</dt><dd>Is there return left over once market exposure is removed?</dd><dt>Assumes</dt><dd>Returns move with the index by a constant beta.</dd><dt>A pass looks like</dt><dd>Positive alpha with a t-statistic above 2.</dd><dt>How it misleads</dt><dd>Beta that changes over time, as it does for a regime strategy, leaks into the alpha.</dd></dl></details><details class="gl"><summary>Deflated Sharpe ratio</summary><dl><dt>Question</dt><dd>Would the Sharpe survive for someone who tried many designs?</dd><dt>Assumes</dt><dd>The best of many trials is expected to look good by chance, by an amount set by how different the trials were.</dd><dt>A pass looks like</dt><dd>A deflated Sharpe that stays well above zero as the assumed spread of trials rises.</dd><dt>How it misleads</dt><dd>The number of trials is a judgement, so I show it across a range instead of one value.</dd></dl></details><details class="gl"><summary>Parameter heatmaps</summary><dl><dt>Question</dt><dd>Does the result need exact settings?</dd><dt>Assumes</dt><dd>Neighbouring settings should give neighbouring results.</dd><dt>A pass looks like</dt><dd>A broad plateau where every cell beats the benchmark, with the chosen setting not at the peak.</dd><dt>How it misleads</dt><dd>They test settings, not the idea. The design itself was built with the history in view.</dd></dl></details><details class="gl"><summary>Split-sample test</summary><dl><dt>Question</dt><dd>Do settings chosen early still work later?</dd><dt>Assumes</dt><dd>Pick the best setting using the first half, then run it on the second half.</dd><dt>A pass looks like</dt><dd>The later result is close to the earlier one and still beats the benchmark.</dd><dt>How it misleads</dt><dd>Only as independent as the two halves are. Markets are not.</dd></dl></details><details class="gl"><summary>Placebo calendars</summary><dl><dt>Question</dt><dd>Is it the calendar or just any set of days?</dd><dt>Assumes</dt><dd>Random sets of the same number of days should show no edge.</dd><dt>A pass looks like</dt><dd>The real calendar beats almost every random one. For Gotobi, none of 10,000.</dd><dt>How it misleads</dt><dd>A placebo that is too easy proves little, so the shifted-calendar test uses near-miss dates.</dd></dl></details><details class="gl"><summary>Leave one year out, bootstrap by year</summary><dl><dt>Question</dt><dd>Is one year or a few big days doing the work?</dd><dt>Assumes</dt><dd>Drop each year in turn, and resample whole years.</dd><dt>A pass looks like</dt><dd>The result holds with every year removed, and the interval excludes zero.</dd><dt>How it misleads</dt><dd>Years are few, so these intervals are wide by nature.</dd></dl></details><details class="gl"><summary>Wilcoxon and sign tests</summary><dl><dt>Question</dt><dd>Does the typical trade make money, not just the average?</dd><dt>Assumes</dt><dd>Trade results are symmetric around zero.</dd><dt>A pass looks like</dt><dd>Significant results here mean the edge is broad, not carried by a few large days.</dd><dt>How it misleads</dt><dd>Gotobi fails both, and the page says so. It is a payoff-shape edge, not a hit-rate edge.</dd></dl></details></div></div>
 
-        <div class="method-block" id="macro">
-          <div class="method-num">M3</div>
-          <div class="method-content">
-            <div class="method-meta">Frame · Macro transmission</div>
-            <h3>From rates to risk assets.</h3>
-            <p>How policy, real yields, dollar liquidity, and credit spreads propagate into commodity, equity, and FX pricing, with attention to lags and non-linearities.</p>
-            <p style="font-size: 14px; color: var(--tbp-muted);">Common failure modes: linear-thinking in regime-changing environments; assuming the first-order rate effect is the dominant one; reading the curve as forecast rather than as positioning.</p>
-          </div>
-        </div>
+<div class="blk" id="checklist"><h2>Before anything is published</h2>
+<ul class="chk"><li>The rules and their source are stated, and any rule changed after seeing results is flagged.</li><li>Signals are traded after they exist, with the delay shown.</li><li>Costs are charged and a cost range is shown.</li><li>Every test above that applies has been run, and the failures are on the page.</li><li>Settings sit inside a plateau, not at a peak.</li><li>Proxies for missing history are labelled.</li><li>Live or paper results are shown beside the backtest, including bad ones.</li><li>Limits are written in plain words, not buried.</li></ul></div>
 
-        <div class="method-block" id="construction">
-          <div class="method-num">02</div>
-          <div class="method-content">
-            <div class="method-meta">Portfolio construction</div>
-            <h3>Each portfolio follows a documented mandate.</h3>
-            <ul>
-              <li><strong>Macro Transmission Sleeve</strong>, multi-asset overlay positioned around rate-curve inflections, real-yield decomposition, and dollar-liquidity regime shifts.</li>
-              <li><strong>Market Structure Alpha</strong>, equity-focused exposure capturing dislocations from order-flow telemetry, dealer positioning, and zero-day option microstructure.</li>
-              <li><strong>Physical Supply Premia</strong>, long physical-tightness premia in metals and energy via inventory, lease, and delivery-window signals.</li>
-              <li><strong>Regime-Aware Factor</strong>, rotates value, quality, and low-vol exposure based on rate-cycle regime classification and credit conditions.</li>
-            </ul>
-          </div>
-        </div>
+<div class="blk" id="limits"><h2>What the tests cannot show</h2>
+<ul class="lim">
+<li><b>Hindsight.</b> The strategy designs were made with the whole history in view. The split-sample test checks the settings, not the idea.</li>
+<li><b>Multiple testing.</b> How many designs were tried matters, and nobody can count it exactly. The deflated Sharpe ratio is shown across a range of assumptions, and on v5c it moves from robust to weak across that range.</li>
+<li><b>Free data.</b> Prices from free sources can differ from the prices a broker would fill at. Paper trading and demo accounts exist to measure the gap.</li>
+<li><b>The future.</b> Only forward results can settle whether an edge persists. That is why review points for the paper-traded work are fixed in advance.</li>
+</ul></div>
 
-        <div class="method-block">
-          <div class="method-num">03</div>
-          <div class="method-content">
-            <div class="method-meta">Benchmarks</div>
-            <h3>Compared to closest passive alternative.</h3>
-            <p>Each fund is compared to a benchmark that reflects its closest passive alternative, never cherry-picked to flatter returns. Benchmarks are stated alongside each fund: <code>60/40</code>, <code>S&amp;P 500</code>, <code>Bloomberg Commodity</code>, and <code>MSCI World</code>.</p>
-            <p>Outperformance figures shown are <strong>YTD return minus benchmark YTD return</strong>, net of estimated transaction costs but gross of any fees a real fund would charge.</p>
-          </div>
-        </div>
+<div class="blk" id="independence"><h2>Independence, errors and corrections</h2>
+<p>No piece is paid for and none is sponsored. If a page mentions an instrument or strategy, it is because the analysis pointed there.</p>
+<p>When I get something wrong, I correct it in the next piece, mark the original with an erratum, and link between them. Published work is not silently edited. If you spot an error, email <a href="mailto:hello@marketbriefdaily.com">hello@marketbriefdaily.com</a> with what you found and the source.</p>
+<p class="note">The earlier model-portfolio pages are simulated for education and do not reflect any live fund or account. Nothing on this site is investment advice. See the <a href="/disclaimer.html">full disclaimer</a>.</p></div>
 
-        <div class="method-block">
-          <div class="method-num">04</div>
-          <div class="method-content">
-            <div class="method-meta">Data sources</div>
-            <h3>Public-by-default.</h3>
-            <ul>
-              <li><strong>Price &amp; market data</strong>, public exchange feeds (LME, CME, ICE), official central-bank statistical releases, and Bloomberg/Refinitiv where licensed.</li>
-              <li><strong>Inventory &amp; supply</strong>, official warehouse stocks (LME, COMEX), USDA/EIA reports, customs &amp; shipping data.</li>
-              <li><strong>Macro &amp; rates</strong>, FRED, ECB SDW, BIS, central-bank minutes, sovereign issuance calendars.</li>
-              <li><strong>Microstructure</strong>, published academic literature, exchange disclosures, and aggregated public order-book snapshots.</li>
-            </ul>
-          </div>
-        </div>
+</div></div></div>
+<div class="split" id="institutional">
+ <div class="ph"><img src="/assets/images/glass-tower.jpg" alt="Office floors lit at night in a glass tower" loading="lazy"></div>
+ <div class="tx"><h2>Want the underlying data?</h2><p>Ask for the returns and trade logs behind any page, and say what you cover.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=Methodology%20enquiry" style="margin-top:28px">Request access</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html" aria-current="page">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
 
-        <div class="method-block">
-          <div class="method-num">05</div>
-          <div class="method-content">
-            <div class="method-meta">Scope</div>
-            <h3>What the brief is, and isn't.</h3>
-            <p>The brief is a <strong>working analyst's notebook</strong>. It's where I document what I'm modelling, what changed my mind this week, and where I think consensus is wrong.</p>
-            <p>It is <strong>not</strong> a trade-recommendation service, a signal feed, or a substitute for your own due diligence. If a piece on this site changes how you allocate capital, you should be running the underlying model yourself.</p>
-          </div>
-        </div>
+<script src="/assets/mbd-charts.js?v=2"></script>
+<script>
 
-        <div class="method-block">
-          <div class="method-num">06</div>
-          <div class="method-content">
-            <div class="method-meta">Errors &amp; corrections</div>
-            <h3>Public, marked, and dated.</h3>
-            <p>When I get something wrong, I correct it in the next brief, mark the original post with an erratum, and link back from the correction. The published archive is not silently edited.</p>
-            <p>Spotted an error? Email <a href="mailto:hello@marketbriefdaily.com">hello@marketbriefdaily.com</a> with the source and what changed.</p>
-          </div>
-        </div>
+MBD.waterfall(document.getElementById('ch-audit'),{fmt:v=>v.toFixed(2),steps:[{label:'As first published',value:1.06,kind:'total',note:'22.5% a year, no lag, no costs'},{label:'One-day lag',value:-0.05,note:'21.5% a year'},{label:'Trading costs',value:-0.03,note:'20.8% a year'},{label:'Published figure',value:0.98,kind:'total',note:'20.8% a year, S&P 500 0.73'}]});
+MBD.bar(document.getElementById('ch-plac'),{labels:['Random calendars, average','Random, 95th percentile','Random, best of 10,000','Gotobi calendar'],series:[{name:'pips per trade',color:'#9AA8A3',values:[-0.33,0.26,1.27,1.65],colors:['#9AA8A3','#9AA8A3','#9AA8A3','#118A5E']}],fmt:v=>(v>0?'+':'')+v.toFixed(2),valueLabels:true,highlight:3,maxBar:70});
+MBD.line(document.getElementById('ch-cost2'),{x:[0,5,10,20,40],series:[{name:'v5c',color:'#118A5E',values:[1.01,1.00,0.98,0.96,0.92]},{name:'S&P 500',color:'#C28A2C',values:[0.73,0.73,0.73,0.73,0.73]}],fmt:v=>v.toFixed(2),xfmt:v=>v+' bp',xlabel:'Cost per unit of turnover, basis points'});
 
-        <div class="method-block">
-          <div class="method-num">07</div>
-          <div class="method-content">
-            <div class="method-meta">Independence</div>
-            <h3>No paid promotions, no allocation kickbacks.</h3>
-            <p>If a piece references a specific instrument or strategy, it's because the analysis pointed there, not because anyone paid for the mention.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="tbp-disclaimer" style="margin-top: 56px; max-width: 1080px;">
-        <div>
-          <strong>Reminder.</strong> Model portfolio returns shown elsewhere on this site are simulated for educational comparison and do not reflect any live fund or trading account. See the <a href="/disclaimer.html">full disclaimer</a>.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="tbp-footer">
-    <div class="tbp-container">
-      <div class="tbp-footer-top">
-        <div>
-          <div class="tbp-footer-brand">The Market<br>Brief Daily.</div>
-          <p class="tbp-footer-blurb">Independent macro and market structure research. Educational only, not investment advice.</p>
-        </div>
-        <div><h4>Content</h4><div class="tbp-footer-links">
-          <a href="/posts.html">Research</a><a href="/investments.html">Model Portfolios</a>
-          <a href="/methodology.html">Methodology</a><a href="/education.html">Learn</a>
-        </div></div>
-        <div><h4>Company</h4><div class="tbp-footer-links">
-          <a href="/about.html">About</a><a href="mailto:hello@marketbriefdaily.com">Contact</a>
-          <a href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">Substack ↗</a>
-          <a href="https://marketbriefdaily.substack.com/feed" target="_blank" rel="noopener">RSS ↗</a>
-        </div></div>
-        <div><h4>Legal</h4><div class="tbp-footer-links">
-          <a href="/disclaimer.html">Disclaimer</a><a href="/disclaimer.html#privacy">Privacy</a><a href="/disclaimer.html#terms">Terms</a>
-        </div></div>
-      </div>
-      <div class="tbp-footer-massive" aria-hidden="true">MarketBriefDaily.</div>
-      <div class="tbp-footer-bottom">
-        <span>© 2026 The Market Brief Daily. Educational research only, not investment advice.</span>
-        <div class="legal">
-          <a href="/disclaimer.html">Full disclaimer</a>
-          <a href="mailto:hello@marketbriefdaily.com">hello@marketbriefdaily.com</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/tbp.js" defer></script>
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>s&&io.observe(s));
+</script>
 </body>
 </html>

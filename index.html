@@ -1,649 +1,154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Market Brief Daily, Independent macro &amp; market structure research</title>
-  <meta name="description" content="Independent macro and market structure research. Daily briefings, model portfolios, a systematic quant terminal, and a free finance education library." />
-  <meta name="theme-color" content="#0a0f1c" />
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://themarketbriefdaily.com/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="The Market Brief Daily" />
-  <meta property="og:url" content="https://themarketbriefdaily.com/" />
-  <meta property="og:title" content="The Market Brief Daily, Independent macro &amp; market structure research" />
-  <meta property="og:description" content="Independent macro and market structure research. Daily briefings, model portfolios, a systematic quant terminal, and a free finance education library." />
-  <meta property="og:image" content="https://themarketbriefdaily.com/assets/images/og-default.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://themarketbriefdaily.com/assets/images/og-default.jpg" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Market Brief Daily | Independent market research, London</title>
+<meta name="description" content="Independent macro, strategy and company research from London. Every result states how it was tested.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=1">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://themarketbriefdaily.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="The Market Brief Daily | Independent market research, London"><meta property="og:description" content="Independent macro, strategy and company research from London. Every result states how it was tested."><meta property="og:url" content="https://themarketbriefdaily.com/"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html">Education</a><a href="/about.html">About</a><a class="ac" href="#institutional">Request access</a></nav>
+</div></header>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;850&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/tbp-theme.css?v=ai-navigation-2" />
-  <link rel="stylesheet" href="/assets/tbp-premium.css" />
-  <link rel="stylesheet" href="/assets/quant.css" />
-
-  <style>
-    /* Full-viewport video hero, no overlay, no text */
-    .tbp-video-hero {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      min-height: 520px;
-      overflow: hidden;
-      background: #0a0f1c;
-    }
-    .tbp-video-hero video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Editorial section, light background, overrides meta card for legibility */
-    .tbp-editorial .tbp-hero-meta-card {
-      border-left: 1px solid var(--tbp-line);
-    }
-    .tbp-editorial .tbp-hero-meta-card .k {
-      color: var(--tbp-muted);
-    }
-    .tbp-editorial .tbp-hero-meta-card .v {
-      color: var(--tbp-ink);
-    }
-    .tbp-editorial .tbp-hero-meta-card .v em {
-      color: var(--tbp-muted);
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-weight: 400;
-    }
-
-    /* Live status indicator */
-    .hero-live {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 7px 16px;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 999px;
-      backdrop-filter: blur(10px);
-      font-size: 11.5px; font-weight: 600;
-      letter-spacing: .14em; text-transform: uppercase;
-      color: rgba(255,255,255,.92);
-      margin-bottom: 24px;
-    }
-    .hero-live .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #4ade80; display: inline-block;
-      animation: heroDotPulse 2s ease-in-out infinite;
-      box-shadow: 0 0 0 0 rgba(74,222,128,.5);
-    }
-    @keyframes heroDotPulse {
-      0%   { box-shadow: 0 0 0 0 rgba(74,222,128,.5); }
-      70%  { box-shadow: 0 0 0 10px rgba(74,222,128,0); }
-      100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
-    }
-  </style>
-</head>
-
-<body class="tbp">
-  <header class="tbp-header" role="banner">
-    <div class="tbp-container tbp-header-inner">
-      <a class="tbp-brand" href="/" aria-label="The Market Brief Daily">
-        <span class="mark">M</span>
-        <span>The Market Brief Daily</span>
-      </a>
-                  <nav class="tbp-nav" aria-label="Primary">
-        <a class="is-active" href="/">Home</a>
-        <a href="/investments.html">Model Portfolios</a>
-        <a href="/posts.html">Research</a>
-        
-        <a href="/quant/">Quant</a>
-        <a href="/ai-research.html">AI Research</a>
-        <a href="/education.html">Education</a>
-        <a href="/about.html">About</a>
-      </nav>
-      <a class="tbp-cta-mini" href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">
-        Get access <span class="arrow">↗</span>
-      </a>
-      <button class="tbp-burger" aria-label="Open menu"><span></span></button>
-    </div>
-  </header>
-
-      <div class="tbp-mobile-menu" role="navigation" aria-label="Mobile">
-    <a href="/">Home</a>
-    <a href="/investments.html">Model Portfolios</a>
-    <a href="/posts.html">Research</a>
-    
-        <a href="/quant/">Quant</a>
-    <a href="/ai-research.html">AI Research</a>
-        <a href="/education.html">Education</a>
-    <a href="/about.html">About</a>
-    <a href="/subscription.html">Subscribe ↗</a>
+<main id="main">
+<div class="hero">
+ <img src="/assets/images/editorial-pull.jpg" alt="The City of London skyline at dusk">
+ <div class="wrap">
+  <h1>Independent research, tested in the open.</h1>
+  <p>Macro, systematic strategy and company research from London. Every result states its method, its assumptions and how far it has been tested.</p>
+  <div class="go"><a class="btn" href="/research.html">Explore the research</a><a class="btn o" href="#institutional">Institutional access</a></div>
+  <div class="latest">
+   <div class="h">Latest</div>
+   <a href="/quant/gotobi.html"><small>Strategy, paper traded</small><b>Gotobi USD/JPY: the Tokyo payment-day effect</b></a>
+   <a href="/project-harbour.html"><small>Buyout case</small><b>Project Harbour: why the memo passes on price</b></a>
+   <a href="/posts/2026-05-28-structural-inflation-unanchored-central-banker.html"><small>The brief, 28 May 2026</small><b>The unanchored central banker</b></a>
   </div>
+ </div>
+</div>
 
-  <!-- ════════════════════════════════════════════════════════════
-       FULL-VIEWPORT VIDEO, no text overlay
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-video-hero" aria-label="Market Brief Daily introduction video">
-    <video autoplay muted loop playsinline
-           poster="/assets/images/hero-london-night.jpg">
-      <source src="/assets/loading-video.mp4" type="video/mp4">
-    </video>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════
-       EDITORIAL, headline + lead copy below the video
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-section tbp-editorial" style="padding-block: clamp(72px,8vw,120px);">
-    <div class="tbp-container">
-      <div style="display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:clamp(40px,6vw,100px); align-items:center;" data-tbp-reveal>
-        <div>
-          <div class="hero-live" style="margin-bottom:24px;"><span class="dot"></span>Live · Daily macro brief</div>
-          <div class="tbp-eyebrow" style="margin-bottom:18px;">Independent macro &amp; market structure research</div>
-          <h1 style="font-size:clamp(2.8rem,5.5vw,5rem); font-weight:850; letter-spacing:-.04em; line-height:1.0; margin:0 0 22px;">Markets, <em>read</em><br>with discipline.</h1>
-          <p style="font-size:clamp(1rem,1.4vw,1.13rem); line-height:1.7; color:var(--tbp-muted); max-width:52ch; margin:0 0 36px;">
-            Institutional-grade research on macro transmission, credit spreads, commodity
-            supply, and microstructure, written daily for serious investors.
-            Transparent model portfolios, a systematic quant terminal, and a free education library, all from London.
-          </p>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a class="tbp-btn primary" href="/subscription.html">Get full access <span class="arrow">→</span></a>
-            <a class="tbp-btn" href="/posts.html">Read today&apos;s brief <span class="arrow">↗</span></a>
-          </div>
-        </div>
-        <aside class="tbp-hero-meta-card" aria-label="Publication details">
-          <div class="row">
-            <span class="k">Coverage</span>
-            <span class="v">Macro · Credit · Commodities · <em>Microstructure</em></span>
-          </div>
-          <div class="row">
-            <span class="k">Cadence</span>
-            <span class="v">Daily brief · weekly long-form</span>
-          </div>
-          <div class="row">
-            <span class="k">Distribution</span>
-            <span class="v">London · Substack · marketbriefdaily.com</span>
-          </div>
-          <div class="row">
-            <span class="k">Standard</span>
-            <span class="v"><em>Educational research, not investment advice</em></span>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════
-       LIVE TICKER
-       ════════════════════════════════════════════════════════════ -->
-  <div class="tbp-ticker" aria-label="Market overview">
-    <div class="tbp-ticker-track" id="tbpTickerTrack">
-      <span class="tbp-ticker-item"><span class="sym">FTSE 100</span><span>8,432.1</span><span class="pos">+0.42%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">S&amp;P 500</span><span>5,287.6</span><span class="pos">+0.28%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">UST 10Y</span><span>4.24%</span><span class="neg">−4.2 bp</span></span>
-      <span class="tbp-ticker-item"><span class="sym">GILT 10Y</span><span>4.13%</span><span class="neg">−2.8 bp</span></span>
-      <span class="tbp-ticker-item"><span class="sym">DXY</span><span>104.86</span><span class="neg">−0.18%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">GBP/USD</span><span>1.2814</span><span class="pos">+0.21%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">BRENT</span><span>$83.42</span><span class="pos">+1.18%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">GOLD</span><span>$2,378.10</span><span class="pos">+0.62%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">SILVER</span><span>$30.84</span><span class="pos">+1.92%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">VIX</span><span>13.42</span><span class="neg">−2.1%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">IG SPREAD</span><span>92 bp</span><span class="neut">flat</span></span>
-      <span class="tbp-ticker-item"><span class="sym">HY SPREAD</span><span>318 bp</span><span class="neg">+4 bp</span></span>
-      <!-- Repeat for seamless loop -->
-      <span class="tbp-ticker-item"><span class="sym">FTSE 100</span><span>8,432.1</span><span class="pos">+0.42%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">S&amp;P 500</span><span>5,287.6</span><span class="pos">+0.28%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">UST 10Y</span><span>4.24%</span><span class="neg">−4.2 bp</span></span>
-      <span class="tbp-ticker-item"><span class="sym">GILT 10Y</span><span>4.13%</span><span class="neg">−2.8 bp</span></span>
-      <span class="tbp-ticker-item"><span class="sym">DXY</span><span>104.86</span><span class="neg">−0.18%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">GBP/USD</span><span>1.2814</span><span class="pos">+0.21%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">BRENT</span><span>$83.42</span><span class="pos">+1.18%</span></span>
-      <span class="tbp-ticker-item"><span class="sym">GOLD</span><span>$2,378.10</span><span class="pos">+0.62%</span></span>
-    </div>
+<section class="sec"><div class="wrap">
+ <div class="kick"><h2>Flagship strategy</h2><p>A regime-aware allocation to the S&amp;P 500, rebuilt from source and re-run with a one-day signal lag and estimated trading costs before any number was published.</p></div>
+ <div class="fs">
+  <div class="meta">
+   <div class="tag"><i aria-hidden="true"></i>Backtested and audited</div>
+   <h3>v5c regime allocation</h3>
+   <p>Volatility targeting, a VIX term-structure regime and a high-yield credit gate, held in sterling across equities, managed futures, gold and Treasuries.</p>
+   <dl><div><dt>Rebalancing</dt><dd>Monthly, daily risk checks</dd></div><div><dt>Benchmark</dt><dd>S&amp;P 500 in sterling</dd></div><div><dt>Code version</dt><dd>June 2026</dd></div><div><dt>Live record</dt><dd>Jun to Aug 2026, halted</dd></div></dl>
+   <a class="more" href="/quant/v5c.html">Read the methodology</a>
   </div>
+  <div class="chart">
+   <div class="ctl"><div class="t">Growth of £100<span id="per"></span></div>
+    <div class="seg" role="group" aria-label="Period"><button aria-pressed="true" data-r="all">Since 2008</button><button aria-pressed="false" data-r="10y">10 years</button><button aria-pressed="false" data-r="5y">5 years</button><button aria-pressed="false" data-r="3y">3 years</button></div></div>
+   <div class="plot" id="plot" tabindex="0" aria-label="Growth of 100 pounds for v5c and the S&amp;P 500. Use the arrow keys to read values."><svg id="svg"></svg><div class="tip" id="tip" role="status" aria-live="polite"></div></div>
+   <div class="kpis" id="kpis"></div>
+   <p class="fine">Hypothetical backtest in sterling on a log scale, after a one-day signal lag and about 0.6% a year in estimated trading costs. A small live run from June to August 2026 was halted after an execution bug and is reported separately. Past and simulated performance does not predict future returns.</p>
+  </div>
+ </div>
+</div></section>
 
-  <!-- ════════════════════════════════════════════════════════════
-       CREDENTIALS / "TRUSTED BY" STRIP
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-section" style="padding-block: clamp(40px,5vw,72px);">
-    <div class="tbp-container">
-      <div class="tbp-credentials">
-        <span class="tbp-credentials-label">Coverage drawn from</span>
-        <div class="tbp-credentials-items">
-          <span class="item"><em>Bloomberg</em>Terminal</span>
-          <span class="item"><em>Refinitiv</em>Eikon</span>
-          <span class="item"><em>FRED</em>St. Louis Fed</span>
-          <span class="item"><em>BoE</em>Statistical Database</span>
-          <span class="item"><em>LSEG</em>Workspace</span>
-          <span class="item"><em>FT</em>Editorial Archive</span>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec alt"><div class="wrap">
+ <div class="kick"><h2>Research</h2><p>Strategy, company and macro research, each labelled by the furthest stage of testing it has passed.</p></div>
+ <div class="filters" role="group" aria-label="Filter research"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="s">Strategies</button><button aria-pressed="false" data-f="c">Company research</button><button aria-pressed="false" data-f="m">Macro</button></div>
+ <div class="idx" id="idx">
+  <a href="/quant/v5c.html" data-k="s"><span class="ty" style="--c:var(--line)"><i></i>Strategy, backtested</span><div><h3>v5c regime allocation</h3><p>Audited for look-ahead and trading costs across 18 years, with a short live run in 2026.</p></div><span class="fig">Sharpe 0.98<small>against 0.73 for the S&amp;P 500</small></span><time>Jun 2026</time></a>
+  <a href="/quant/gotobi.html" data-k="s"><span class="ty" style="--c:var(--brass)"><i></i>Strategy, paper traded</span><div><h3>Gotobi USD/JPY</h3><p>A Tokyo payment-day effect tested against 10,000 placebo calendars.</p></div><span class="fig">t = 3.4<small>554 trades after costs</small></span><time>Nov 2026</time></a>
+  <a href="/project-regimes.html" data-k="s"><span class="ty" style="--c:var(--line)"><i></i>Research, backtested</span><div><h3>When do Treasuries stop hedging equities?</h3><p>Regime-switching copula forecasts of equity-bond correlation, in collaboration with J.P. Morgan.</p></div><span class="fig">R² 0.81<small>out of sample, 63 days</small></span><time>Sep 2025</time></a>
+  <a href="/project-harbour.html" data-k="c"><span class="ty" style="--c:#8A9893"><i></i>Buyout case, modelled</span><div><h3>Project Harbour</h3><p>A fictional UK services buyout that looks fine on growth and fails on price.</p></div><span class="fig">18.0% IRR<small>against a 20% hurdle</small></span><time>Nov 2026</time></a>
+  <a href="/project-unilever.html" data-k="c"><span class="ty" style="--c:#8A9893"><i></i>Valuation, modelled</span><div><h3>Unilever enterprise valuation</h3><p>A five-year DCF of the continuing business from FY2025 accounts.</p></div><span class="fig">€143.8bn<small>illustrative, 77.5% in terminal value</small></span><time>Nov 2026</time></a>
+  <a href="/project-shell.html" data-k="c"><span class="ty" style="--c:#8A9893"><i></i>Valuation, modelled</span><div><h3>Shell through the commodity cycle</h3><p>Normalised operating DCF with an editable Brent and TTF price deck.</p></div><span class="fig">$183.9bn<small>illustrative operating value</small></span><time>Nov 2026</time></a>
+  <a href="/posts/2026-05-28-structural-inflation-unanchored-central-banker.html" data-k="m"><span class="ty" style="--c:var(--ink)"><i></i>The brief</span><div><h3>The unanchored central banker</h3><p>Why inflation may be structurally higher for a decade.</p></div><span class="fig">Macro<small>Inflation and rates</small></span><time>May 2026</time></a>
+ </div>
+ <a class="all" href="/research.html">View all research</a>
+</div></section>
 
-  <!-- ════════════════════════════════════════════════════════════
-       FEATURED RESEARCH (premium card grid)
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-section">
-    <div class="tbp-container">
-      <div class="tbp-section-heading" data-tbp-reveal>
-        <div class="left">
-          <div class="number">01 / Research</div>
-          <h2>This week&apos;s<br><em>analysis.</em></h2>
-        </div>
-        <div class="right">
-          <p class="tbp-lead">
-            Three frames, one publication: macro transmission, market microstructure, and physical
-            supply tightness. Read the latest long-form briefs and the live commentary that sits
-            behind every model portfolio decision.
-          </p>
-        </div>
-      </div>
+<section class="sec"><div class="wrap">
+ <div class="kick"><h2>The brief</h2><p>Notes on macro and market structure: what moved, why, and what would change the view. Free, and on Substack.</p></div>
+ <div class="notes">
+  <a href="/posts/2026-02-11-japan-pm-us-stocks.html"><div class="ph"><img src="/assets/images/posts/japan-pm-us-stocks.jpg" alt="" loading="lazy"></div><time datetime="2026-02-11">11 February 2026</time><h3>What Japan's new prime minister means for US stocks</h3><p>Rising Japanese rates and the channel into US stocks, bonds and global capital flows.</p></a>
+  <a href="/posts/2026-02-09-druckenmiller-shadow.html"><div class="ph"><img src="/assets/images/posts/druckenmiller-shadow.jpg" alt="" loading="lazy"></div><time datetime="2026-02-09">9 February 2026</time><h3>Druckenmiller's shadow</h3><p>Why two key US economic posts may share a macro worldview, and what that means for rates and the dollar.</p></a>
+  <a href="/posts/2026-02-07-silver-market-outlook-comex-inventory.html"><div class="ph"><img src="/assets/images/posts/silver-outlook.jpg" alt="" loading="lazy"></div><time datetime="2026-02-07">7 February 2026</time><h3>Silver: physical tightness and COMEX inventory</h3><p>Registered inventory, delivery windows and lease rates, and what to watch when supply is tight.</p></a>
+ </div>
+</div></section>
 
-      <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,28px);" data-tbp-reveal>
-        <a class="tbp-premium-card" href="/posts/2026-02-11-japan-pm-us-stocks.html">
-          <div class="visual">
-            <img src="/assets/images/fund-macro.jpg" alt="Japan macro" loading="lazy">
-            <span class="label">Macro · Rates</span>
-          </div>
-          <div class="body">
-            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">11 Feb 2026 · 9-min read</div>
-            <h3>Japan&apos;s PM Moment and Its Shadow Over US Stocks</h3>
-            <p>JGB yield creep, BOJ normalisation and the overlooked transmission channel into US equity discount rates, a structural headwind most are ignoring.</p>
-            <span class="read-more">Read brief →</span>
-          </div>
-        </a>
-        <a class="tbp-premium-card" href="/posts/2026-02-09-druckenmiller-shadow.html">
-          <div class="visual">
-            <img src="/assets/images/trading-desk.jpg" alt="Macro positioning" loading="lazy">
-            <span class="label">Risk · Sizing</span>
-          </div>
-          <div class="body">
-            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">09 Feb 2026 · 12-min read</div>
-            <h3>Druckenmiller&apos;s Shadow: Sizing Macro Bets Under Uncertainty</h3>
-            <p>How Druckenmiller sizes conviction positions, and why most macro tourists get the Kelly fraction catastrophically wrong.</p>
-            <span class="read-more">Read brief →</span>
-          </div>
-        </a>
-        <a class="tbp-premium-card" href="/posts/2026-02-07-silver-market-outlook-comex-inventory.html">
-          <div class="visual">
-            <img src="/assets/images/fund-supply.jpg" alt="Silver market" loading="lazy">
-            <span class="label">Commodities</span>
-          </div>
-          <div class="body">
-            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">07 Feb 2026 · 14-min read</div>
-            <h3>Silver Market Outlook: COMEX Inventory Squeeze</h3>
-            <p>Physical delivery pressure building on COMEX as registered inventory falls to multi-year lows, what it means for the basis and lease rates.</p>
-            <span class="read-more">Read brief →</span>
-          </div>
-        </a>
-      </div>
+<div class="split" id="institutional">
+ <div class="ph"><img src="/assets/images/glass-tower.jpg" alt="Office floors lit at night in a glass tower" loading="lazy"></div>
+ <div class="tx">
+  <h2>Institutional research</h2>
+  <p>Full strategy write-ups and model files for funds, allocators and research teams. Nothing is published until it has passed the stage it claims.</p>
+  <div class="stages">
+   <div><span>1</span><b>Modelled</b><em>Assumptions stated, sensitivities shown</em></div>
+   <div><span>2</span><b>Backtested</b><em>Signal lag, trading costs, significance tests</em></div>
+   <div><span>3</span><b>Paper traded</b><em>Live prices, review points set in advance</em></div>
+   <div><span>4</span><b>Reviewed</b><em>Pass, revise or retire</em></div>
+  </div>
+  <a class="btn" href="mailto:karlo.weeks@gmail.com?subject=Institutional%20research%20access">Request access</a>
+ </div>
+</div>
 
-      <div style="text-align:center; margin-top:48px;" data-tbp-reveal>
-        <a class="tbp-btn" href="/posts.html">All research briefs <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
+<section class="sub"><div class="wrap">
+ <div><h2>Get the brief by email</h2><p>New notes on macro, markets and strategy, free.</p></div>
+ <div><form action="https://marketbriefdaily.substack.com/subscribe" method="get"><label class="vh" for="em">Work email</label><input id="em" name="email" type="email" placeholder="Work email" required><button type="submit">Subscribe</button></form><small>Substack confirms by email. You can unsubscribe at any time.</small></div>
+</div></section>
+</main>
 
-  <!-- ════════════════════════════════════════════════════════════
-       EDITORIAL PULL QUOTE
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-section tight">
-    <div class="tbp-container">
-      <div class="tbp-pull-quote" data-tbp-reveal>
-        <div>
-          <div class="tbp-pull-quote-eyebrow">Editor&apos;s note</div>
-        </div>
-        <div>
-          <blockquote>
-            We don&apos;t publish narratives. We publish frameworks, the kind a portfolio
-            manager would test before sizing a position, and the kind a student should
-            be able to defend in an interview.
-          </blockquote>
-          <div class="tbp-pull-quote-attr">, The Market Brief Daily</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
 
-  <!-- ════════════════════════════════════════════════════════════
-       MODEL PORTFOLIOS / FUNDS
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-section midnight">
-    <div class="tbp-container">
-      <div class="tbp-section-heading" data-tbp-reveal style="border-bottom-color: rgba(255,255,255,.1);">
-        <div class="left">
-          <div class="number">02 / Portfolios</div>
-          <h2>Four model<br><em>portfolios.</em></h2>
-        </div>
-        <div class="right">
-          <p class="tbp-lead">
-            Two diversified cores (Classic and Classic ESG), a low-cost Tracker, and an active
-            Rotational sleeve. Tracked publicly with benchmark comparisons, monthly attribution,
-            and full methodology, not marketing.
-          </p>
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.1); border-radius:14px; overflow:hidden;" data-tbp-reveal>
-        <a href="/investments.html" style="background:#0a0f1c; padding:32px 28px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:14px; transition:background .25s;">
-          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--tbp-warm);">CLASSIC</div>
-          <div style="font-family:'Inter Tight',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.05;">Global multi-asset core</div>
-          <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.5;">Diversified equities and bonds in a strategic mix, rebalanced on a rules-based schedule.</div>
-          <div style="font-size:12px; color:rgba(255,255,255,.45); margin-top:auto;">Model portfolio · benchmark MSCI World · since 2019</div>
-        </a>
-        <a href="/investments.html" style="background:#0a0f1c; padding:32px 28px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:14px;">
-          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--tbp-warm);">CLASSIC ESG</div>
-          <div style="font-family:'Inter Tight',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.05;">Values-aligned core</div>
-          <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.5;">The Classic blend tilted to MSCI World ESG Leaders, with the same disciplined rebalancing.</div>
-          <div style="font-size:12px; color:rgba(255,255,255,.45); margin-top:auto;">Model portfolio · benchmark MSCI World ESG · since 2019</div>
-        </a>
-        <a href="/investments.html" style="background:#0a0f1c; padding:32px 28px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:14px;">
-          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--tbp-warm);">TRACKER</div>
-          <div style="font-family:'Inter Tight',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.05;">Low-cost index core</div>
-          <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.5;">Broad global market beta with minimal turnover and the lowest possible running cost.</div>
-          <div style="font-size:12px; color:rgba(255,255,255,.45); margin-top:auto;">Model portfolio · benchmark MSCI ACWI · since 2019</div>
-        </a>
-        <a href="/investments.html" style="background:#0a0f1c; padding:32px 28px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:14px;">
-          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--tbp-warm);">ROTATIONAL</div>
-          <div style="font-family:'Inter Tight',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.05;">Active regime rotation</div>
-          <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.5;">Tactically rotates across asset classes as the macro regime shifts.</div>
-          <div style="font-size:12px; color:rgba(255,255,255,.45); margin-top:auto;">Model portfolio · benchmark MSCI World · since 2023</div>
-        </a>
-      </div>
-
-      <div style="text-align:center; margin-top:40px;" data-tbp-reveal>
-        <a class="tbp-btn primary" href="/investments.html">View all portfolios <span class="arrow">→</span></a>
-        <a class="tbp-btn" href="/methodology.html" style="margin-left:8px;">Methodology <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════
-       AI DAY-TRADER, feature card
-       ════════════════════════════════════════════════════════════ -->
-  <!-- AI day-trader feature removed -->
-
-  <!-- ════════════════════════════════════════════════════════════
-       BY THE NUMBERS, premium stats
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-section tight">
-    <div class="tbp-container">
-      <div style="margin-bottom:40px;">
-        <div class="tbp-eyebrow">By the numbers</div>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--tbp-line); border-bottom:1px solid var(--tbp-line);" data-tbp-reveal>
-        <div class="tbp-stat-premium">
-          <div class="label-top">Coverage</div>
-          <div class="num"><span class="tbp-counter">04</span></div>
-          <div class="label-bot">Model portfolios: Classic, Classic ESG, Tracker, and Rotational</div>
-        </div>
-        <div class="tbp-stat-premium">
-          <div class="label-top">Education</div>
-          <div class="num"><span class="tbp-counter">07</span></div>
-          <div class="label-bot">Chapters covering markets, instruments, UK tax, and CFA syllabus</div>
-        </div>
-        <div class="tbp-stat-premium">
-          <div class="label-top">Archive</div>
-          <div class="num"><span class="tbp-counter">80</span><span class="unit">+</span></div>
-          <div class="label-bot">Research briefs in the public archive, read free</div>
-        </div>
-        <div class="tbp-stat-premium">
-          <div class="label-top">Quant</div>
-          <div class="num">1.0<span style="font-size:.6em;">1</span></div>
-          <div class="label-bot">v5c flagship Sharpe, backtested on SPY, 2008 to present</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════
-       EDUCATION + TOOLS, premium card row
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-section">
-    <div class="tbp-container">
-      <div class="tbp-section-heading" data-tbp-reveal>
-        <div class="left">
-          <div class="number">03 / Learn &amp; Build</div>
-          <h2>Education<br>and <em>tools.</em></h2>
-        </div>
-        <div class="right">
-          <p class="tbp-lead">
-            A free finance education library covering UK investing, tax wrappers, pensions, and CFA / IMC
-            material. Plus four institutional-grade calculators, DCF, macro dashboard, CFA prep, and
-            bond yield analytics.
-          </p>
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,28px);" data-tbp-reveal>
-        <a class="tbp-premium-card" href="/education.html">
-          <div class="visual">
-            <img src="/assets/images/library-research.jpg" alt="Education library" loading="lazy">
-            <span class="label">Free · No sign-up</span>
-          </div>
-          <div class="body">
-            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">Education</div>
-            <h3>Finance Education Library</h3>
-            <p>Seven chapters covering financial markets, asset classes, investing principles, UK tax wrappers (ISA, SIPP, LISA), pensions, and CFA / IMC syllabus material, written in plain English.</p>
-            <span class="read-more">Open the library →</span>
-          </div>
-        </a>
-        <a class="tbp-premium-card" href="/tools/">
-          <div class="visual">
-            <img src="/assets/images/trading-screens.jpg" alt="Free financial tools" loading="lazy">
-            <span class="label">Four tools</span>
-          </div>
-          <div class="body">
-            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">Tools</div>
-            <h3>DCF, Macro Dashboard, CFA Prep, Bond Yield</h3>
-            <p>Four free institutional-grade calculators. Build a discounted cash-flow model in one screen. Track yield curves and credit spreads. Run CFA Level 1 practice questions across all 10 topic areas.</p>
-            <span class="read-more">Open the tools →</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════
-       SUBSCRIPTION CTA, dark
-       ════════════════════════════════════════════════════════════ -->
-  <section class="tbp-section dark" style="padding-block: clamp(72px,8vw,120px);">
-    <div class="tbp-container">
-      <div style="display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(32px,5vw,80px); align-items:center;" data-tbp-reveal>
-        <div>
-          <div class="tbp-eyebrow" style="margin-bottom:24px;">Subscribe</div>
-          <h2 class="tbp-h2" style="color:#fff; font-size:clamp(2rem,5vw,3.6rem); margin:0 0 18px;">Read every brief.<br>Run every <em>portfolio.</em></h2>
-          <p style="font-size:1.05rem; line-height:1.6; color:rgba(255,255,255,.75); margin:0 0 32px; max-width:52ch;">
-            Three tiers: Free for the daily brief and core education, Professional for full archives
-            and portfolio access, Institutional for direct analyst access and custom research.
-          </p>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a class="tbp-btn primary" href="/subscription.html">View subscription tiers <span class="arrow">→</span></a>
-            <a class="tbp-btn" href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">Free Substack <span class="arrow">↗</span></a>
-          </div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div style="display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; padding:18px 22px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:12px;">
-            <div style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.6); font-weight:700; font-size:14px;">F</div>
-            <div>
-              <div style="font-weight:700; color:#fff;">Free</div>
-              <div style="font-size:12px; color:rgba(255,255,255,.55);">Daily brief · core library</div>
-            </div>
-            <div style="font-family:'Inter Tight',sans-serif; font-weight:800; color:#fff;">£0</div>
-          </div>
-          <div style="display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; padding:18px 22px; background:rgba(200,163,90,.08); border:1px solid rgba(200,163,90,.3); border-radius:12px;">
-            <div style="width:36px; height:36px; border-radius:50%; background:var(--tbp-warm); display:flex; align-items:center; justify-content:center; color:#0a0f1c; font-weight:800; font-size:14px;">P</div>
-            <div>
-              <div style="font-weight:700; color:#fff;">Professional</div>
-              <div style="font-size:12px; color:rgba(255,255,255,.65);">Full archive · portfolios · tools</div>
-            </div>
-            <div style="font-family:'Inter Tight',sans-serif; font-weight:800; color:var(--tbp-warm);">£24<span style="font-size:11px;">/mo</span></div>
-          </div>
-          <div style="display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; padding:18px 22px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:12px;">
-            <div style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.6); font-weight:700; font-size:14px;">I</div>
-            <div>
-              <div style="font-weight:700; color:#fff;">Institutional</div>
-              <div style="font-size:12px; color:rgba(255,255,255,.55);">Bespoke research · API · seats</div>
-            </div>
-            <div style="font-family:'Inter Tight',sans-serif; font-weight:800; color:#fff;">£499<span style="font-size:11px;">/mo</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════
-       QUANT TERMINAL, flagship (gated)
-       ════════════════════════════════════════════════════════════ -->
-  <section class="qhome" aria-label="The Quant Terminal">
-    <div class="in">
-      <div class="grid">
-        <div>
-          <span class="eyebrow">The Quant Terminal · Subscriber access</span>
-          <h2>Systematic edge,<br>live on your screen.</h2>
-          <p class="lead">Meet <strong>v5c</strong>, our production quantitative strategy, distilled from roughly 1,500 trials across nine model versions. A diversified, volatility-targeted, regime-gated, credit-aware allocation that has compounded through every cycle since 2008. You can now pair it with <strong>Strategy 2 (VP-MACD)</strong>, a higher-tier monthly model with stronger backtested CAGR and drawdown control.</p>
-
-          <div class="stats">
-            <div class="stat"><div class="n">21.1%</div><div class="l">CAGR</div></div>
-            <div class="stat"><div class="n">1.01</div><div class="l">Sharpe</div></div>
-            <div class="stat"><div class="n">1.44</div><div class="l">Sortino</div></div>
-            <div class="stat"><div class="n">−25%</div><div class="l">Max Drawdown</div></div>
-            <div class="stat"><div class="n">~100%</div><div class="l">Deflated Sharpe</div></div>
-          </div>
-
-          <div class="know">
-            <div class="kcard"><h4>What is a quant fund?</h4><p>A fund run by rules and data, not gut feel. Every position is the output of a tested model and executed the same disciplined way every single day, removing emotion and hindsight.</p></div>
-            <div class="kcard"><h4>Regime switching</h4><p>Markets behave differently when calm, choppy or in crisis. v5c reads the VIX term structure and price trend to classify the regime and dial risk up or down accordingly.</p></div>
-            <div class="kcard"><h4>Volatility targeting</h4><p>Instead of fixed pound amounts it holds fixed <em>risk</em>, scaling exposure down as markets get wild. Less volatility drag means smoother, faster compounding.</p></div>
-            <div class="kcard"><h4>Diversifiers &amp; a credit gate</h4><p>Uncorrelated sleeves, managed futures, gold, Treasuries, plus a high-yield credit tripwire cut the deep drawdowns without giving up the upside.</p></div>
-          </div>
-
-          <a class="cta" href="/quant/">Enter the Quant Terminal →</a>
-          <div class="lockmini">🔒 Subscriber access · Professional (£24/month) for v5c, Premium Quant (£39/month) for Strategy 2.</div>
-        </div>
-
-        <div>
-          <div class="viz">
-            <div class="badge"><span class="dot"></span> v5c · live signal</div>
-            <svg viewBox="0 0 540 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative v5c growth curve vs benchmark with regime shading">
-              <defs>
-                <filter id="qglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-                <linearGradient id="qfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#28e0f0" stop-opacity="0.28"/><stop offset="1" stop-color="#28e0f0" stop-opacity="0"/></linearGradient>
-              </defs>
-              <!-- regime bands -->
-              <rect x="0" y="0" width="168" height="360" fill="rgba(44,232,166,0.06)"/>
-              <rect x="168" y="0" width="74" height="360" fill="rgba(247,189,87,0.07)"/>
-              <rect x="242" y="0" width="44" height="360" fill="rgba(255,93,114,0.08)"/>
-              <rect x="286" y="0" width="150" height="360" fill="rgba(44,232,166,0.06)"/>
-              <rect x="436" y="0" width="64" height="360" fill="rgba(247,189,87,0.07)"/>
-              <rect x="500" y="0" width="40" height="360" fill="rgba(44,232,166,0.06)"/>
-              <!-- grid -->
-              <g stroke="rgba(120,160,255,0.10)" stroke-width="1">
-                <line x1="0" y1="72" x2="540" y2="72"/><line x1="0" y1="144" x2="540" y2="144"/><line x1="0" y1="216" x2="540" y2="216"/><line x1="0" y1="288" x2="540" y2="288"/>
-              </g>
-              <!-- benchmark (muted) -->
-              <path d="M8,322 L80,316 L160,308 L240,292 L320,280 L400,262 L470,250 L532,232" fill="none" stroke="#5f769b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
-              <!-- v5c area + glowing line -->
-              <path d="M8,300 L70,290 L120,300 L170,250 L220,266 L270,205 L320,232 L370,160 L420,150 L470,104 L532,66 L532,360 L8,360 Z" fill="url(#qfill)"/>
-              <path id="qline" d="M8,300 L70,290 L120,300 L170,250 L220,266 L270,205 L320,232 L370,160 L420,150 L470,104 L532,66" fill="none" stroke="#28e0f0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#qglow)" stroke-dasharray="900" stroke-dashoffset="900">
-                <animate attributeName="stroke-dashoffset" from="900" to="0" dur="2.4s" begin="0.3s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" values="900;0"/>
-              </path>
-              <!-- end node -->
-              <circle cx="532" cy="66" r="5" fill="#28e0f0" filter="url(#qglow)"><animate attributeName="r" values="5;8;5" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.5;1" dur="1.8s" repeatCount="indefinite"/></circle>
-              <text x="14" y="28" fill="#64748b" font-family="'JetBrains Mono',monospace" font-size="12">growth of £1 · since 2008</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════
-       FOOTER
-       ════════════════════════════════════════════════════════════ -->
-  <footer class="tbp-footer" role="contentinfo">
-    <div class="tbp-container">
-      <div class="tbp-footer-top">
-        <div>
-          <div class="tbp-footer-brand">The Market<br>Brief Daily.</div>
-          <p class="tbp-footer-blurb">Independent macro and market structure research. Educational only, not investment advice.</p>
-        </div>
-        <div>
-          <h4>Content</h4>
-          <div class="tbp-footer-links">
-            <a href="/posts.html">Research</a>
-            <a href="/investments.html">Model Portfolios</a>
-            <a href="/methodology.html">Methodology</a>
-            <a href="/education.html">Education</a>
-            <a href="/quant/">Quant</a>
-            <a href="/glossary.html">Glossary</a>
-          </div>
-        </div>
-        <div>
-          <h4>Tools &amp; Reports</h4>
-          <div class="tbp-footer-links">
-            <a href="/tools/dcf.html">DCF Calculator</a>
-            <a href="/tools/macro-dashboard.html">Macro Dashboard</a>
-            <a href="/tools/cfa.html">CFA Study Tool</a>
-            <a href="/tools/bond-yield.html">Bond Yield</a>
-            <a href="/reports.html">Research Reports</a>
-            <a href="/subscription.html">Subscription</a>
-          </div>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <div class="tbp-footer-links">
-            <a href="/about.html">About</a>
-            <a href="/contact.html">Contact</a>
-            <a href="/disclaimer.html">Disclaimer</a>
-            <a href="/disclaimer.html#privacy">Privacy</a>
-            <a href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">Substack ↗</a>
-          </div>
-        </div>
-      </div>
-      <div class="tbp-footer-massive" aria-hidden="true">MarketBriefDaily.</div>
-      <div class="tbp-footer-bottom">
-        <span>© 2026 The Market Brief Daily. Educational research only, not investment advice.</span>
-        <div class="legal">
-          <a href="/disclaimer.html">Full disclaimer</a>
-          <a href="mailto:hello@marketbriefdaily.com">hello@marketbriefdaily.com</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/tbp.js?v=ai-navigation-2" defer></script>
-  <script>
-  // Live market ticker: replace the static fallback with data/ticker.json.
-  (function () {
-    var track = document.getElementById('tbpTickerTrack');
-    if (!track) return;
-    fetch('/data/ticker.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        var items = d && d.items;
-        if (!items || !items.length) return; // keep static fallback
-        function build() {
-          return items.map(function (it) {
-            var dir = it.dir === 'pos' ? 'pos' : (it.dir === 'neg' ? 'neg' : 'neut');
-            var s = document.createElement('span');
-            s.className = 'tbp-ticker-item';
-            s.innerHTML = '<span class="sym"></span><span></span><span class="' + dir + '"></span>';
-            s.children[0].textContent = it.sym;
-            s.children[1].textContent = it.value;
-            s.children[2].textContent = it.change;
-            return s;
-          });
-        }
-        track.replaceChildren();
-        build().forEach(function (n) { track.appendChild(n); });   // first pass
-        build().forEach(function (n) { track.appendChild(n); });   // duplicate for seamless loop
-      })
-      .catch(function () { /* leave static fallback in place */ });
-  })();
-  </script>
+<script>
+const D={"d": ["2008-01-04", "2008-01-11", "2008-01-18", "2008-01-25", "2008-02-01", "2008-02-08", "2008-02-15", "2008-02-22", "2008-02-29", "2008-03-07", "2008-03-14", "2008-03-21", "2008-03-28", "2008-04-04", "2008-04-11", "2008-04-18", "2008-04-25", "2008-05-02", "2008-05-09", "2008-05-16", "2008-05-23", "2008-05-30", "2008-06-06", "2008-06-13", "2008-06-20", "2008-06-27", "2008-07-04", "2008-07-11", "2008-07-18", "2008-07-25", "2008-08-01", "2008-08-08", "2008-08-15", "2008-08-22", "2008-08-29", "2008-09-05", "2008-09-12", "2008-09-19", "2008-09-26", "2008-10-03", "2008-10-10", "2008-10-17", "2008-10-24", "2008-10-31", "2008-11-07", "2008-11-14", "2008-11-21", "2008-11-28", "2008-12-05", "2008-12-12", "2008-12-19", "2008-12-26", "2009-01-02", "2009-01-09", "2009-01-16", "2009-01-23", "2009-01-30", "2009-02-06", "2009-02-13", "2009-02-20", "2009-02-27", "2009-03-06", "2009-03-13", "2009-03-20", "2009-03-27", "2009-04-03", "2009-04-10", "2009-04-17", "2009-04-24", "2009-05-01", "2009-05-08", "2009-05-15", "2009-05-22", "2009-05-29", "2009-06-05", "2009-06-12", "2009-06-19", "2009-06-26", "2009-07-03", "2009-07-10", "2009-07-17", "2009-07-24", "2009-07-31", "2009-08-07", "2009-08-14", "2009-08-21", "2009-08-28", "2009-09-04", "2009-09-11", "2009-09-18", "2009-09-25", "2009-10-02", "2009-10-09", "2009-10-16", "2009-10-23", "2009-10-30", "2009-11-06", "2009-11-13", "2009-11-20", "2009-11-27", "2009-12-04", "2009-12-11", "2009-12-18", "2009-12-25", "2010-01-01", "2010-01-08", "2010-01-15", "2010-01-22", "2010-01-29", "2010-02-05", "2010-02-12", "2010-02-19", "2010-02-26", "2010-03-05", "2010-03-12", "2010-03-19", "2010-03-26", "2010-04-02", "2010-04-09", "2010-04-16", "2010-04-23", "2010-04-30", "2010-05-07", "2010-05-14", "2010-05-21", "2010-05-28", "2010-06-04", "2010-06-11", "2010-06-18", "2010-06-25", "2010-07-02", "2010-07-09", "2010-07-16", "2010-07-23", "2010-07-30", "2010-08-06", "2010-08-13", "2010-08-20", "2010-08-27", "2010-09-03", "2010-09-10", "2010-09-17", "2010-09-24", "2010-10-01", "2010-10-08", "2010-10-15", "2010-10-22", "2010-10-29", "2010-11-05", "2010-11-12", "2010-11-19", "2010-11-26", "2010-12-03", "2010-12-10", "2010-12-17", "2010-12-24", "2010-12-31", "2011-01-07", "2011-01-14", "2011-01-21", "2011-01-28", "2011-02-04", "2011-02-11", "2011-02-18", "2011-02-25", "2011-03-04", "2011-03-11", "2011-03-18", "2011-03-25", "2011-04-01", "2011-04-08", "2011-04-15", "2011-04-22", "2011-04-29", "2011-05-06", "2011-05-13", "2011-05-20", "2011-05-27", "2011-06-03", "2011-06-10", "2011-06-17", "2011-06-24", "2011-07-01", "2011-07-08", "2011-07-15", "2011-07-22", "2011-07-29", "2011-08-05", "2011-08-12", "2011-08-19", "2011-08-26", "2011-09-02", "2011-09-09", "2011-09-16", "2011-09-23", "2011-09-30", "2011-10-07", "2011-10-14", "2011-10-21", "2011-10-28", "2011-11-04", "2011-11-11", "2011-11-18", "2011-11-25", "2011-12-02", "2011-12-09", "2011-12-16", "2011-12-23", "2011-12-30", "2012-01-06", "2012-01-13", "2012-01-20", "2012-01-27", "2012-02-03", "2012-02-10", "2012-02-17", "2012-02-24", "2012-03-02", "2012-03-09", "2012-03-16", "2012-03-23", "2012-03-30", "2012-04-06", "2012-04-13", "2012-04-20", "2012-04-27", "2012-05-04", "2012-05-11", "2012-05-18", "2012-05-25", "2012-06-01", "2012-06-08", "2012-06-15", "2012-06-22", "2012-06-29", "2012-07-06", "2012-07-13", "2012-07-20", "2012-07-27", "2012-08-03", "2012-08-10", "2012-08-17", "2012-08-24", "2012-08-31", "2012-09-07", "2012-09-14", "2012-09-21", "2012-09-28", "2012-10-05", "2012-10-12", "2012-10-19", "2012-10-26", "2012-11-02", "2012-11-09", "2012-11-16", "2012-11-23", "2012-11-30", "2012-12-07", "2012-12-14", "2012-12-21", "2012-12-28", "2013-01-04", "2013-01-11", "2013-01-18", "2013-01-25", "2013-02-01", "2013-02-08", "2013-02-15", "2013-02-22", "2013-03-01", "2013-03-08", "2013-03-15", "2013-03-22", "2013-03-29", "2013-04-05", "2013-04-12", "2013-04-19", "2013-04-26", "2013-05-03", "2013-05-10", "2013-05-17", "2013-05-24", "2013-05-31", "2013-06-07", "2013-06-14", "2013-06-21", "2013-06-28", "2013-07-05", "2013-07-12", "2013-07-19", "2013-07-26", "2013-08-02", "2013-08-09", "2013-08-16", "2013-08-23", "2013-08-30", "2013-09-06", "2013-09-13", "2013-09-20", "2013-09-27", "2013-10-04", "2013-10-11", "2013-10-18", "2013-10-25", "2013-11-01", "2013-11-08", "2013-11-15", "2013-11-22", "2013-11-29", "2013-12-06", "2013-12-13", "2013-12-20", "2013-12-27", "2014-01-03", "2014-01-10", "2014-01-17", "2014-01-24", "2014-01-31", "2014-02-07", "2014-02-14", "2014-02-21", "2014-02-28", "2014-03-07", "2014-03-14", "2014-03-21", "2014-03-28", "2014-04-04", "2014-04-11", "2014-04-18", "2014-04-25", "2014-05-02", "2014-05-09", "2014-05-16", "2014-05-23", "2014-05-30", "2014-06-06", "2014-06-13", "2014-06-20", "2014-06-27", "2014-07-04", "2014-07-11", "2014-07-18", "2014-07-25", "2014-08-01", "2014-08-08", "2014-08-15", "2014-08-22", "2014-08-29", "2014-09-05", "2014-09-12", "2014-09-19", "2014-09-26", "2014-10-03", "2014-10-10", "2014-10-17", "2014-10-24", "2014-10-31", "2014-11-07", "2014-11-14", "2014-11-21", "2014-11-28", "2014-12-05", "2014-12-12", "2014-12-19", "2014-12-26", "2015-01-02", "2015-01-09", "2015-01-16", "2015-01-23", "2015-01-30", "2015-02-06", "2015-02-13", "2015-02-20", "2015-02-27", "2015-03-06", "2015-03-13", "2015-03-20", "2015-03-27", "2015-04-03", "2015-04-10", "2015-04-17", "2015-04-24", "2015-05-01", "2015-05-08", "2015-05-15", "2015-05-22", "2015-05-29", "2015-06-05", "2015-06-12", "2015-06-19", "2015-06-26", "2015-07-03", "2015-07-10", "2015-07-17", "2015-07-24", "2015-07-31", "2015-08-07", "2015-08-14", "2015-08-21", "2015-08-28", "2015-09-04", "2015-09-11", "2015-09-18", "2015-09-25", "2015-10-02", "2015-10-09", "2015-10-16", "2015-10-23", "2015-10-30", "2015-11-06", "2015-11-13", "2015-11-20", "2015-11-27", "2015-12-04", "2015-12-11", "2015-12-18", "2015-12-25", "2016-01-01", "2016-01-08", "2016-01-15", "2016-01-22", "2016-01-29", "2016-02-05", "2016-02-12", "2016-02-19", "2016-02-26", "2016-03-04", "2016-03-11", "2016-03-18", "2016-03-25", "2016-04-01", "2016-04-08", "2016-04-15", "2016-04-22", "2016-04-29", "2016-05-06", "2016-05-13", "2016-05-20", "2016-05-27", "2016-06-03", "2016-06-10", "2016-06-17", "2016-06-24", "2016-07-01", "2016-07-08", "2016-07-15", "2016-07-22", "2016-07-29", "2016-08-05", "2016-08-12", "2016-08-19", "2016-08-26", "2016-09-02", "2016-09-09", "2016-09-16", "2016-09-23", "2016-09-30", "2016-10-07", "2016-10-14", "2016-10-21", "2016-10-28", "2016-11-04", "2016-11-11", "2016-11-18", "2016-11-25", "2016-12-02", "2016-12-09", "2016-12-16", "2016-12-23", "2016-12-30", "2017-01-06", "2017-01-13", "2017-01-20", "2017-01-27", "2017-02-03", "2017-02-10", "2017-02-17", "2017-02-24", "2017-03-03", "2017-03-10", "2017-03-17", "2017-03-24", "2017-03-31", "2017-04-07", "2017-04-14", "2017-04-21", "2017-04-28", "2017-05-05", "2017-05-12", "2017-05-19", "2017-05-26", "2017-06-02", "2017-06-09", "2017-06-16", "2017-06-23", "2017-06-30", "2017-07-07", "2017-07-14", "2017-07-21", "2017-07-28", "2017-08-04", "2017-08-11", "2017-08-18", "2017-08-25", "2017-09-01", "2017-09-08", "2017-09-15", "2017-09-22", "2017-09-29", "2017-10-06", "2017-10-13", "2017-10-20", "2017-10-27", "2017-11-03", "2017-11-10", "2017-11-17", "2017-11-24", "2017-12-01", "2017-12-08", "2017-12-15", "2017-12-22", "2017-12-29", "2018-01-05", "2018-01-12", "2018-01-19", "2018-01-26", "2018-02-02", "2018-02-09", "2018-02-16", "2018-02-23", "2018-03-02", "2018-03-09", "2018-03-16", "2018-03-23", "2018-03-30", "2018-04-06", "2018-04-13", "2018-04-20", "2018-04-27", "2018-05-04", "2018-05-11", "2018-05-18", "2018-05-25", "2018-06-01", "2018-06-08", "2018-06-15", "2018-06-22", "2018-06-29", "2018-07-06", "2018-07-13", "2018-07-20", "2018-07-27", "2018-08-03", "2018-08-10", "2018-08-17", "2018-08-24", "2018-08-31", "2018-09-07", "2018-09-14", "2018-09-21", "2018-09-28", "2018-10-05", "2018-10-12", "2018-10-19", "2018-10-26", "2018-11-02", "2018-11-09", "2018-11-16", "2018-11-23", "2018-11-30", "2018-12-07", "2018-12-14", "2018-12-21", "2018-12-28", "2019-01-04", "2019-01-11", "2019-01-18", "2019-01-25", "2019-02-01", "2019-02-08", "2019-02-15", "2019-02-22", "2019-03-01", "2019-03-08", "2019-03-15", "2019-03-22", "2019-03-29", "2019-04-05", "2019-04-12", "2019-04-19", "2019-04-26", "2019-05-03", "2019-05-10", "2019-05-17", "2019-05-24", "2019-05-31", "2019-06-07", "2019-06-14", "2019-06-21", "2019-06-28", "2019-07-05", "2019-07-12", "2019-07-19", "2019-07-26", "2019-08-02", "2019-08-09", "2019-08-16", "2019-08-23", "2019-08-30", "2019-09-06", "2019-09-13", "2019-09-20", "2019-09-27", "2019-10-04", "2019-10-11", "2019-10-18", "2019-10-25", "2019-11-01", "2019-11-08", "2019-11-15", "2019-11-22", "2019-11-29", "2019-12-06", "2019-12-13", "2019-12-20", "2019-12-27", "2020-01-03", "2020-01-10", "2020-01-17", "2020-01-24", "2020-01-31", "2020-02-07", "2020-02-14", "2020-02-21", "2020-02-28", "2020-03-06", "2020-03-13", "2020-03-20", "2020-03-27", "2020-04-03", "2020-04-10", "2020-04-17", "2020-04-24", "2020-05-01", "2020-05-08", "2020-05-15", "2020-05-22", "2020-05-29", "2020-06-05", "2020-06-12", "2020-06-19", "2020-06-26", "2020-07-03", "2020-07-10", "2020-07-17", "2020-07-24", "2020-07-31", "2020-08-07", "2020-08-14", "2020-08-21", "2020-08-28", "2020-09-04", "2020-09-11", "2020-09-18", "2020-09-25", "2020-10-02", "2020-10-09", "2020-10-16", "2020-10-23", "2020-10-30", "2020-11-06", "2020-11-13", "2020-11-20", "2020-11-27", "2020-12-04", "2020-12-11", "2020-12-18", "2020-12-25", "2021-01-01", "2021-01-08", "2021-01-15", "2021-01-22", "2021-01-29", "2021-02-05", "2021-02-12", "2021-02-19", "2021-02-26", "2021-03-05", "2021-03-12", "2021-03-19", "2021-03-26", "2021-04-02", "2021-04-09", "2021-04-16", "2021-04-23", "2021-04-30", "2021-05-07", "2021-05-14", "2021-05-21", "2021-05-28", "2021-06-04", "2021-06-11", "2021-06-18", "2021-06-25", "2021-07-02", "2021-07-09", "2021-07-16", "2021-07-23", "2021-07-30", "2021-08-06", "2021-08-13", "2021-08-20", "2021-08-27", "2021-09-03", "2021-09-10", "2021-09-17", "2021-09-24", "2021-10-01", "2021-10-08", "2021-10-15", "2021-10-22", "2021-10-29", "2021-11-05", "2021-11-12", "2021-11-19", "2021-11-26", "2021-12-03", "2021-12-10", "2021-12-17", "2021-12-24", "2021-12-31", "2022-01-07", "2022-01-14", "2022-01-21", "2022-01-28", "2022-02-04", "2022-02-11", "2022-02-18", "2022-02-25", "2022-03-04", "2022-03-11", "2022-03-18", "2022-03-25", "2022-04-01", "2022-04-08", "2022-04-15", "2022-04-22", "2022-04-29", "2022-05-06", "2022-05-13", "2022-05-20", "2022-05-27", "2022-06-03", "2022-06-10", "2022-06-17", "2022-06-24", "2022-07-01", "2022-07-08", "2022-07-15", "2022-07-22", "2022-07-29", "2022-08-05", "2022-08-12", "2022-08-19", "2022-08-26", "2022-09-02", "2022-09-09", "2022-09-16", "2022-09-23", "2022-09-30", "2022-10-07", "2022-10-14", "2022-10-21", "2022-10-28", "2022-11-04", "2022-11-11", "2022-11-18", "2022-11-25", "2022-12-02", "2022-12-09", "2022-12-16", "2022-12-23", "2022-12-30", "2023-01-06", "2023-01-13", "2023-01-20", "2023-01-27", "2023-02-03", "2023-02-10", "2023-02-17", "2023-02-24", "2023-03-03", "2023-03-10", "2023-03-17", "2023-03-24", "2023-03-31", "2023-04-07", "2023-04-14", "2023-04-21", "2023-04-28", "2023-05-05", "2023-05-12", "2023-05-19", "2023-05-26", "2023-06-02", "2023-06-09", "2023-06-16", "2023-06-23", "2023-06-30", "2023-07-07", "2023-07-14", "2023-07-21", "2023-07-28", "2023-08-04", "2023-08-11", "2023-08-18", "2023-08-25", "2023-09-01", "2023-09-08", "2023-09-15", "2023-09-22", "2023-09-29", "2023-10-06", "2023-10-13", "2023-10-20", "2023-10-27", "2023-11-03", "2023-11-10", "2023-11-17", "2023-11-24", "2023-12-01", "2023-12-08", "2023-12-15", "2023-12-22", "2023-12-29", "2024-01-05", "2024-01-12", "2024-01-19", "2024-01-26", "2024-02-02", "2024-02-09", "2024-02-16", "2024-02-23", "2024-03-01", "2024-03-08", "2024-03-15", "2024-03-22", "2024-03-29", "2024-04-05", "2024-04-12", "2024-04-19", "2024-04-26", "2024-05-03", "2024-05-10", "2024-05-17", "2024-05-24", "2024-05-31", "2024-06-07", "2024-06-14", "2024-06-21", "2024-06-28", "2024-07-05", "2024-07-12", "2024-07-19", "2024-07-26", "2024-08-02", "2024-08-09", "2024-08-16", "2024-08-23", "2024-08-30", "2024-09-06", "2024-09-13", "2024-09-20", "2024-09-27", "2024-10-04", "2024-10-11", "2024-10-18", "2024-10-25", "2024-11-01", "2024-11-08", "2024-11-15", "2024-11-22", "2024-11-29", "2024-12-06", "2024-12-13", "2024-12-20", "2024-12-27", "2025-01-03", "2025-01-10", "2025-01-17", "2025-01-24", "2025-01-31", "2025-02-07", "2025-02-14", "2025-02-21", "2025-02-28", "2025-03-07", "2025-03-14", "2025-03-21", "2025-03-28", "2025-04-04", "2025-04-11", "2025-04-18", "2025-04-25", "2025-05-02", "2025-05-09", "2025-05-16", "2025-05-23", "2025-05-30", "2025-06-06", "2025-06-13", "2025-06-20", "2025-06-27", "2025-07-04", "2025-07-11", "2025-07-18", "2025-07-25", "2025-08-01", "2025-08-08", "2025-08-15", "2025-08-22", "2025-08-29", "2025-09-05", "2025-09-12", "2025-09-19", "2025-09-26", "2025-10-03", "2025-10-10", "2025-10-17", "2025-10-24", "2025-10-31", "2025-11-07", "2025-11-14", "2025-11-21", "2025-11-28", "2025-12-05", "2025-12-12", "2025-12-19", "2025-12-26", "2026-01-02", "2026-01-09", "2026-01-16", "2026-01-23", "2026-01-30", "2026-02-06", "2026-02-13", "2026-02-20", "2026-02-27", "2026-03-06", "2026-03-13", "2026-03-20", "2026-03-27", "2026-04-03", "2026-04-10", "2026-04-17", "2026-04-24", "2026-05-01", "2026-05-08", "2026-05-15", "2026-05-22", "2026-05-29", "2026-06-05", "2026-06-12", "2026-06-19"], "rv": [0.00052, 0.01018, -0.04065, 0.00794, 0.02683, -0.00654, -0.00873, 0.01395, 0.00101, -0.031, 0.02058, -0.00066, -3e-05, 0.01519, 0.00193, 0.00271, -4e-05, 0.00769, 0.01616, 0.01848, -0.02716, -0.00588, 0.00566, -0.0037, -0.01621, -0.00751, 0.00273, -0.0093, -0.01337, -0.00911, 0.01262, 0.01865, 0.01678, 0.01801, 0.0194, 0.00447, -0.01168, -0.02249, -0.00487, 0.02027, -0.01957, -0.00893, 0.07419, -0.01793, 0.02821, 0.04016, 0.03225, 0.01193, 0.05263, 0.00084, 0.04601, 0.01082, -0.01262, -0.04054, 0.01887, 0.01249, -0.04274, -0.0042, 0.02073, 0.01037, -0.01429, 0.01028, 0.00189, -0.00567, 0.00227, -0.02761, 0.00252, -0.00876, 0.01185, -0.02162, -0.00245, 0.01065, -0.02422, 0.00144, -0.00039, -0.03343, -0.01843, 0.00124, -0.00216, -0.01516, 0.03834, 0.0204, -0.01237, 0.02256, 0.00211, 0.02293, 0.01891, -0.02204, 0.03525, 0.07239, -0.02912, -0.02945, 0.0838, 0.00193, -0.01103, -0.07778, 0.02923, 0.01977, 0.0082, 0.00363, 0.0183, 0.00538, 0.00296, 0.04852, -0.03046, 0.08055, -0.0365, -0.08372, -0.0262, 0.00639, 0.01851, 0.05852, 0.00783, 0.06606, 0.01045, 0.02938, 0.01715, 0.0082, 0.02671, -0.00743, 0.04723, -0.04564, -0.05491, 0.0435, -0.04392, 0.02231, -0.01137, 0.00594, 0.00706, -0.03778, -0.05708, 0.07333, -0.02788, 0.03205, -0.01552, 6e-05, 0.00365, 0.00805, 0.00038, 0.02205, -0.00311, -0.00085, 0.01826, 0.00741, 0.00749, -0.00601, 0.01825, 0.00073, 0.01027, -0.02396, 0.00075, 0.01017, 0.09636, 0.0104, 0.01624, 0.038, 0.00538, 0.01604, 0.01287, -0.02123, -0.01238, 0.04571, 0.03367, 0.02062, -0.02884, -0.00483, -0.01346, -0.0356, 0.04382, 0.02857, -0.0149, -0.01094, 0.01545, 0.03973, -0.03264, 0.00381, -0.00221, -0.00835, -0.04733, -0.04639, 0.0118, -0.00723, 0.11209, 0.01909, -0.0443, 0.03299, -0.0757, -0.11817, 0.00435, -0.0083, 0.0152, 0.01366, 0.0029, 0.01547, -0.01076, -0.0126, 0.00951, 0.00064, -0.00409, 0.0206, -0.00586, 0.01074, -0.00106, -0.00229, 0.01851, -0.00568, -0.00721, -0.0043, 0.01335, -0.00238, 0.02422, -0.01986, -0.0066, 0.01906, -0.0018, 0.01578, 0.01705, -0.01933, 0.01059, 0.05268, -0.01644, 0.00716, -0.00822, -0.04437, 0.00663, 0.033, -0.0532, -0.01992, -0.06762, 0.04441, -0.04359, 0.05551, 0.02283, -0.01664, 0.03843, -0.00438, 0.01341, -0.00842, 0.02444, 0.021, 0.01129, 0.00653, -0.0125, 0.0027, 0.03812, 0.02614, -0.01165, -0.02649, 0.03271, -0.03759, 0.00116, -0.03552, -0.00161, -0.03516, -0.02066, 0.0651, 0.00293, 0.00327, -0.01043, 0.01157, -0.03083, 0.0979, 0.00609, 0.03125, 0.04051, 0.00915, 0.01769, 0.01858, 0.00595, 0.00605, 0.0626, 0.01218, -0.01019, 0.0198, -0.03462, 0.03938, -0.04118, 0.02755, 0.03375, 0.02987, 0.05593, -0.0104, -0.03725, -0.00575, -0.02773, -0.0286, 0.01023, 0.0165, 0.03129, 0.01685, -0.01077, 0.0433, -0.0488, -0.05529, 0.0072, -0.03319, 0.02265, 0.01092, 0.01114, -0.02581, -0.00755, 0.02912, 0.03853, 0.01606, 0.01266, 0.01092, 0.03858, 0.00171, -0.00693, -0.00087, -0.03728, 0.05725, 0.02653, -0.01448, 0.01398, 0.00029, -0.07641, -0.00318, 0.01766, 0.0251, -0.00099, 0.02774, 0.01689, -0.02922, 0.03131, -0.0142, 0.00866, -0.06222, 0.05511, -0.00285, 0.01723, -0.00598, 0.01202, 0.02114, 0.03564, 0.02208, -0.0203, 0.02588, 0.0008, 0.01434, -0.01249, 0.01263, 0.00724, -0.05407, 0.01269, 0.03934, 0.04423, 0.01837, 0.01731, -0.02556, 0.01526, -0.0223, 0.00089, -0.05998, -0.00273, 0.04319, 0.05576, 0.02818, 0.01724, 0.01512, 0.00228, -0.00164, -0.0313, 0.02557, 0.00815, -0.00698, 0.0157, -0.00917, 0.01902, -0.01684, 0.01093, 0.02988, 0.0068, -0.00104, -0.03169, -0.01123, 0.06978, -0.04592, 0.00834, 0.04417, -0.0331, 0.02649, -0.03715, 0.00281, -0.01823, 0.01047, 0.00658, -0.02384, -0.00683, -0.00108, -0.00731, -0.03097, 0.02037, 0.02896, -0.02463, 0.01069, -0.01092, 0.00417, -0.06721, 0.00914, -0.00865, 0.00079, -0.00476, 0.00745, 0.01188, 0.00128, 0.00416, 0.0163, 0.00281, 0.0092, -0.03732, 0.03205, 0.00788, -0.00101, -0.03482, 0.00471, 0.02764, -0.00613, -0.04753, -0.00886, 0.0168, 0.00807, -0.01631, 0.00738, 0.01659, 0.01943, -0.00071, -0.00658, -0.00033, 0.01544, 0.00109, 0.01521, 0.00928, -0.0138, -0.02034, 0.00702, -0.00045, -0.01498, 0.01141, 0.02738, -0.00228, -0.01114, -0.05044, 0.1281, 0.03512, -0.01727, 0.01333, 0.01012, 0.00741, 0.01789, -0.01633, -0.01654, 0.00527, -0.05572, 0.01194, 0.03779, 0.01077, 0.02366, -0.00711, 0.00821, -0.01014, -0.05958, 0.06093, 0.02962, 0.02394, -0.0242, 0.07004, 0.01133, 0.01667, -0.01895, 0.02394, 0.01938, -0.01735, 5e-05, 0.01036, 0.0228, 0.03231, 0.00956, 0.03644, -0.00536, -0.01155, -0.04376, 0.02462, -0.00484, -0.02976, -0.00243, 0.02739, 0.0059, -0.00442, -0.00692, 0.03426, 0.0273, 0.00386, 7e-05, 0.0116, -0.04174, 0.00086, 0.03491, 0.01437, -0.00851, -0.0019, -0.00942, -0.00446, 0.02184, 0.02129, -0.01848, 0.0038, -0.01543, 0.0224, 0.04915, -0.00074, 0.02154, 0.00515, 0.01472, -0.01074, -0.00222, 0.01171, 0.014, 0.00688, 0.02467, 0.01113, -0.00346, 0.04345, 0.03639, -0.01036, 0.02974, -0.09009, -0.07512, 0.017, 0.00207, -0.02435, 0.01812, -0.01804, -0.03874, 0.01308, -0.00756, 0.00825, 0.00787, 0.00235, 0.01448, 0.03624, -0.01441, 0.01574, 0.02321, 0.02121, 0.00924, -0.01579, -0.01166, 0.01772, 0.03382, 0.00951, 0.00668, 0.02362, 0.00933, 0.02187, 0.01523, 0.00763, -0.01727, 0.00923, 0.00415, 0.00667, -0.01829, -0.11668, 0.00958, -0.04734, -0.00657, 0.01372, -0.00032, -0.02352, 0.02707, -0.03373, -0.00365, -0.05116, 0.02192, 0.01108, 0.00644, 0.00575, -0.0089, 0.01747, 0.0161, 0.05453, -0.00816, -0.01404, -0.02861, 0.05053, -0.00254, 0.02839, 0.0421, 0.01146, 0.00219, 0.0346, -0.00712, -0.03958, -0.00041, -0.01018, -0.04511, 0.08481, 0.01149, 0.0448, -0.00275, 0.04703, 0.01775, -0.02295, 0.04192, -0.03383, -0.01065, -0.00238, -0.03112, 0.04591, 0.00706, -0.00204, -0.01211, 0.00144, -0.00876, -0.003, -0.02327, 0.02803, 0.02583, 0.02326, 0.01411, -0.0069, 0.02393, -0.01747, -0.00561, 0.06811, 0.01743, -0.01098, 0.02816, 0.0405, -0.02012, -0.0414, 0.0812, 0.02232, -0.00614, -0.18649, 0.01858, -0.04387, 0.01651, 0.00666, -0.00694, 0.01092, 0.00524, 0.01567, -0.01788, 0.0083, 0.01009, -0.0038, -0.00786, -0.02569, 0.0063, 0.00758, 0.00159, 0.00174, 0.0048, 0.00955, 0.00081, -0.01139, 0.04908, 0.00748, 0.00587, 0.0661, -0.05465, -0.00736, -0.01918, -0.00598, 0.01654, 0.03366, 0.00306, -0.01927, -0.06922, 0.07786, 0.02351, -0.01791, 0.01931, 0.02754, -0.00717, 0.00825, -0.00069, 0.02001, 0.04857, -0.04414, 0.04209, -0.06368, 0.06827, 0.01473, -0.01984, -0.04766, 0.02867, 0.03518, -0.01218, 0.03375, 0.01678, 0.06349, 0.0281, -0.00676, -0.00503, 0.03258, -0.04689, -0.01587, 0.02271, 0.0174, 0.00338, -0.03432, 0.06365, 0.04785, 0.00185, -0.02382, 0.04651, -0.01982, 0.01561, 0.02386, 0.00013, 0.02778, 0.00275, -0.0378, -0.01005, 0.01471, -0.02845, 0.00039, 0.03919, 0.02341, 0.03051, 0.06569, 0.0039, -0.00485, -0.03478, 0.00948, 0.07492, -0.03958, 0.03724, 0.00497, -0.04365, -0.02005, -0.06301, 0.01553, 0.00387, -0.00157, -0.01618, 0.02195, 0.001, 0.00425, 0.01907, 0.02124, -0.00302, 0.00524, -0.00359, -0.01044, 0.00887, 0.00764, -0.00664, -0.02206, 0.01285, 0.00562, -0.00655, -0.01541, 0.02, -0.00433, 0.01986, 0.01325, -0.01661, -0.00746, 0.00365, 0.00292, 0.03261, -0.00583, 0.02615, 0.01857, -0.00741, 0.01703, 0.00039, 0.00871, -0.00576, 0.01994, -0.02219, 0.02531, -0.05727, -0.01388, -0.02247, -0.02092, -0.00528, -0.00617, 0.01618, 0.00282, 0.0147, -0.00812, -0.01582, 0.00981, 0.01379, 0.00532, 0.01257, -0.02057, 0.0242, -0.04431, -0.01746, -0.00737, 0.02372, -0.00665, 0.00935, 0.00492, 0.01199, -0.02307, -3e-05, 0.03957, 0.01282, 0.02461, 0.00801, 0.04069, -0.02797, 0.0617, -0.0365, 0.02151, 0.0367, 0.02796, -0.04263, -0.00095, -0.05147, 0.02953, 0.04891, -0.01096, 0.0051, -0.0532, -0.00962, -0.00219, -0.0055, -0.01672, -0.02502, 0.04882, 0.02528, 0.02892, 0.01284, 0.00794, 0.00504, 0.03373, 0.02756, 0.003, -0.03038, 0.03314, 0.0308, 0.02234, 0.0302, 0.0391, -0.007, 0.03312, 0.02912, -0.01672, 0.00383, 0.05921, 0.01614, -0.01725, -0.0233, -0.05459, 0.052, -0.00054, 0.04846, 0.02595, -0.00617, -0.01229, 0.01867, 0.03955, 0.025, 0.00238, 0.03794, 0.00449, -0.04884, -0.02009, -0.02732, -0.01489, 0.04479, 0.00552, -0.00024, -0.0802, 0.07843, 0.01819, 0.00255, 0.02218, 0.02749, 0.02343, -0.02042, -0.02566, 0.09653, -0.02459, 0.04547, 0.01392, 0.01326, -0.0102, -0.03388, 0.00729, 0.00207, -0.02248, 0.0509, 0.01953, -0.0231, -0.0042, 0.02123, -0.04175, -0.01968, -0.07419, -0.037, 0.00729, -0.01705, -0.10023, 0.02036, -0.00449, 0.01965, 0.01251, 0.00519, 0.02483, -0.02229, 0.00504, 0.01861, -0.00355, 0.01167, 0.02806, 0.03783, 0.0004, 0.02407, 0.02715, -0.03342, 0.03727, 0.01498, 0.01631, -0.00843, 0.01758, 0.02875, 0.02984, 0.01219, 0.01942, -0.04044, 0.03546, 0.04408, 0.02148, -0.03452, 0.00627, -0.02806, 0.06419, -0.00283, -0.01438, 0.00493, 0.02292, -0.02206, 0.04104, -0.00162, -0.00925, -0.01675, 0.02249, -0.02152, 0.03437, -0.00605, -0.0374, -0.03427, -0.04452, -0.02625, 0.02534, 0.02732, 0.04589, 0.01372, 0.00295, 0.05583, 0.0183, 0.01339, 0.02928, -0.05711, 0.01185, -0.00136], "rs": [-0.02823, 0.0001, -0.06203, 0.00121, 0.05668, -0.03715, 0.00816, 0.00074, -0.02305, -0.0439, -0.00373, 0.04227, -0.00935, 0.04105, -0.0196, 0.03005, 0.0156, 0.01975, -0.00985, 0.02585, -0.04765, 0.01945, -0.02263, 0.01084, -0.04193, -0.04069, -0.00423, -0.02251, 0.0124, 0.00053, 0.01342, 0.0546, 0.03576, 0.00186, 0.01094, -0.00487, 2e-05, -0.03079, -0.03132, -0.05178, -0.16593, 0.03728, 0.01519, 0.10154, -0.00453, -0.02096, -0.09267, 0.09918, 0.02116, -0.00452, -0.00395, 0.01611, 0.07102, -0.083, -0.0164, 0.04449, -0.05675, 0.03504, -0.02102, -0.06964, -0.03391, -0.05438, 0.109, -0.0142, 0.07146, -0.00289, 0.03042, 0.0052, 0.00092, 0.00087, 0.03487, -0.04076, -0.04435, 0.02229, 0.03404, -0.02102, -0.03188, -0.00258, -0.00801, -0.016, 0.06267, 0.03447, -0.00791, 0.02542, 0.00444, 0.02428, 0.01874, -0.0206, 0.00877, 0.04926, -0.00326, -0.01271, 0.04912, -0.01701, -0.00452, -0.04979, 0.02375, 0.01988, 0.00757, 0.00207, 0.01468, 0.01506, 0.00385, 0.03152, -0.02192, 0.03822, -0.02311, -0.02944, -0.00897, 0.01394, 0.01035, 0.04426, 0.01112, 0.03893, 0.00507, 0.02186, 0.01335, -0.01026, 0.0043, -0.00121, 0.01933, -0.01941, -0.03079, 0.04089, -0.0382, 0.00433, -0.02365, 0.02014, 0.00435, -0.0498, -0.0611, 0.06597, -0.02746, 0.0263, -0.01712, 0.00618, -0.01753, -0.00652, -0.00258, 0.04607, 0.00337, 0.00133, 0.01741, -0.00422, 0.00637, 0.00198, 0.02437, -0.00277, 0.00376, -0.01017, 0.0041, 0.00592, 0.04563, 0.00111, 0.01294, 0.02547, -0.00095, 0.01015, -0.00817, -0.01138, -0.00612, 0.01364, 0.0173, 0.00561, -0.0143, -0.00694, 0.00051, -0.02399, 0.02907, 0.01965, -0.01973, -0.00298, -0.0019, 0.01152, -0.00049, 0.00506, -1e-05, -0.01011, -0.02172, -0.02186, 0.01328, 0.00651, 0.05463, 0.00779, -0.03036, 0.01104, -0.04166, -0.06394, -0.01584, -0.06257, 0.06177, 0.00486, -0.00342, 0.06604, -0.03943, -0.01862, 0.03355, 0.03839, 0.00816, 0.01854, -0.02118, 0.01543, -0.02533, -0.02929, 0.05913, 0.01244, -0.02207, 0.02907, 0.00996, 0.01198, 0.01934, 0.01447, -0.01333, 0.01284, -0.00197, 0.01558, 0.00778, -0.01065, 0.01037, 0.03226, -0.01245, 1e-05, 0.00084, -0.02688, -0.00052, 0.01033, -0.02495, -0.00676, -0.02198, 0.02639, -0.01327, 0.03007, 0.01099, -0.00801, 0.02519, -0.00525, 0.00861, -0.01331, 0.01827, 0.01587, 0.00324, 0.00281, -0.01239, 0.0018, 0.01325, 0.00618, -0.00812, -0.0137, 0.01799, -0.01368, 0.00281, -0.01796, 0.00048, -0.01444, -0.00599, 0.03159, -0.00059, 0.00127, -0.00626, 0.0022, -0.00975, 0.04747, -0.00023, 0.0203, 0.02541, 0.00104, 0.01393, 0.01651, 0.01321, 0.00787, 0.03135, 0.00272, -0.00753, 0.01041, -0.01596, 0.01246, -0.01397, 0.00764, 0.0132, 0.01862, 0.0329, 0.00217, -0.01995, -0.01588, -0.01684, -0.0076, 0.02559, 0.01514, 0.03402, 0.00703, -0.01073, 0.02836, -0.03608, -0.0272, 0.00766, -0.01208, 0.00918, 0.00597, -0.00162, -0.01057, -0.00751, 0.01927, 0.01352, 0.00574, 0.01123, 0.00337, 0.01751, -0.00378, -0.00838, 9e-05, -0.01599, 0.02335, 0.00943, -0.00713, 0.00493, 0.00498, -0.04237, 0.00427, 0.01932, 0.00354, -0.00097, 0.01121, 0.00757, -0.01224, 0.01993, -0.00977, 0.00546, -0.03659, 0.02632, -0.0019, 0.00438, -0.0029, 0.00881, 0.00791, 0.0209, 0.00884, -0.01512, 0.00933, 0.00026, 0.00464, -0.00676, 0.0077, 0.00614, -0.02063, 0.00752, 0.02153, 0.02428, 0.00705, 0.02016, -0.00728, 0.00119, -0.00757, 0.00355, -0.02819, -0.00922, 0.04656, 0.02845, 0.0185, 0.01332, 0.01242, 0.00061, 0.00681, -0.03688, 0.03716, 0.0163, -0.01556, 0.02666, -0.01889, 0.02794, -0.03118, 0.01399, 0.0162, 0.00513, -0.00262, -0.00399, 0.0155, 0.03602, -0.02856, 0.00528, 0.02544, -0.02367, 0.00898, -0.02401, 0.00085, -0.01936, 0.00951, 0.01363, -0.00946, -0.00815, -0.0148, 0.00376, -0.00361, 0.01638, 0.00842, -0.01518, 0.00652, -0.00638, 0.00038, -0.05974, 0.02543, -0.02395, 0.00964, -0.00953, 0.00886, 0.01701, 0.01819, 0.00176, 0.02672, 0.00594, 0.0177, -0.03726, 0.0298, 0.01368, -0.00204, -0.03857, 0.01213, 0.03194, -0.00494, -0.04624, -0.00786, 0.02871, 0.00722, -0.04436, -0.00025, 0.03947, 0.04277, 0.01226, 0.00364, -0.00013, 0.01926, 0.00098, 0.01003, 0.00971, -0.00669, -0.03212, 0.0052, -0.00139, -0.00715, 0.01866, 0.0182, -0.00503, -0.00017, -0.03361, 0.12812, 0.0454, -0.01864, 0.01503, 0.00584, 0.00738, 0.01476, -0.01572, -0.00781, -0.00113, -0.0259, 0.01023, 0.02468, 0.011, 0.03915, 0.0057, 0.00121, 0.00021, -0.04218, 0.03075, 0.02127, 0.01034, -0.01909, 0.03148, 0.01232, 0.01432, -0.0099, 0.00522, 0.02065, -0.01536, -0.01077, 0.00765, 0.01123, 0.01619, 0.00165, 0.03019, 0.00657, -0.01416, -0.02658, 0.01129, -0.00151, -0.01453, -0.01424, 0.00767, 0.00436, -0.00043, -0.00795, 0.01624, 0.01371, 0.00984, -0.00108, 0.00836, -0.03093, 0.00419, 0.01632, 0.00396, -0.00838, -0.00311, -0.00058, 0.00286, 0.01243, 0.00263, -0.01747, -0.00671, -0.01232, 0.01839, 0.03702, -0.00918, 0.01719, 0.00389, 0.00878, -0.00831, -0.00513, 0.00163, -0.00101, 0.00737, 0.01276, 0.00769, -0.00691, 0.01611, 0.01728, -0.01666, 0.00354, -0.04669, -0.02804, 0.03187, 0.01675, -0.00787, 0.03411, -0.02223, -0.07064, 0.02597, -0.01158, 0.00446, 0.01633, 0.01181, 0.02349, 0.02939, -0.00498, 0.0129, 0.01245, 0.00694, 0.01294, -0.00797, 0.00045, 0.0037, 0.01863, 0.01241, -0.00036, 0.01476, 0.01321, 0.01572, 0.00103, -0.00581, -0.00277, -0.00294, -0.00376, 0.01028, -0.00583, -0.05645, 0.01722, -0.02458, 0.01061, 0.01666, 0.00867, -0.04646, 0.0546, -0.04338, -0.00211, -0.07159, 0.03121, 0.02013, 0.01604, 0.01066, -0.01302, 0.01705, 0.01391, 0.0376, -0.01237, -0.01234, -0.00836, 0.01657, 0.00222, 0.01744, 0.01996, 0.00713, 0.00425, 0.01941, -0.00843, -0.01839, 0.00859, -0.00031, -0.02232, 0.03767, 0.00705, 0.01909, -0.00101, 0.02631, 0.0121, -0.01302, 0.0235, -0.00479, -0.00501, -0.00523, -0.02675, 0.03219, 0.00778, 0.00975, -0.0203, 0.00585, -0.00439, -0.0008, -0.02833, 0.01442, 0.00726, 0.02175, 0.00125, -0.0056, 0.01132, -0.01691, -0.01592, 0.05144, 0.00782, -0.01282, 0.01661, 0.01849, -0.01269, -0.0191, 0.04522, 0.00718, 0.00034, -0.112, -0.00074, -0.0672, -0.06547, 0.04349, -0.03599, 0.11552, 0.02762, -0.00197, -0.01884, 0.0513, -0.0097, 0.03288, 0.02186, 0.02542, -0.04495, 0.03134, -0.02772, 0.03717, 0.00597, 0.01668, -0.01603, -0.01245, 0.02308, 0.01198, -0.00358, 0.03432, -0.02747, 0.00972, -0.01906, 0.01122, 0.00536, 0.03462, 0.00425, -0.01775, -0.04497, 0.0554, 0.02406, -0.01729, 0.0154, 0.0094, 0.00152, -0.00757, 0.00431, 0.00391, 0.02433, -0.02279, 0.01571, -0.03314, 0.05141, 0.00288, -0.01783, -0.02763, 0.01688, 0.02015, -0.00377, 0.0297, 0.00541, 0.03469, 0.01026, -0.0052, -0.00674, 0.0155, -0.02382, -0.0134, 0.011, 0.01278, -0.00022, -0.00264, 0.02978, 0.0283, 0.00187, -0.01238, 0.02407, -0.01684, 0.01174, 0.01621, 0.00744, 0.01024, -0.00349, -0.01707, -0.00282, 0.01115, -0.00343, -0.0028, 0.01467, 0.00725, 0.01283, 0.04227, 0.00791, -0.00643, -0.00752, -0.01104, 0.04416, -0.027, 0.02116, -0.00168, -0.02123, -0.01603, -0.0495, 0.02484, -0.00041, -0.01499, -0.01899, 0.02661, -0.0111, -0.00962, 0.05688, 0.01565, 0.00422, -0.00594, -0.0219, -0.02357, 0.01068, 0.00645, -0.01074, -0.05002, 0.05267, -0.00837, -0.04396, -0.04682, 0.07438, -0.01463, 0.03075, 0.00666, 0.01248, 0.02759, 0.00483, 0.02977, 0.01021, -0.03104, -0.0092, 0.03907, -0.04212, -0.02971, -0.02104, 0.01638, -0.02659, 0.05427, 0.00839, 0.00163, 0.0114, -0.02001, -0.00533, -0.00065, -0.03166, -0.01722, 0.01145, -0.00261, 0.02705, 0.00117, -0.02064, 0.02294, 0.03243, -0.00178, 0.00988, -0.03015, 0.02535, -0.0429, -0.00132, 0.00064, 0.02564, -0.00464, 0.00105, 0.00615, 0.00448, -0.0147, 0.00348, 0.02493, 0.011, 0.00192, 0.00195, 0.00788, -0.01123, 0.03399, -0.02062, -0.00564, 0.02649, 0.01669, -0.01617, 0.00104, -0.02669, 0.02054, 0.01903, 0.00309, 0.00458, -0.02071, 0.00045, 0.00623, 0.00493, -0.0202, -0.02494, 0.05371, 0.01153, 0.00679, 0.00045, 0.00051, 0.00575, 0.00939, 0.01608, -0.00036, -0.01167, 0.01125, 0.01747, 0.01045, 0.01113, 0.02404, -0.00169, 0.01152, 0.0129, -0.01701, 0.00487, 0.0291, 0.00716, -0.01071, -0.00792, -0.02159, 0.0206, 0.00343, 0.01989, 0.00479, -0.00176, -0.00676, 0.00762, 0.01947, 0.01395, 0.00063, 0.01099, -0.0041, -0.02176, -0.00097, -0.01137, -0.00128, 0.03095, -0.00434, -0.00246, -0.04219, 0.04364, 0.00279, -0.00423, 0.0243, 0.01679, 0.01224, -0.00626, -0.00803, 0.04072, 0.00351, 0.02337, 0.0029, 0.00379, 0.00051, -0.00423, 0.00398, 0.00687, -0.01291, 0.0347, 0.00775, -0.01569, -0.00284, 0.00469, -0.02431, -0.00398, -0.05228, -0.02828, 0.00435, -0.01354, -0.10016, 0.06458, -0.03212, 0.03879, 0.03236, -0.00043, 0.04725, -0.03355, 0.01174, 0.01051, -0.00709, 0.0141, 0.01148, 0.02116, 0.00376, 0.01736, 0.00935, -0.00197, 0.00645, 0.00392, 0.01122, -0.00719, 0.00837, 0.00583, 0.01391, 0.01358, 0.00289, -0.0138, 0.00677, 0.02839, 0.01999, -0.0149, 0.00058, -0.01415, 0.02472, -0.00271, -0.01083, 0.00161, 0.005, -0.00775, 0.01865, 0.00075, -0.01237, -0.01821, 0.01913, -0.02005, 0.02322, -0.00723, -0.01, -0.01465, -0.0234, -0.01572, 0.04252, 0.02062, 0.03773, 0.00981, -0.00071, 0.0271, 0.01439, 0.00566, 0.01364, -0.02375, 0.00668, -0.002], "stats": {"all": {"start": "2008-01-02", "v": {"cagr": 20.8, "vol": 21.7, "sharpe": 0.98, "mdd": -26.5}, "s": {"cagr": 13.6, "vol": 20.4, "sharpe": 0.73, "mdd": -32.1}}, "10y": {"start": "2016-06-17", "v": {"cagr": 24.1, "vol": 22.3, "sharpe": 1.08, "mdd": -26.5}, "s": {"cagr": 16.2, "vol": 19.4, "sharpe": 0.87, "mdd": -26.0}}, "5y": {"start": "2021-06-17", "v": {"cagr": 25.1, "vol": 22.5, "sharpe": 1.11, "mdd": -26.5}, "s": {"cagr": 14.4, "vol": 18.0, "sharpe": 0.84, "mdd": -22.2}}, "3y": {"start": "2023-06-17", "v": {"cagr": 30.0, "vol": 24.4, "sharpe": 1.2, "mdd": -26.5}, "s": {"cagr": 18.6, "vol": 16.3, "sharpe": 1.12, "mdd": -22.2}}}, "end": "2026-06-17"};const NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg=document.getElementById('svg'),plot=document.getElementById('plot'),tip=document.getElementById('tip');let cur='all',V,hi=-1,drawn=false;
+function draw(anim){
+ const st=D.stats[cur],i0=Math.max(0,D.d.findIndex(x=>x>=st.start)),d=D.d.slice(i0);let a=100,b=100;const nv=[],ns=[];
+ D.rv.slice(i0).forEach((r,i)=>{a*=1+r;b*=1+D.rs[i0+i];nv.push(a);ns.push(b)});const n=d.length;
+ const W=Math.max(280,plot.clientWidth),sm=W<560,H=sm?240:340,L=0,R=sm?62:78,T=10,B=26;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);svg.textContent='';
+ const lo=Math.log(Math.min(...nv,...ns)*.97),hv=Math.log(Math.max(...nv,...ns)*1.03),X=i=>L+i/(n-1)*(W-L-R),Y=v=>T+(H-T-B)-(Math.log(v)-lo)/(hv-lo)*(H-T-B);
+ const g=el('g',{});svg.appendChild(g);
+ const tk=[];[100,150,200,300,500,1000,2000,3000].forEach(t=>{const l=Math.log(t);if(l>=lo&&l<=hv&&(!tk.length||Math.abs(Y(tk[tk.length-1])-Y(t))>28))tk.push(t)});
+ tk.forEach(t=>{g.appendChild(el('line',{x1:L,x2:W-R,y1:Y(t),y2:Y(t),stroke:'#E6EAE8'}));const x=el('text',{x:0,y:Y(t)-6,class:'ax'});x.textContent='£'+t.toLocaleString('en-GB');g.appendChild(x)});
+ const yrs=[...new Set(d.map(x=>x.slice(0,4)))],ev=Math.ceil(yrs.length/Math.max(3,Math.floor((W-R)/72)));
+ yrs.forEach((y,k)=>{if(k%ev)return;const i=d.findIndex(x=>x.startsWith(y));if(i<0||(k&&i<4))return;g.appendChild(el('line',{x1:X(i),x2:X(i),y1:H-B,y2:H-B+5,stroke:'#B9C3BF'}));const x=el('text',{x:X(i),y:H-6,class:'ax','text-anchor':k?'middle':'start'});x.textContent=y;g.appendChild(x)});
+ g.appendChild(el('line',{x1:L,x2:W-R,y1:H-B,y2:H-B,stroke:'#B9C3BF'}));
+ const P=s=>s.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+ g.appendChild(el('path',{d:P(ns),fill:'none',stroke:'#C28A2C','stroke-width':1.75,'stroke-linejoin':'round'}));
+ const pv=el('path',{d:P(nv),fill:'none',stroke:'#118A5E','stroke-width':2.25,'stroke-linejoin':'round'});g.appendChild(pv);
+ const lab=(v,t,c,dy)=>{const y=Y(v)+4+dy;const tt=el('text',{x:W-R+10,y:y,style:'font:600 13px var(--sans);fill:#0E2A23'});tt.textContent='£'+Math.round(v).toLocaleString('en-GB');const t2=el('text',{x:W-R+10,y:y+15,class:'ax'});t2.textContent=t;g.append(tt,t2)};
+ const gap=Y(ns[n-1])-Y(nv[n-1]),off=gap<34?(34-gap)/2:0;lab(nv[n-1],'v5c','#118A5E',-off);lab(ns[n-1],'S&P 500','#C28A2C',off);
+ if(anim&&!RM){const len=pv.getTotalLength();pv.style.strokeDasharray=len;pv.style.strokeDashoffset=len;pv.getBoundingClientRect();pv.style.transition='stroke-dashoffset 1.6s cubic-bezier(.3,.6,.15,1)';requestAnimationFrame(()=>pv.style.strokeDashoffset=0)}
+ const cl=el('line',{y1:T,y2:H-B,stroke:'#0E2A23','stroke-opacity':.3,opacity:0}),m1=el('circle',{r:4,fill:'#118A5E',stroke:'#fff','stroke-width':2,opacity:0}),m2=el('circle',{r:4,fill:'#C28A2C',stroke:'#fff','stroke-width':2,opacity:0});g.append(cl,m2,m1);
+ V={n,W,R,show(i){hi=i;const on=i>=0;[cl,m1,m2].forEach(e=>e.setAttribute('opacity',on?1:0));tip.style.opacity=on?1:0;if(!on)return;const x=X(i);
+  cl.setAttribute('x1',x);cl.setAttribute('x2',x);m1.setAttribute('cx',x);m1.setAttribute('cy',Y(nv[i]));m2.setAttribute('cx',x);m2.setAttribute('cy',Y(ns[i]));
+  tip.textContent='';const dd=document.createElement('div');dd.className='d';dd.textContent='Week to '+fmt(d[i]);tip.appendChild(dd);
+  [['v5c','#118A5E',nv[i]],['S&P 500','#C28A2C',ns[i]]].forEach(([nm,c,v])=>{const r=document.createElement('div');r.className='r';r.style.setProperty('--c',c);const ic=document.createElement('i');const bb=document.createElement('b');bb.textContent='£'+Math.round(v).toLocaleString('en-GB');const sp=document.createElement('span');sp.textContent=nm;r.append(ic,bb,sp);tip.appendChild(r)});
+  const tw=tip.offsetWidth;let lx=x+14;if(lx+tw>W)lx=x-tw-14;tip.style.left=Math.max(0,lx)+'px'}};
+ document.getElementById('per').textContent=fmt(st.start)+' to '+fmt(D.end);
+ const k=document.getElementById('kpis');k.textContent='';[['Annual return',st.v.cagr+'%',st.s.cagr+'%'],['Sharpe ratio',st.v.sharpe.toFixed(2),st.s.sharpe.toFixed(2)],['Volatility',st.v.vol+'%',st.s.vol+'%'],['Maximum drawdown',st.v.mdd+'%',st.s.mdd+'%']].forEach(([l,v,s])=>{const dv=document.createElement('div');dv.className='kpi';const a1=document.createElement('span');a1.textContent=l;const a2=document.createElement('b');a2.textContent=v.replace('-','−');const a3=document.createElement('small');a3.textContent='S&P 500: '+s.replace('-','−');dv.append(a1,a2,a3);k.appendChild(dv)});
+}
+document.querySelectorAll('.seg button').forEach(bt=>bt.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===bt));cur=bt.dataset.r;draw(false)}));
+plot.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const i=Math.round((e.clientX-r.left)/(r.width-V.R)*(V.n-1));V.show(Math.max(0,Math.min(V.n-1,i)))});
+plot.addEventListener('pointerleave',()=>V.show(-1));plot.addEventListener('blur',()=>V.show(-1));
+plot.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const s=Math.max(1,Math.round(V.n/50));V.show(Math.max(0,Math.min(V.n-1,(hi<0?V.n-1:hi)+(e.key==='ArrowRight'?s:-s))))});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),120)});
+draw(false);
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!drawn){drawn=true;draw(true);io.disconnect()}},{threshold:.35});io.observe(plot);
+document.querySelectorAll('.filters button').forEach(bt=>bt.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===bt));const f=bt.dataset.f;document.querySelectorAll('#idx a').forEach(a=>a.hidden=!(f==='all'||a.dataset.k===f))}));
+</script>
 </body>
 </html>
