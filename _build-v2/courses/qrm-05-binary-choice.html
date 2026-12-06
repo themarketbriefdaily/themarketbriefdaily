@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary Choice Models · Quantitative Research Methods | The Market Brief Daily</title>
+<meta name="description" content="The linear probability model, logit and probit, maximum likelihood, odds ratios, marginal effects, and evaluating classification models.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=2"><link rel="stylesheet" href="/assets/course.css"><link rel="stylesheet" href="/assets/mbd-course.css?v=2">
+<link rel="icon" href="/assets/favicon.svg">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<link rel="canonical" href="https://themarketbriefdaily.com/courses/qrm-05-binary-choice.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Binary Choice Models · Quantitative Research Methods | The Market Brief Daily"><meta property="og:description" content="The linear probability model, logit and probit, maximum likelihood, odds ratios, marginal effects, and evaluating classification models."><meta property="og:url" content="https://themarketbriefdaily.com/courses/qrm-05-binary-choice.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body class="course-page" data-course="quantitative-research-methods" data-lesson="05">
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html" aria-current="page">Education</a><a href="/about.html">About</a><a class="ac" href="mailto:karlo.weeks@gmail.com?subject=MBD%20access">Request access</a></nav>
+</div></header>
+
+<div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Course menu">☰</button><a class="home" href="/education.html"><span class="dot"></span> Education</a><span class="sep">/</span><a class="crumb" href="/courses/quantitative-research-methods.html">Quantitative Research Methods</a><span class="spacer"></span><div class="tb-progress" data-progress-course="quantitative-research-methods" title="Your progress in this course"><div class="pbar"><i></i></div><span class="pct">0%</span></div></div>
+<div class="lesson-app"><aside class="curric" id="curric" aria-label="Course curriculum"></aside><div class="scrim" id="scrim"></div>
+<main class="reading" id="main"><div class="reading-inner">
+<div class="lesson-meta">Lesson 5 · Quantitative Research Methods</div><h1>Binary Choice Models</h1><p class="summary">How to model yes-or-no outcomes such as default or survival: why OLS is a poor fit, how logit and probit work, how to read their coefficients, and how to judge a classifier honestly.</p>
+<details class="contents"><summary>On this page</summary><div class="toc-grid"><a href="#why">Binary outcomes</a><a href="#lpm">The linear probability model</a><a href="#logit">Logit and probit</a><a href="#mle">Maximum likelihood</a><a href="#interp">Interpreting coefficients</a><a href="#eval">Evaluating the model</a><a href="#check">Check your understanding</a></div></details>
+<p class="lead">When the outcome is a probability, the model has to stay between 0 and 1.</p>
+<div class="outcomes-card"><h4>Learning outcomes</h4><ol><li>Explain the limits of the linear probability model.</li><li>Specify logit and probit models and estimate them by maximum likelihood.</li><li>Interpret coefficients through odds ratios and marginal effects.</li><li>Evaluate a binary model with pseudo-R-squared, the confusion matrix, precision, recall and AUC.</li></ol></div>
+
+<h2 id="why">When the outcome is yes or no</h2>
+<p>Many questions in finance have a binary answer: does the firm default, is the bid accepted, does the fund survive, did the market rise. The dependent variable \(y\) takes values 0 or 1, and we want to model the <strong>probability</strong> \(P(y=1\mid x)\).</p>
+<h2 id="lpm">The linear probability model</h2>
+<p>The simplest approach regresses \(y\) on \(x\) by OLS. The coefficient is then the change in probability per unit of \(x\), which is easy to read. But the model has structural problems: fitted values can fall outside the range 0 to 1, the errors are necessarily heteroskedastic (a binary variable's variance depends on its mean), and a straight line cannot capture the flattening of probabilities near 0 and 1. In the simulated data below (800 firms), the linear model gives 47 fitted probabilities below 0 or above 1.</p>
+<h2 id="logit">Logit and probit</h2>
+<p>The fix is to pass a linear index through a function that squeezes it into the interval from 0 to 1. The <strong>logit</strong> uses the logistic function and the <strong>probit</strong> the normal cumulative distribution:</p>
+<div class="formula"><div class="f-label">Logit model</div><div class="mjx-row">$$ P(y=1\mid x)=\frac{1}{1+e^{-(\beta_0+\beta_1x)}},\qquad \ln\frac{p}{1-p}=\beta_0+\beta_1x $$</div><div class="note">The log of the odds, \(p/(1-p)\), is linear in \(x\). Probit replaces the logistic function with \(\Phi(eta_0+eta_1x)\). The two give almost identical probabilities; their coefficients differ by a scale factor of about 1.6.</div></div>
+<div class="chart"><h3>Default probability against leverage: logit against linear fit</h3><div class="csub">Simulated data, 800 firms. Leverage is standardised.</div><div id="ch-lg"></div></div>
+<p>The logit curve flattens toward 0 and 100%, while the straight line from OLS passes below zero at low leverage. This is why the linear model is a rough tool only.</p>
+<h2 id="mle">Estimation by maximum likelihood</h2>
+<p>Logit and probit have no closed-form solution. They are estimated by <strong>maximum likelihood</strong>: choose the coefficients that make the observed 0s and 1s most probable. The log-likelihood is</p>
+<div class="formula"><div class="f-label">Log-likelihood</div><div class="mjx-row">$$ \ell(\beta)=\sum_{i}\Big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\Big] $$</div><div class="note">Maximised numerically. Standard errors come from the curvature of \(\ell\). Tests use the z-statistic \(\hateta/SE\) and the likelihood ratio test.</div></div>
+<h2 id="interp">Interpreting the coefficients</h2>
+<p>The raw coefficient is the effect on the <em>log-odds</em>, which no one thinks in. Two transformations help.</p>
+<ul>
+<li><strong>Odds ratio</strong>, \(e^{\beta}\): the multiplicative change in the odds for a one-unit rise in \(x\).</li>
+<li><strong>Marginal effect</strong>, \(\partial p/\partial x=p(1-p)\beta\): the change in <em>probability</em>. It depends on where you are on the curve, so it is reported at the mean or averaged across observations.</li>
+</ul>
+<div class="example"><div class="ex-head"><span class="ex-tag">Worked example</span><h4>Read a fitted logit</h4></div><div class="ex-body"><p>On the 800 simulated firms the logit gives an intercept of -1.60 and a slope of 0.93 (standard error 0.11) on standardised leverage. Interpret it.</p><details><summary>Show solution</summary><div class="sol"><p>The slope is highly significant (\(z=8.7\)) and the odds ratio is \(e^{0.93}=\) <strong>2.54</strong>: each one-standard-deviation rise in leverage multiplies the odds of default by about 2.54. The average marginal effect is <strong>13.2 percentage points</strong> of default probability per standard deviation. The true values used to generate the data were -1.6 and 1.1.<span class="answer">Odds ratio 2.54; average marginal effect 13.2 percentage points</span></div></details></div></div>
+<h2 id="eval">How good is the model?</h2>
+<p>\(R^2\) does not carry over. Use <strong>McFadden's pseudo-\(R^2\)</strong>, \(1-\ell/\ell_0\), where \(\ell_0\) is the log-likelihood of an intercept-only model (here 0.11), and, more usefully, how well the model <em>classifies</em>.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Predicted default</th><th>Predicted no default</th></tr></thead><tbody>
+<tr><td>Actual default</td><td>26 (true positives)</td><td>135 (false negatives)</td></tr>
+<tr><td>Actual no default</td><td>14 (false positives)</td><td>625 (true negatives)</td></tr></tbody></table></div>
+<p>Accuracy at a 0.5 cut-off is 81%. That sounds good until compared with the naive rule of predicting that nobody defaults, which scores 80% because most firms do not default. When classes are imbalanced, accuracy is a poor measure. Look at <strong>recall</strong> (the share of actual defaults caught, 16%), <strong>precision</strong> (the share of flagged firms that default, 65%), and the <strong>ROC curve</strong> and its area (AUC), which does not depend on a cut-off. The AUC here is 0.73, where 0.5 is no skill and 1.0 perfect.</p>
+<div class="callout warn"><span class="ct-label">Practice</span><p>Choose the cut-off to reflect the cost of each error. Missing a default usually costs far more than a false alarm, so the right threshold is rarely 0.5. And always judge the model out of sample (Lesson 6).</p></div><script src="/assets/mbd-charts.js?v=2"></script><script>MBD.line(document.getElementById('ch-lg'),{x:[-3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0],series:[{name:'Logit',color:'#118A5E',values:[1.2, 1.9, 3.0, 4.8, 7.4, 11.3, 16.9, 24.4, 34.0, 45.1, 56.7, 67.6, 76.8]},{name:'Linear (OLS)',color:'#C28A2C',values:[-19.4, -12.8, -6.2, 0.4, 7.0, 13.7, 20.3, 26.9, 33.5, 40.1, 46.7, 53.3, 59.9]}],fmt:function(v){return v.toFixed(0)+'%'},xlabel:'Leverage (standard deviations)',xfmt:function(v){return v}});</script>
+<div class="takeaways"><h4>Key takeaways</h4><ul><li>The linear probability model can give <strong>probabilities outside 0 to 1</strong> and has non-constant error variance.</li><li><strong>Logit and probit</strong> pass a linear index through a squashing function and are estimated by <strong>maximum likelihood</strong>.</li><li>Read results through <strong>odds ratios</strong> and <strong>marginal effects</strong>, which depend on where you are on the curve.</li><li>With rare outcomes, <strong>accuracy misleads</strong>. Use recall, precision and AUC, and set the cut-off by the cost of errors.</li></ul></div>
+<h2 id="check">Check your understanding</h2><div class="check-q" data-right="2"><div class="q">A logit coefficient of 0.7 on x has an odds ratio of about…</div><div class="opts"><button type="button" class="opt" data-i="0">0.7</button><button type="button" class="opt" data-i="1">1.4</button><button type="button" class="opt" data-i="2">2.0</button><button type="button" class="opt" data-i="3">0.5</button></div><div class="why">\(e^{0.7}=2.01\): the odds roughly double for each unit rise in x.</div></div><div class="check-q" data-right="1"><div class="q">Why is accuracy a poor measure when 97% of firms survive?</div><div class="opts"><button type="button" class="opt" data-i="0">It cannot be calculated</button><button type="button" class="opt" data-i="1">Predicting no default for everyone is already 97% accurate</button><button type="button" class="opt" data-i="2">It ignores probabilities</button><button type="button" class="opt" data-i="3">It is always 50%</button></div><div class="why">With imbalanced classes the trivial rule scores very high, so accuracy hides poor detection.</div></div><div class="check-q" data-right="1"><div class="q">Logit and probit generally give…</div><div class="opts"><button type="button" class="opt" data-i="0">Very different probabilities</button><button type="button" class="opt" data-i="1">Almost identical probabilities with coefficients on different scales</button><button type="button" class="opt" data-i="2">The same coefficients</button><button type="button" class="opt" data-i="3">Probabilities above 1</button></div><div class="why">The logistic and normal curves are similar, differing mainly by a scale factor.</div></div>
+<div class="complete-row"><button class="mark-btn" id="markBtn"><span class="ck">✓</span><span class="lbl">Mark lesson complete</span></button><span class="hint">Saved in your browser. Your progress bars update automatically.</span></div>
+<nav class="lesson-nav"><a class="prev" href="/courses/qrm-04-ols-2.html"><span class="dir">← Previous</span><span class="ttl">OLS Regression (Part 2)</span></a><a class="next" href="/courses/qrm-06-model-accuracy.html"><span class="dir">Next →</span><span class="ttl">Testing and Model Accuracy</span></a></nav>
+</div>
+<footer class="course-foot"><p class="disc">Educational material for MSc-level study. Not investment advice. Figures are illustrative teaching examples.</p><a href="/courses/quantitative-research-methods.html">← Quantitative Research Methods</a></footer></main></div>
+<script src="/assets/progress.js"></script><script src="/assets/courses-data.js"></script><script src="/assets/courses-ui.js"></script><script>document.querySelectorAll('.check-q').forEach(function(q){q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){if(q.classList.contains('done'))return;var r=+q.dataset.right;q.classList.add('done');q.querySelectorAll('.opt').forEach(function(x,i){if(i===r)x.classList.add('right');else if(x===b)x.classList.add('wrong')})})})});</script>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
+
+
+</body>
+</html>

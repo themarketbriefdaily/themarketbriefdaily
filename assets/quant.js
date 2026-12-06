@@ -64,44 +64,9 @@
       "</tbody></table></div>";
   }
 
-  // ---------------- access gate (soft, client-side) ----------------
-  // Default code: TMBD-EDGE-2026. Stored reversed+lowercased to deter casual view-source.
-  // To change the code: set ACCESS_REV to your new code, lowercased and reversed
-  //   e.g. in any console:  'MY-NEW-CODE'.toLowerCase().split('').reverse().join('')
-  var ACCESS_REV = "6202-egde-dbmt";
-  var UNLOCK_KEY = "tmbd_quant_unlocked";
-  function rev(s) { return s.split("").reverse().join(""); }
-  function codeOk(input) { return rev((input || "").trim().toLowerCase()) === ACCESS_REV; }
-
+  // Strategy pages are open to everyone: nothing is gated.
   function initGate() {
-    var body = document.body;
-    if (body.getAttribute("data-q-gated") !== "1") return;
-    if (localStorage.getItem(UNLOCK_KEY) === "1") { body.classList.add("q-unlocked"); return; }
-    var gate = document.createElement("section");
-    gate.id = "q-gate";
-    gate.innerHTML =
-      '<div class="lock">🔒</div>' +
-      '<h2>Subscriber access</h2>' +
-      '<p>The live strategy terminals are subscriber-only. Enter your access code to unlock this device, or choose direct invest access for a 2%/anum fee.</p>' +
-      '<div class="row"><input id="q-code" type="text" placeholder="ACCESS CODE" autocomplete="off" spellcheck="false" aria-label="Access code">' +
-      '<button class="q-btn" id="q-unlock">Unlock</button></div>' +
-      '<div class="err" id="q-err"></div>' +
-      '<div class="sub">Subscribers get the code in the paid newsletter. ' +
-      '<a href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">Subscribe monthly →</a> · ' +
-      '<a href="/investments.html">Direct invest (2%/anum) →</a></div>';
-    var main = document.querySelector("main");
-    (main && main.parentNode) ? main.parentNode.insertBefore(gate, main) : body.appendChild(gate);
-    var input = gate.querySelector("#q-code"), err = gate.querySelector("#q-err");
-    function attempt() {
-      if (codeOk(input.value)) {
-        localStorage.setItem(UNLOCK_KEY, "1");
-        body.classList.add("q-unlocked");
-        gate.remove();
-        setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60); // reflow any hidden charts
-      } else { err.textContent = "Incorrect code. Check the latest paid newsletter."; input.select(); }
-    }
-    gate.querySelector("#q-unlock").addEventListener("click", attempt);
-    input.addEventListener("keydown", function (e) { if (e.key === "Enter") attempt(); });
+    if (document.body.getAttribute("data-q-gated") === "1") document.body.classList.add("q-unlocked");
   }
 
   // ---------------- animated background ----------------

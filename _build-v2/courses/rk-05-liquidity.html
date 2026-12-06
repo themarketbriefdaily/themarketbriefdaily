@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liability and Liquidity Management · Financial Institutions' Risk Management | The Market Brief Daily</title>
+<meta name="description" content="Funding and market liquidity risk, bank runs, the Basel III liquidity coverage and net stable funding ratios, and liquidity risk management.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=2"><link rel="stylesheet" href="/assets/course.css"><link rel="stylesheet" href="/assets/mbd-course.css?v=2">
+<link rel="icon" href="/assets/favicon.svg">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<link rel="canonical" href="https://themarketbriefdaily.com/courses/rk-05-liquidity.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Liability and Liquidity Management · Financial Institutions' Risk Management | The Market Brief Daily"><meta property="og:description" content="Funding and market liquidity risk, bank runs, the Basel III liquidity coverage and net stable funding ratios, and liquidity risk management."><meta property="og:url" content="https://themarketbriefdaily.com/courses/rk-05-liquidity.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body class="course-page" data-course="risk-management" data-lesson="05">
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html" aria-current="page">Education</a><a href="/about.html">About</a><a class="ac" href="mailto:karlo.weeks@gmail.com?subject=MBD%20access">Request access</a></nav>
+</div></header>
+
+<div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Course menu">☰</button><a class="home" href="/education.html"><span class="dot"></span> Education</a><span class="sep">/</span><a class="crumb" href="/courses/risk-management.html">Financial Institutions' Risk Management</a><span class="spacer"></span><div class="tb-progress" data-progress-course="risk-management" title="Your progress in this course"><div class="pbar"><i></i></div><span class="pct">0%</span></div></div>
+<div class="lesson-app"><aside class="curric" id="curric" aria-label="Course curriculum"></aside><div class="scrim" id="scrim"></div>
+<main class="reading" id="main"><div class="reading-inner">
+<div class="lesson-meta">Lesson 5 · Financial Institutions' Risk Management</div><h1>Liability and Liquidity Management</h1><p class="summary">Why solvent banks fail from illiquidity: the logic of a run, the two Basel liquidity standards, and how banks manage funding and liquidity.</p>
+<details class="contents"><summary>On this page</summary><div class="toc-grid"><a href="#two">Two kinds of liquidity risk</a><a href="#run">The logic of a run</a><a href="#lcr">The LCR</a><a href="#nsfr">The NSFR</a><a href="#manage">Managing liquidity</a><a href="#check">Check your understanding</a></div></details>
+<p class="lead">A bank can be solvent and still fail. The cause is time.</p>
+<div class="outcomes-card"><h4>Learning outcomes</h4><ol><li>Distinguish funding liquidity from market liquidity risk.</li><li>Explain why bank runs occur and how deposit insurance and lenders of last resort respond.</li><li>Compute an LCR and interpret an NSFR.</li><li>Describe the elements of liquidity risk management.</li></ol></div>
+
+<h2 id="two">Two kinds of liquidity risk</h2>
+<p><strong>Liquidity risk</strong> has two faces, and a bank is exposed to both.</p>
+<ul>
+<li><strong>Funding liquidity risk</strong> is the risk that the bank cannot meet cash obligations as they fall due, because depositors withdraw or wholesale lenders will not roll over their funding.</li>
+<li><strong>Market liquidity risk</strong> is the risk that an asset cannot be sold quickly without a significant discount. The two reinforce each other: to raise cash a bank sells assets, pushing prices down and damaging its own and others' balance sheets.</li>
+</ul>
+<p>A bank can be solvent and still fail from illiquidity, because its assets are long and its liabilities are short. Equally, doubt about solvency can cause the run that makes it illiquid.</p>
+<h2 id="run">The logic of a run</h2>
+<p>Take a bank with 100 of deposits repayable on demand, funded against 20 of cash and 80 of long-term loans that are worth 80 if held to maturity but fetch only 75 per cent of that if sold early. Compare what remains for depositors as the share \(f\) withdrawing grows.</p>
+<div class="scroll"><table><thead><tr><th>Withdrawals</th><th>Cash used</th><th>Loans sold (face)</th><th>Assets left (value)</th><th>Deposits left</th><th>Paid to remaining depositors</th></tr></thead><tbody><tr><td>10%</td><td>10</td><td>0</td><td>90</td><td>90</td><td>100%</td></tr><tr><td>20%</td><td>20</td><td>0</td><td>80</td><td>80</td><td>100%</td></tr><tr><td>30%</td><td>20</td><td>13</td><td>67</td><td>70</td><td>95%</td></tr><tr><td>40%</td><td>20</td><td>27</td><td>53</td><td>60</td><td>89%</td></tr><tr><td>60%</td><td>20</td><td>53</td><td>27</td><td>40</td><td>67%</td></tr></tbody></table></div>
+<p>Up to 20% withdrawals the cash covers them and remaining depositors are paid in full. Beyond that, loans must be sold at a loss. Because each early withdrawal costs the bank more than it pays out (selling 1 of loans yields only 0.75), the remaining assets shrink faster than remaining claims, and those who wait are worth less than those who run. At 30% withdrawals the remaining depositors receive 95 cents on the pound, at 60% only 67. <strong>Running is individually rational even if the bank is sound.</strong> This is the insight of Diamond and Dybvig (1983): deposit contracts that provide liquidity create multiple outcomes, a good one in which few withdraw and a run equilibrium in which everyone does.</p>
+<p>Deposit insurance and central bank lending are the standard remedies: insured depositors have no reason to run, and a lender of last resort can lend against good collateral without fire sales. Both add moral hazard, which is why regulation of liquidity accompanies them.</p>
+<h2 id="lcr">The liquidity coverage ratio</h2>
+<p>Basel III introduced two minimum standards. The <strong>liquidity coverage ratio (LCR)</strong> requires enough high-quality liquid assets (HQLA) to cover net cash outflows over a 30-day stress:</p>
+<div class="formula"><div class="f-label">Liquidity coverage ratio</div><div class="mjx-row">$$ LCR=\frac{\text{HQLA}}{\text{Net cash outflows over 30 days}}\ \ge\ 100\% $$</div><div class="note">Net outflows are stressed outflows minus stressed inflows, with inflows capped at 75% of outflows. HQLA are cash, central bank reserves and high-quality government bonds, with haircuts for lower-quality assets.</div></div><div class="example"><div class="ex-head"><span class="ex-tag">Worked example</span><h4>Compute an LCR</h4></div><div class="ex-body"><p>A bank holds HQLA of 120. Its deposits and run-off rates (illustrative, based on Basel categories) are shown below. Expected inflows from performing loans are 15 after the inflow rate. Find the LCR.</p><details><summary>Show solution</summary><div class="sol"><div class="scroll"><table><thead><tr><th>Liability</th><th>Balance</th><th>Run-off</th><th>Outflow</th></tr></thead><tbody><tr><td>Stable retail deposits</td><td>300</td><td>5%</td><td>15.0</td></tr><tr><td>Less stable retail deposits</td><td>200</td><td>10%</td><td>20.0</td></tr><tr><td>Operational corporate deposits</td><td>100</td><td>25%</td><td>25.0</td></tr><tr><td>Non-operational corporate deposits</td><td>80</td><td>40%</td><td>32.0</td></tr><tr><td>Financial institution deposits</td><td>40</td><td>100%</td><td>40.0</td></tr><tr><td><strong>Total</strong></td><td></td><td></td><td><strong>132</strong></td></tr></tbody></table></div>
+<p>Net outflows \(=132-15=117\) (inflows are within the 75% cap). \(LCR=120/117=\) <strong>103%</strong>, just above the 100% minimum. A rise in run-off on non-operational corporate deposits from 40% to 50% would add 8 to outflows and push the ratio below 100%.<span class="answer">LCR of 103%, a thin margin over the minimum</span></div></details></div></div>
+<p>The run-off rates encode the behaviour from the table above: stable insured retail deposits are assumed to leave slowly, while unsecured funding from other financial institutions is assumed to leave entirely.</p>
+<h2 id="nsfr">The net stable funding ratio</h2>
+<p>The LCR addresses a month. The <strong>net stable funding ratio (NSFR)</strong> addresses a year, and limits maturity transformation:</p>
+<div class="formula"><div class="f-label">Net stable funding ratio</div><div class="mjx-row">$$ NSFR=\frac{\text{Available stable funding}}{\text{Required stable funding}}\ \ge\ 100\% $$</div><div class="note">Long-term capital and stable deposits count heavily as available funding; illiquid loans and assets that would be hard to sell count heavily as required funding.</div></div>
+<p>If available stable funding is 950 and required stable funding 900, the NSFR is 106%. Together the two ratios keep banks from funding long assets with short wholesale money, a pattern that precipitated several failures in 2007 to 2009.</p>
+<h2 id="manage">Managing liquidity</h2>
+<ul>
+<li><strong>Diversify funding</strong> by source, tenor and currency, and avoid concentration in a few wholesale lenders.</li>
+<li><strong>Hold a liquidity buffer</strong> of unencumbered HQLA, and know which assets can actually be monetised and how quickly (including at the central bank).</li>
+<li><strong>Run liquidity stress tests</strong> for idiosyncratic, market-wide and combined shocks, with survival horizons.</li>
+<li><strong>Maintain a contingency funding plan</strong> that sets triggers, actions and responsibilities before a crisis.</li>
+<li><strong>Price liquidity internally</strong> through funds transfer pricing, so business lines pay for the liquidity they use.</li>
+<li><strong>Monitor</strong> intraday liquidity, encumbrance, and early-warning indicators such as widening funding spreads and falling deposits.</li>
+</ul>
+<script src="/assets/mbd-charts.js?v=2"></script>
+<div class="takeaways"><h4>Key takeaways</h4><ul><li>Liquidity risk is <strong>funding</strong> (cannot pay) and <strong>market</strong> (cannot sell). They feed each other.</li><li>A run is <strong>individually rational</strong> even when the bank is sound, because early exit is worth more than late.</li><li><strong>LCR</strong> covers a 30-day stress; <strong>NSFR</strong> covers a year. Both must be at least 100%.</li><li>Manage with diverse funding, a buffer, stress tests, a contingency plan and internal pricing.</li></ul></div>
+<h2 id="check">Check your understanding</h2><div class="check-q" data-right="1"><div class="q">An LCR requires HQLA to cover…</div><div class="opts"><button type="button" class="opt" data-i="0">Total assets</button><button type="button" class="opt" data-i="1">Net cash outflows over 30 days</button><button type="button" class="opt" data-i="2">Equity</button><button type="button" class="opt" data-i="3">Loans over 5 years</button></div><div class="why">The numerator is HQLA, the denominator net stressed cash outflows over 30 days.</div></div><div class="check-q" data-right="1"><div class="q">Why is it rational for a depositor to run on a sound but illiquid bank?</div><div class="opts"><button type="button" class="opt" data-i="0">They are irrational</button><button type="button" class="opt" data-i="1">Those who withdraw first are paid in full, those who wait may not be</button><button type="button" class="opt" data-i="2">Interest rates rise</button><button type="button" class="opt" data-i="3">Banks hold no assets</button></div><div class="why">Early withdrawals force costly asset sales, so the remaining depositors can be paid less.</div></div><div class="check-q" data-right="1"><div class="q">Deposit insurance reduces run risk because…</div><div class="opts"><button type="button" class="opt" data-i="0">It raises asset values</button><button type="button" class="opt" data-i="1">Insured depositors have no reason to withdraw</button><button type="button" class="opt" data-i="2">It removes capital rules</button><button type="button" class="opt" data-i="3">It stops loans</button></div><div class="why">If depositors are certain of repayment, there is no gain from being first.</div></div>
+<div class="complete-row"><button class="mark-btn" id="markBtn"><span class="ck">✓</span><span class="lbl">Mark lesson complete</span></button><span class="hint">Saved in your browser. Your progress bars update automatically.</span></div>
+<nav class="lesson-nav"><a class="prev" href="/courses/rk-04-market-risk.html"><span class="dir">← Previous</span><span class="ttl">Market Risk</span></a><a class="next" href="/courses/rk-06-capital-regulation.html"><span class="dir">Next →</span><span class="ttl">Capital Adequacy and Regulation</span></a></nav>
+</div>
+<footer class="course-foot"><p class="disc">Educational material for MSc-level study. Not investment advice. Figures are illustrative teaching examples.</p><a href="/courses/risk-management.html">← Financial Institutions' Risk Management</a></footer></main></div>
+<script src="/assets/progress.js"></script><script src="/assets/courses-data.js"></script><script src="/assets/courses-ui.js"></script><script>document.querySelectorAll('.check-q').forEach(function(q){q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){if(q.classList.contains('done'))return;var r=+q.dataset.right;q.classList.add('done');q.querySelectorAll('.opt').forEach(function(x,i){if(i===r)x.classList.add('right');else if(x===b)x.classList.add('wrong')})})})});</script>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
+
+
+</body>
+</html>

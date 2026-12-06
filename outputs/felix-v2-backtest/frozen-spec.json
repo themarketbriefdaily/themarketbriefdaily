@@ -1,0 +1,65 @@
+{
+  "version": "felix-swings-v2-backtest-1",
+  "detector": "felix-swings-v2",
+  "detectorRules": {
+    "version": "felix-swings-v2",
+    "atrBars": 14,
+    "swingAtr": 1.5,
+    "minSwing": 0.035,
+    "maxSwing": 0.12,
+    "minLegBars": 4,
+    "minPivots": 5,
+    "minBaseBars": 30,
+    "maxBaseBars": 200,
+    "minFill": 0.55,
+    "maxDrift": 1.6,
+    "flatDrift": 0.6,
+    "maxDecline": 1.2,
+    "maxSpread": 0.3,
+    "ceilingTouches": 2,
+    "bandAtr": 1.25,
+    "bandRange": 0.22,
+    "priorDecline": 0.2,
+    "priorLookback": 150,
+    "breakoutVolume": 1.5,
+    "maxExtension": 0.04,
+    "maxRisk": 0.3,
+    "holdBars": 40,
+    "climaxVolume": 2.0,
+    "accumulationMin": 1.2,
+    "ma200Overhead": 0.03,
+    "maxAboveMA200": 0.4,
+    "pullbackRun": 0.25,
+    "pullbackBand": 0.03,
+    "scope": "Our translation of Felix chart drawings; unvalidated. Daily completed bars only."
+  },
+  "universe": "outputs/felix-backtest-20261109/universe.json",
+  "evaluationStart": "2017-01-01",
+  "end": "2026-11-09",
+  "capitalUSD": 100000,
+  "riskFraction": 0.005,
+  "nameCap": 0.05,
+  "grossCap": 0.5,
+  "entry": "Detector state 'entry_ready' on a completed daily bar; fill at the next observed open (no look-ahead).",
+  "stop": "Detector stop (last swing low, or base floor for multiple bottoms); gap and intraday stop handling as before.",
+  "exits": {
+    "A_ma200": "Stop, or next open after a close below the 200-day average (same as the 9 Nov backtest)",
+    "B_ma50": "Stop, or next open after a close below the 50-day average (closer to Felix's 'recovery' idea)"
+  },
+  "costsPerSide": [
+    0.0005,
+    0.001,
+    0.002
+  ],
+  "periods": {
+    "development": [
+      "2017-01-01",
+      "2021-12-31"
+    ],
+    "later": [
+      "2022-01-01",
+      "2026-11-09"
+    ]
+  },
+  "caveats": "Present-day universe (survivorship bias), retrospective vendor prices, dividends/tax excluded. Frozen before running."
+}

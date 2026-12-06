@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revision · Equity Analysis | The Market Brief Daily</title>
+<meta name="description" content="Equity Analysis revision: formula sheet, choosing a model, common errors, mixed problems and a self-test.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=2"><link rel="stylesheet" href="/assets/course.css"><link rel="stylesheet" href="/assets/mbd-course.css?v=2">
+<link rel="icon" href="/assets/favicon.svg">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<link rel="canonical" href="https://themarketbriefdaily.com/courses/equity-analysis-10-revision.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Revision · Equity Analysis | The Market Brief Daily"><meta property="og:description" content="Equity Analysis revision: formula sheet, choosing a model, common errors, mixed problems and a self-test."><meta property="og:url" content="https://themarketbriefdaily.com/courses/equity-analysis-10-revision.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body class="course-page" data-course="equity-analysis" data-lesson="10">
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html" aria-current="page">Education</a><a href="/about.html">About</a><a class="ac" href="mailto:karlo.weeks@gmail.com?subject=MBD%20access">Request access</a></nav>
+</div></header>
+
+<div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Course menu">☰</button><a class="home" href="/education.html"><span class="dot"></span> Education</a><span class="sep">/</span><a class="crumb" href="/courses/equity-analysis.html">Equity Analysis</a><span class="spacer"></span><div class="tb-progress" data-progress-course="equity-analysis" title="Your progress in this course"><div class="pbar"><i></i></div><span class="pct">0%</span></div></div>
+<div class="lesson-app"><aside class="curric" id="curric" aria-label="Course curriculum"></aside><div class="scrim" id="scrim"></div>
+<main class="reading" id="main"><div class="reading-inner">
+<div class="lesson-meta">Lesson 10 · Equity Analysis</div><h1>Revision</h1><p class="summary">A consolidated formula sheet, a guide to choosing a model, the errors that recur in practice, worked problems and a self-test covering the whole course.</p>
+<details class="contents"><summary>On this page</summary><div class="toc-grid"><a href="#sheet">Formula sheet</a><a href="#choose">Which model to use</a><a href="#errors">Common errors</a><a href="#problems">Mixed problems</a><a href="#map">How the course fits together</a><a href="#check">Check your understanding</a></div></details>
+<p class="lead">If you can explain why each formula follows from the last, you can rebuild any of them under pressure.</p>
+<div class="outcomes-card"><h4>Learning outcomes</h4><ol><li>Recall the key formulas of the course and how they connect.</li><li>Choose a valuation model to fit a firm.</li><li>Avoid the common errors in discount rates, terminal values and consistency.</li><li>Solve mixed valuation problems.</li></ol></div>
+
+<h2 id="sheet">Formula sheet</h2>
+<div class="scroll"><table><thead><tr><th>Topic</th><th>Result</th></tr></thead><tbody>
+<tr><td>Clean surplus</td><td>\(B_t=B_{t-1}+NI_t-D_t\)</td></tr>
+<tr><td>Dividend discount</td><td>\(V_0=\sum D_t/(1+r)^t\)</td></tr>
+<tr><td>Gordon growth</td><td>\(V_0=D_1/(r-g)\)</td></tr>
+<tr><td>Residual income</td><td>\(V_0=B_0+\sum (NI_t-rB_{t-1})/(1+r)^t\)</td></tr>
+<tr><td>Steady-state RI value</td><td>\(V_0=B_0\,(ROE-g)/(r-g)\)</td></tr>
+<tr><td>Abnormal earnings growth</td><td>\(V_0=\dfrac{eps_1}{r}+\sum_{t\ge2}\dfrac{AEG_t}{r(1+r)^{t-1}}\)</td></tr>
+<tr><td>Free cash flow to the firm</td><td>\(FCFF=NOPAT-\Delta IC\)</td></tr>
+<tr><td>WACC</td><td>\(\frac{E}{V}r_e+\frac{D}{V}r_d(1-\tau)\)</td></tr>
+<tr><td>Hamada</td><td>\(\beta_L=\beta_U[1+(1-\tau)D/E]\)</td></tr>
+<tr><td>Ohlson</td><td>\(V=B+\frac{\omega}{R-\omega}x^a+\frac{R}{(R-\omega)(R-\gamma)}\nu\)</td></tr>
+<tr><td>OJN implied return</td><td>\(r=A+\sqrt{A^2+\frac{eps_1}{P_0}(g_2-g)}\)</td></tr>
+<tr><td>Justified P/E, P/B</td><td>\(\frac{1-b}{r-g}\), \(\frac{ROE-g}{r-g}\)</td></tr>
+<tr><td>Sustainable growth</td><td>\(g=b\times ROE\)</td></tr>
+</tbody></table></div>
+<h2 id="choose">Which model to use</h2>
+<ul>
+<li><strong>Stable, dividend-paying firm, payout is the policy:</strong> DDM or FCFE.</li>
+<li><strong>Firm with volatile or negative free cash flow because of heavy investment:</strong> RI or AEG, which rely less on cash flow timing.</li>
+<li><strong>Firm whose capital structure will change:</strong> FCFF with WACC, or APV if debt policy is explicit.</li>
+<li><strong>Bank or insurer:</strong> RI or P/B-based, since book value is close to fair value and cash flows are hard to define.</li>
+<li><strong>Cross-checking or screening many firms:</strong> multiples, interpreted through their justified form.</li>
+</ul>
+<p>Whichever you pick, run a second method as a check (Lesson 5).</p>
+<h2 id="errors">Common errors</h2>
+<ul>
+<li>Discounting equity cash flows at WACC, or firm cash flows at the cost of equity.</li>
+<li>Mixing nominal cash flows with real discount rates.</li>
+<li>Allowing terminal growth above long-run nominal GDP growth, or a terminal value above 75% of total value without justification.</li>
+<li>Forgetting that growth requires investment, so that growth and payout are set independently.</li>
+<li>Letting book value and earnings violate clean surplus (dirty-surplus items ignored).</li>
+<li>Using the arithmetic mean of skewed multiples, or comparing multiples across different leverage or accounting regimes.</li>
+<li>Treating a point estimate of the discount rate as exact.</li>
+</ul>
+<h2 id="problems">Mixed problems</h2>
+<div class="example"><div class="ex-head"><span class="ex-tag">Problem</span><h4>Problem 1: Gordon growth</h4></div><div class="ex-body"><p>A firm paid a dividend of 2.00 and dividends are expected to grow at 4% for ever. The required return is 9%. Value the share.</p><details><summary>Show solution</summary><div class="sol"><p>\(V_0=2.00\times1.04/(0.09-0.04)=\) <strong>41.6</strong>.</p><span class="answer">Value per share of 41.6</span></div></details></div></div><div class="example"><div class="ex-head"><span class="ex-tag">Problem</span><h4>Problem 2: Residual income in steady state</h4></div><div class="ex-body"><p>Book value per share is 50, ROE is 14% and expected to hold, growth is 4% and the cost of equity is 10%. Value the share and state the implied price-to-book.</p><details><summary>Show solution</summary><div class="sol"><p>\(V_0=50\times(0.14-0.04)/(0.10-0.04)=\) <strong>83.3</strong>. P/B \(=1.7x\).</p><p>The result exceeds book because ROE (14%) is above the cost of equity (10%).<span class="answer">Value of 83.3, a P/B of 1.7x</span></div></details></div></div><div class="example"><div class="ex-head"><span class="ex-tag">Problem</span><h4>Problem 3: Diagnose a disagreement</h4></div><div class="ex-body"><p>An analyst values a firm at 120 with the DDM and 95 with RI. Both use \(r=9\%\). List the first three things you would check.</p><details><summary>Show solution</summary><div class="sol"><p>1) Do the forecasts satisfy clean surplus? 2) Is the terminal growth the same in both? 3) Are dividends consistent with the reinvestment needed for the growth assumed? If these hold, look for a different payout assumption or a dirty-surplus item in the RI inputs.<span class="answer">Gap traced to assumptions, not to the models</span></div></details></div></div>
+<h2 id="map">How the course fits together</h2>
+<p>Lessons 1 to 4 established what value is and gave four models. Lesson 5 showed they are one. Lesson 6 turned strategy into forecasts. Lesson 7 made residual income estimable. Lesson 8 supplied the discount rate. Lesson 9 compressed all of it into multiples. The process for any real valuation is the same: understand the business, forecast consistently, choose and justify a discount rate, value with at least two methods, then compare with price and ask what the market is assuming that you are not.</p>
+
+<div class="takeaways"><h4>Key takeaways</h4><ul><li>All models are <strong>one present-value identity</strong>; differences come from assumptions.</li><li>Forecast <strong>consistently</strong>, discount at a rate matched to the cash flow, and justify the terminal value.</li><li>Value with <strong>two methods</strong> and reconcile before comparing with price.</li><li>Read multiples as <strong>compressed fundamentals</strong>.</li></ul></div>
+<h2 id="check">Check your understanding</h2><div class="check-q" data-right="1"><div class="q">Which pairing is correct?</div><div class="opts"><button type="button" class="opt" data-i="0">FCFF with the cost of equity</button><button type="button" class="opt" data-i="1">FCFE with the cost of equity</button><button type="button" class="opt" data-i="2">Dividends with WACC</button><button type="button" class="opt" data-i="3">Residual income with WACC</button></div><div class="why">Equity cash flows are discounted at the cost of equity; firm cash flows at WACC.</div></div><div class="check-q" data-right="1"><div class="q">Terminal value is 90% of the DDM value. The best response is to…</div><div class="opts"><button type="button" class="opt" data-i="0">Raise terminal growth</button><button type="button" class="opt" data-i="1">Cross-check with RI or AEG and test sensitivity to the terminal assumption</button><button type="button" class="opt" data-i="2">Ignore it</button><button type="button" class="opt" data-i="3">Use a longer explicit period only</button></div><div class="why">High terminal share means high sensitivity. A model with value more in observable numbers is a useful check.</div></div><div class="check-q" data-right="1"><div class="q">A firm's ROE equals its cost of equity. Its justified P/B is…</div><div class="opts"><button type="button" class="opt" data-i="0">0.5</button><button type="button" class="opt" data-i="1">1.0</button><button type="button" class="opt" data-i="2">Depends on growth</button><button type="button" class="opt" data-i="3">2.0</button></div><div class="why">\(P/B=(ROE-g)/(r-g)=1\) when \(ROE=r\), whatever the growth.</div></div><div class="check-q" data-right="1"><div class="q">Dirty-surplus items matter because they…</div><div class="opts"><button type="button" class="opt" data-i="0">Change the discount rate</button><button type="button" class="opt" data-i="1">Break the link between earnings and book value, so models disagree</button><button type="button" class="opt" data-i="2">Are always zero</button><button type="button" class="opt" data-i="3">Only affect taxes</button></div><div class="why">They change equity without passing through earnings, violating clean surplus.</div></div><div class="check-q" data-right="2"><div class="q">Raising the assumed long-run growth rate in an OJN model, with price fixed, changes the implied cost of equity by…</div><div class="opts"><button type="button" class="opt" data-i="0">Lowering it</button><button type="button" class="opt" data-i="1">Leaving it unchanged</button><button type="button" class="opt" data-i="2">Raising it</button><button type="button" class="opt" data-i="3">Making it negative</button></div><div class="why">More growth must be offset by a higher discount rate to match the same price.</div></div>
+<div class="complete-row"><button class="mark-btn" id="markBtn"><span class="ck">✓</span><span class="lbl">Mark lesson complete</span></button><span class="hint">Saved in your browser. Your progress bars update automatically.</span></div>
+<nav class="lesson-nav"><a class="prev" href="/courses/equity-analysis-09-multiples.html"><span class="dir">← Previous</span><span class="ttl">Fundamental Valuation and Market Multiples</span></a><a class="next disabled" href="#"><span class="dir">End of course</span><span class="ttl">&nbsp;</span></a></nav>
+</div>
+<footer class="course-foot"><p class="disc">Educational material for MSc-level study. Not investment advice. Figures are illustrative teaching examples.</p><a href="/courses/equity-analysis.html">← Equity Analysis</a></footer></main></div>
+<script src="/assets/progress.js"></script><script src="/assets/courses-data.js"></script><script src="/assets/courses-ui.js"></script><script>document.querySelectorAll('.check-q').forEach(function(q){q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){if(q.classList.contains('done'))return;var r=+q.dataset.right;q.classList.add('done');q.querySelectorAll('.opt').forEach(function(x,i){if(i===r)x.classList.add('right');else if(x===b)x.classList.add('wrong')})})})});</script>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
+
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bond yield calculator | The Market Brief Daily</title>
+<meta name="description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=1">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Bond yield calculator | The Market Brief Daily"><meta property="og:description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity."><meta property="og:url" content="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html" aria-current="page">Education</a><a href="/about.html">About</a><a class="ac" href="#institutional">Request access</a></nav>
+</div></header>
+
+<main id="main">
+<div class="phead"><img src="/assets/images/library-research.jpg" alt="A research library">
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Bond yield</div><h1>Bond yield calculator</h1><p>Yield to maturity, duration and convexity from a price and a coupon, with the price-yield curve.</p></div></div>
+<div class="sec"><div class="wrap page">
+<nav class="toc" aria-label="On this page"><a href="#calc">Calculator</a></nav>
+<div>
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:start;margin-top:22px}
+@media(max-width:860px){.cg{grid-template-columns:1fr}}
+.cf{border-top:2px solid var(--ink);padding-top:6px}.cf label{display:block;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px;color:var(--ink2)}
+.cf label span{display:block;margin-bottom:5px}.cf input,.cf select{width:100%;padding:10px 11px;border:1px solid #9aa8a3;border-radius:0;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.cf input:focus-visible,.cf select:focus-visible,.cf button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.cf .h{font-size:12px;color:#5b6b66;margin-top:4px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin-bottom:24px}
+.kp div{background:#fff;padding:14px 16px}.kp small{display:block;font-size:12px;color:var(--ink2)}.kp b{display:block;font-family:Newsreader,Georgia,serif;font-size:26px;color:var(--ink);margin-top:2px}
+.kp .main{background:var(--ink)}.kp .main small{color:#bcd0c8}.kp .main b{color:#fff}
+.up{color:#118A5E}.dn{color:#a3382c}
+.nt{font-size:13px;color:var(--ink2);max-width:70ch;margin-top:14px}.err{color:#a3382c;font-size:14px;min-height:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl thead th{border-bottom:2px solid var(--ink)}
+.tbl td.cur{outline:2px solid var(--brass);outline-offset:-2px;font-weight:600}
+.chart{margin:8px 0 24px}.cap{font-size:13px;color:var(--ink2);margin:0 0 8px}
+</style><div class="blk" id="calc"><h2>Calculator</h2><p class="lead">Enter a bond's price and terms to get its yield to maturity, duration and convexity, and see how its price responds to yields.</p>
+<div class="cg"><form class="cf" id="f" onsubmit="return false" aria-label="Bond inputs">
+<label><span>Face value</span><input id="fv" type="number" step="any" value="100"></label>
+<label><span>Annual coupon rate (%)</span><input id="cp" type="number" step="any" value="4.5"></label>
+<label><span>Market price (clean)</span><input id="pr" type="number" step="any" value="96.5"></label>
+<label><span>Years to maturity</span><input id="yrs" type="number" step="any" value="10"></label>
+<label><span>Coupons per year</span><select id="fq"><option value="1">Annual</option><option value="2" selected>Semi-annual</option><option value="4">Quarterly</option></select></label>
+<label><span>Expected inflation (%)</span><input id="inf" type="number" step="any" value="2.5"></label>
+</form>
+<div aria-live="polite"><p class="err" id="er"></p><div class="kp" id="kp"></div><p class="cap">Price against yield: the curve is convex, so a fall in yields adds more than an equal rise subtracts</p><div class="chart" id="ch"></div></div></div>
+<p class="nt">Method: yield to maturity solves for the annual rate that makes the discounted coupons and face value equal the price, found by bisection. Cash flows are discounted per coupon period with whole periods to maturity, so the price is clean and accrued interest is ignored. Macaulay duration is the present-value-weighted average time of the cash flows; modified duration divides it by (1 + y/m). Real yield uses the Fisher relation (1 + y)/(1 + inflation) &minus; 1. The price change shown is the exact repricing, not the duration estimate.</p></div>
+</div></div></div>
+<div class="split" id="institutional">
+ <div class="ph"><img src="/assets/images/glass-tower.jpg" alt="Office floors lit at night in a glass tower" loading="lazy"></div>
+ <div class="tx"><h2>Want the theory?</h2><p>The Derivatives Pricing and Risk Management courses cover duration and convexity.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=Bond%20calculator" style="margin-top:28px">Request access</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html" aria-current="page">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
+
+<script src="/assets/mbd-charts.js?v=3"></script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function fm(x,d){return x.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function pv(y,c,n,m,F){var s=0,r=y/m;for(var k=1;k<=n;k++)s+=c/Math.pow(1+r,k);return s+F/Math.pow(1+r,n)}
+function go(){var F=+$('fv').value,c=$('cp').value/100,P=+$('pr').value,T=+$('yrs').value,m=+$('fq').value,inf=$('inf').value/100,n=Math.round(T*m),cf=F*c/m,bad='';
+if(!(F>0&&P>0&&n>=1))bad='Face value, price and years to maturity must be positive (at least one coupon period).';$('er').textContent=bad;if(bad)return;
+var lo=-0.5*m+0.0001,hi=2,y;for(var i=0;i<200;i++){y=(lo+hi)/2;if(pv(y,cf,n,m,F)>P)lo=y;else hi=y}
+var r=y/m,mac=0,cx=0,pvt=0;for(var k=1;k<=n;k++){var f=cf+(k==n?F:0),d=f/Math.pow(1+r,k);pvt+=d;mac+=k*d;cx+=k*(k+1)*d/Math.pow(1+r,2)}
+mac=mac/pvt/m;var mod=mac/(1+r);cx=cx/pvt/(m*m);var cy=F*c/P,real=(1+y)/(1+inf)-1,up=pv(y+.01,cf,n,m,F)/P-1,dn=pv(y-.01,cf,n,m,F)/P-1;
+$('kp').innerHTML='<div class="main"><small>Yield to maturity</small><b>'+fm(y*100,2)+'%</b></div><div><small>Current yield</small><b>'+fm(cy*100,2)+'%</b></div><div><small>Real yield (Fisher)</small><b>'+fm(real*100,2)+'%</b></div><div><small>Macaulay duration (years)</small><b>'+fm(mac,2)+'</b></div><div><small>Modified duration</small><b>'+fm(mod,2)+'</b></div><div><small>Convexity</small><b>'+fm(cx,1)+'</b></div><div><small>Price if yield +1pp</small><b class="dn">'+fm(up*100,1)+'%</b></div><div><small>Price if yield &minus;1pp</small><b class="up">+'+fm(dn*100,1)+'%</b></div>';
+var xs=[],ys=[];for(var j=-3;j<=3;j+=1){var yy=y+j/100;if(yy>-0.4){xs.push(yy);ys.push(pv(yy,cf,n,m,F))}}
+MBD.line($('ch'),{x:xs,series:[{name:'Bond price',color:'#118A5E',values:ys}],fmt:function(v){return fm(v,1)},xfmt:function(v){return fm(v*100,1)+'%'},xlabel:'Yield to maturity',free:true,every:2,ref:[{x:y,label:'Your yield'}]})}
+document.getElementById('f').addEventListener('input',go);window.addEventListener('load',go)})();
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>s&&io.observe(s));
+</script>
+</body>
+</html>

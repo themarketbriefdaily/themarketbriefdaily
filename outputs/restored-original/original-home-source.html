@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Market Brief Daily, Independent macro &amp; market structure research</title>
+  <meta name="description" content="Independent macro and market structure research. Daily briefings, model portfolios, a systematic quant terminal, and a free finance education library." />
+  <meta name="theme-color" content="#0a0f1c" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://themarketbriefdaily.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Market Brief Daily" />
+  <meta property="og:url" content="https://themarketbriefdaily.com/" />
+  <meta property="og:title" content="The Market Brief Daily, Independent macro &amp; market structure research" />
+  <meta property="og:description" content="Independent macro and market structure research. Daily briefings, model portfolios, a systematic quant terminal, and a free finance education library." />
+  <meta property="og:image" content="https://themarketbriefdaily.com/assets/images/og-default.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://themarketbriefdaily.com/assets/images/og-default.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;850&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tbp-theme.css?v=ai-navigation-2" />
+  <link rel="stylesheet" href="/assets/tbp-premium.css" />
+  <link rel="stylesheet" href="/assets/quant.css" />
+
+  <style>
+    /* Full-viewport video hero, no overlay, no text */
+    .tbp-video-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 520px;
+      overflow: hidden;
+      background: #0a0f1c;
+    }
+    .tbp-video-hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Editorial section, light background, overrides meta card for legibility */
+    .tbp-editorial .tbp-hero-meta-card {
+      border-left: 1px solid var(--tbp-line);
+    }
+    .tbp-editorial .tbp-hero-meta-card .k {
+      color: var(--tbp-muted);
+    }
+    .tbp-editorial .tbp-hero-meta-card .v {
+      color: var(--tbp-ink);
+    }
+    .tbp-editorial .tbp-hero-meta-card .v em {
+      color: var(--tbp-muted);
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Live status indicator */
+    .hero-live {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      font-size: 11.5px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.92);
+      margin-bottom: 24px;
+    }
+    .hero-live .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #4ade80; display: inline-block;
+      animation: heroDotPulse 2s ease-in-out infinite;
+      box-shadow: 0 0 0 0 rgba(74,222,128,.5);
+    }
+    @keyframes heroDotPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(74,222,128,.5); }
+      70%  { box-shadow: 0 0 0 10px rgba(74,222,128,0); }
+      100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+    }
+  </style>
+</head>
+
+<body class="tbp">
+  <header class="tbp-header" role="banner">
+    <div class="tbp-container tbp-header-inner">
+      <a class="tbp-brand" href="/" aria-label="The Market Brief Daily">
+        <span class="mark">M</span>
+        <span>The Market Brief Daily</span>
+      </a>
+                  <nav class="tbp-nav" aria-label="Primary">
+        <a class="is-active" href="/">Home</a>
+        <a href="/investments.html">Model Portfolios</a>
+        <a href="/posts.html">Research</a>
+        
+        <a href="/quant/">Quant</a>
+        <a href="/ai-research.html">AI Research</a>
+        <a href="/education.html">Education</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <a class="tbp-cta-mini" href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">
+        Get access <span class="arrow">↗</span>
+      </a>
+      <button class="tbp-burger" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+
+      <div class="tbp-mobile-menu" role="navigation" aria-label="Mobile">
+    <a href="/">Home</a>
+    <a href="/investments.html">Model Portfolios</a>
+    <a href="/posts.html">Research</a>
+    
+        <a href="/quant/">Quant</a>
+    <a href="/ai-research.html">AI Research</a>
+        <a href="/education.html">Education</a>
+    <a href="/about.html">About</a>
+    <a href="/subscription.html">Subscribe ↗</a>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FULL-VIEWPORT VIDEO, no text overlay
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-video-hero" aria-label="Market Brief Daily introduction video">
+    <video autoplay muted loop playsinline
+           poster="/assets/images/hero-london-night.jpg">
+      <source src="/assets/loading-video.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       EDITORIAL, headline + lead copy below the video
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-section tbp-editorial" style="padding-block: clamp(72px,8vw,120px);">
+    <div class="tbp-container">
+      <div style="display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:clamp(40px,6vw,100px); align-items:center;" data-tbp-reveal>
+        <div>
+          <div class="hero-live" style="margin-bottom:24px;"><span class="dot"></span>Live · Daily macro brief</div>
+          <div class="tbp-eyebrow" style="margin-bottom:18px;">Independent macro &amp; market structure research</div>
+          <h1 style="font-size:clamp(2.8rem,5.5vw,5rem); font-weight:850; letter-spacing:-.04em; line-height:1.0; margin:0 0 22px;">Markets, <em>read</em><br>with discipline.</h1>
+          <p style="font-size:clamp(1rem,1.4vw,1.13rem); line-height:1.7; color:var(--tbp-muted); max-width:52ch; margin:0 0 36px;">
+            Institutional-grade research on macro transmission, credit spreads, commodity
+            supply, and microstructure, written daily for serious investors.
+            Transparent model portfolios, a systematic quant terminal, and a free education library, all from London.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="tbp-btn primary" href="/subscription.html">Get full access <span class="arrow">→</span></a>
+            <a class="tbp-btn" href="/posts.html">Read today&apos;s brief <span class="arrow">↗</span></a>
+          </div>
+        </div>
+        <aside class="tbp-hero-meta-card" aria-label="Publication details">
+          <div class="row">
+            <span class="k">Coverage</span>
+            <span class="v">Macro · Credit · Commodities · <em>Microstructure</em></span>
+          </div>
+          <div class="row">
+            <span class="k">Cadence</span>
+            <span class="v">Daily brief · weekly long-form</span>
+          </div>
+          <div class="row">
+            <span class="k">Distribution</span>
+            <span class="v">London · Substack · marketbriefdaily.com</span>
+          </div>
+          <div class="row">
+            <span class="k">Standard</span>
+            <span class="v"><em>Educational research, not investment advice</em></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       LIVE TICKER
+       ════════════════════════════════════════════════════════════ -->
+  <div class="tbp-ticker" aria-label="Market overview">
+    <div class="tbp-ticker-track" id="tbpTickerTrack">
+      <span class="tbp-ticker-item"><span class="sym">FTSE 100</span><span>8,432.1</span><span class="pos">+0.42%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">S&amp;P 500</span><span>5,287.6</span><span class="pos">+0.28%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">UST 10Y</span><span>4.24%</span><span class="neg">−4.2 bp</span></span>
+      <span class="tbp-ticker-item"><span class="sym">GILT 10Y</span><span>4.13%</span><span class="neg">−2.8 bp</span></span>
+      <span class="tbp-ticker-item"><span class="sym">DXY</span><span>104.86</span><span class="neg">−0.18%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">GBP/USD</span><span>1.2814</span><span class="pos">+0.21%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">BRENT</span><span>$83.42</span><span class="pos">+1.18%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">GOLD</span><span>$2,378.10</span><span class="pos">+0.62%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">SILVER</span><span>$30.84</span><span class="pos">+1.92%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">VIX</span><span>13.42</span><span class="neg">−2.1%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">IG SPREAD</span><span>92 bp</span><span class="neut">flat</span></span>
+      <span class="tbp-ticker-item"><span class="sym">HY SPREAD</span><span>318 bp</span><span class="neg">+4 bp</span></span>
+      <!-- Repeat for seamless loop -->
+      <span class="tbp-ticker-item"><span class="sym">FTSE 100</span><span>8,432.1</span><span class="pos">+0.42%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">S&amp;P 500</span><span>5,287.6</span><span class="pos">+0.28%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">UST 10Y</span><span>4.24%</span><span class="neg">−4.2 bp</span></span>
+      <span class="tbp-ticker-item"><span class="sym">GILT 10Y</span><span>4.13%</span><span class="neg">−2.8 bp</span></span>
+      <span class="tbp-ticker-item"><span class="sym">DXY</span><span>104.86</span><span class="neg">−0.18%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">GBP/USD</span><span>1.2814</span><span class="pos">+0.21%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">BRENT</span><span>$83.42</span><span class="pos">+1.18%</span></span>
+      <span class="tbp-ticker-item"><span class="sym">GOLD</span><span>$2,378.10</span><span class="pos">+0.62%</span></span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       CREDENTIALS / "TRUSTED BY" STRIP
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-section" style="padding-block: clamp(40px,5vw,72px);">
+    <div class="tbp-container">
+      <div class="tbp-credentials">
+        <span class="tbp-credentials-label">Coverage drawn from</span>
+        <div class="tbp-credentials-items">
+          <span class="item"><em>Bloomberg</em>Terminal</span>
+          <span class="item"><em>Refinitiv</em>Eikon</span>
+          <span class="item"><em>FRED</em>St. Louis Fed</span>
+          <span class="item"><em>BoE</em>Statistical Database</span>
+          <span class="item"><em>LSEG</em>Workspace</span>
+          <span class="item"><em>FT</em>Editorial Archive</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FEATURED RESEARCH (premium card grid)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-section">
+    <div class="tbp-container">
+      <div class="tbp-section-heading" data-tbp-reveal>
+        <div class="left">
+          <div class="number">01 / Research</div>
+          <h2>This week&apos;s<br><em>analysis.</em></h2>
+        </div>
+        <div class="right">
+          <p class="tbp-lead">
+            Three frames, one publication: macro transmission, market microstructure, and physical
+            supply tightness. Read the latest long-form briefs and the live commentary that sits
+            behind every model portfolio decision.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,28px);" data-tbp-reveal>
+        <a class="tbp-premium-card" href="/posts/2026-02-11-japan-pm-us-stocks.html">
+          <div class="visual">
+            <img src="/assets/images/fund-macro.jpg" alt="Japan macro" loading="lazy">
+            <span class="label">Macro · Rates</span>
+          </div>
+          <div class="body">
+            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">11 Feb 2026 · 9-min read</div>
+            <h3>Japan&apos;s PM Moment and Its Shadow Over US Stocks</h3>
+            <p>JGB yield creep, BOJ normalisation and the overlooked transmission channel into US equity discount rates, a structural headwind most are ignoring.</p>
+            <span class="read-more">Read brief →</span>
+          </div>
+        </a>
+        <a class="tbp-premium-card" href="/posts/2026-02-09-druckenmiller-shadow.html">
+          <div class="visual">
+            <img src="/assets/images/trading-desk.jpg" alt="Macro positioning" loading="lazy">
+            <span class="label">Risk · Sizing</span>
+          </div>
+          <div class="body">
+            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">09 Feb 2026 · 12-min read</div>
+            <h3>Druckenmiller&apos;s Shadow: Sizing Macro Bets Under Uncertainty</h3>
+            <p>How Druckenmiller sizes conviction positions, and why most macro tourists get the Kelly fraction catastrophically wrong.</p>
+            <span class="read-more">Read brief →</span>
+          </div>
+        </a>
+        <a class="tbp-premium-card" href="/posts/2026-02-07-silver-market-outlook-comex-inventory.html">
+          <div class="visual">
+            <img src="/assets/images/fund-supply.jpg" alt="Silver market" loading="lazy">
+            <span class="label">Commodities</span>
+          </div>
+          <div class="body">
+            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">07 Feb 2026 · 14-min read</div>
+            <h3>Silver Market Outlook: COMEX Inventory Squeeze</h3>
+            <p>Physical delivery pressure building on COMEX as registered inventory falls to multi-year lows, what it means for the basis and lease rates.</p>
+            <span class="read-more">Read brief →</span>
+          </div>
+        </a>
+      </div>
+
+      <div style="text-align:center; margin-top:48px;" data-tbp-reveal>
+        <a class="tbp-btn" href="/posts.html">All research briefs <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       EDITORIAL PULL QUOTE
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-section tight">
+    <div class="tbp-container">
+      <div class="tbp-pull-quote" data-tbp-reveal>
+        <div>
+          <div class="tbp-pull-quote-eyebrow">Editor&apos;s note</div>
+        </div>
+        <div>
+          <blockquote>
+            We don&apos;t publish narratives. We publish frameworks, the kind a portfolio
+            manager would test before sizing a position, and the kind a student should
+            be able to defend in an interview.
+          </blockquote>
+          <div class="tbp-pull-quote-attr">, The Market Brief Daily</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       MODEL PORTFOLIOS / FUNDS
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-section midnight">
+    <div class="tbp-container">
+      <div class="tbp-section-heading" data-tbp-reveal style="border-bottom-color: rgba(255,255,255,.1);">
+        <div class="left">
+          <div class="number">02 / Portfolios</div>
+          <h2>Four model<br><em>portfolios.</em></h2>
+        </div>
+        <div class="right">
+          <p class="tbp-lead">
+            Two diversified cores (Classic and Classic ESG), a low-cost Tracker, and an active
+            Rotational sleeve. Tracked publicly with benchmark comparisons, monthly attribution,
+            and full methodology, not marketing.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.1); border-radius:14px; overflow:hidden;" data-tbp-reveal>
+        <a href="/investments.html" style="background:#0a0f1c; padding:32px 28px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:14px; transition:background .25s;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--tbp-warm);">CLASSIC</div>
+          <div style="font-family:'Inter Tight',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.05;">Global multi-asset core</div>
+          <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.5;">Diversified equities and bonds in a strategic mix, rebalanced on a rules-based schedule.</div>
+          <div style="font-size:12px; color:rgba(255,255,255,.45); margin-top:auto;">Model portfolio · benchmark MSCI World · since 2019</div>
+        </a>
+        <a href="/investments.html" style="background:#0a0f1c; padding:32px 28px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:14px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--tbp-warm);">CLASSIC ESG</div>
+          <div style="font-family:'Inter Tight',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.05;">Values-aligned core</div>
+          <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.5;">The Classic blend tilted to MSCI World ESG Leaders, with the same disciplined rebalancing.</div>
+          <div style="font-size:12px; color:rgba(255,255,255,.45); margin-top:auto;">Model portfolio · benchmark MSCI World ESG · since 2019</div>
+        </a>
+        <a href="/investments.html" style="background:#0a0f1c; padding:32px 28px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:14px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--tbp-warm);">TRACKER</div>
+          <div style="font-family:'Inter Tight',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.05;">Low-cost index core</div>
+          <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.5;">Broad global market beta with minimal turnover and the lowest possible running cost.</div>
+          <div style="font-size:12px; color:rgba(255,255,255,.45); margin-top:auto;">Model portfolio · benchmark MSCI ACWI · since 2019</div>
+        </a>
+        <a href="/investments.html" style="background:#0a0f1c; padding:32px 28px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:14px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--tbp-warm);">ROTATIONAL</div>
+          <div style="font-family:'Inter Tight',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.05;">Active regime rotation</div>
+          <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.5;">Tactically rotates across asset classes as the macro regime shifts.</div>
+          <div style="font-size:12px; color:rgba(255,255,255,.45); margin-top:auto;">Model portfolio · benchmark MSCI World · since 2023</div>
+        </a>
+      </div>
+
+      <div style="text-align:center; margin-top:40px;" data-tbp-reveal>
+        <a class="tbp-btn primary" href="/investments.html">View all portfolios <span class="arrow">→</span></a>
+        <a class="tbp-btn" href="/methodology.html" style="margin-left:8px;">Methodology <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       AI DAY-TRADER, feature card
+       ════════════════════════════════════════════════════════════ -->
+  <!-- AI day-trader feature removed -->
+
+  <!-- ════════════════════════════════════════════════════════════
+       BY THE NUMBERS, premium stats
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-section tight">
+    <div class="tbp-container">
+      <div style="margin-bottom:40px;">
+        <div class="tbp-eyebrow">By the numbers</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--tbp-line); border-bottom:1px solid var(--tbp-line);" data-tbp-reveal>
+        <div class="tbp-stat-premium">
+          <div class="label-top">Coverage</div>
+          <div class="num"><span class="tbp-counter">04</span></div>
+          <div class="label-bot">Model portfolios: Classic, Classic ESG, Tracker, and Rotational</div>
+        </div>
+        <div class="tbp-stat-premium">
+          <div class="label-top">Education</div>
+          <div class="num"><span class="tbp-counter">07</span></div>
+          <div class="label-bot">Chapters covering markets, instruments, UK tax, and CFA syllabus</div>
+        </div>
+        <div class="tbp-stat-premium">
+          <div class="label-top">Archive</div>
+          <div class="num"><span class="tbp-counter">80</span><span class="unit">+</span></div>
+          <div class="label-bot">Research briefs in the public archive, read free</div>
+        </div>
+        <div class="tbp-stat-premium">
+          <div class="label-top">Quant</div>
+          <div class="num">1.0<span style="font-size:.6em;">1</span></div>
+          <div class="label-bot">v5c flagship Sharpe, backtested on SPY, 2008 to present</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       EDUCATION + TOOLS, premium card row
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-section">
+    <div class="tbp-container">
+      <div class="tbp-section-heading" data-tbp-reveal>
+        <div class="left">
+          <div class="number">03 / Learn &amp; Build</div>
+          <h2>Education<br>and <em>tools.</em></h2>
+        </div>
+        <div class="right">
+          <p class="tbp-lead">
+            A free finance education library covering UK investing, tax wrappers, pensions, and CFA / IMC
+            material. Plus four institutional-grade calculators, DCF, macro dashboard, CFA prep, and
+            bond yield analytics.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,28px);" data-tbp-reveal>
+        <a class="tbp-premium-card" href="/education.html">
+          <div class="visual">
+            <img src="/assets/images/library-research.jpg" alt="Education library" loading="lazy">
+            <span class="label">Free · No sign-up</span>
+          </div>
+          <div class="body">
+            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">Education</div>
+            <h3>Finance Education Library</h3>
+            <p>Seven chapters covering financial markets, asset classes, investing principles, UK tax wrappers (ISA, SIPP, LISA), pensions, and CFA / IMC syllabus material, written in plain English.</p>
+            <span class="read-more">Open the library →</span>
+          </div>
+        </a>
+        <a class="tbp-premium-card" href="/tools/">
+          <div class="visual">
+            <img src="/assets/images/trading-screens.jpg" alt="Free financial tools" loading="lazy">
+            <span class="label">Four tools</span>
+          </div>
+          <div class="body">
+            <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tbp-muted); margin-bottom:10px;">Tools</div>
+            <h3>DCF, Macro Dashboard, CFA Prep, Bond Yield</h3>
+            <p>Four free institutional-grade calculators. Build a discounted cash-flow model in one screen. Track yield curves and credit spreads. Run CFA Level 1 practice questions across all 10 topic areas.</p>
+            <span class="read-more">Open the tools →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SUBSCRIPTION CTA, dark
+       ════════════════════════════════════════════════════════════ -->
+  <section class="tbp-section dark" style="padding-block: clamp(72px,8vw,120px);">
+    <div class="tbp-container">
+      <div style="display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(32px,5vw,80px); align-items:center;" data-tbp-reveal>
+        <div>
+          <div class="tbp-eyebrow" style="margin-bottom:24px;">Subscribe</div>
+          <h2 class="tbp-h2" style="color:#fff; font-size:clamp(2rem,5vw,3.6rem); margin:0 0 18px;">Read every brief.<br>Run every <em>portfolio.</em></h2>
+          <p style="font-size:1.05rem; line-height:1.6; color:rgba(255,255,255,.75); margin:0 0 32px; max-width:52ch;">
+            Three tiers: Free for the daily brief and core education, Professional for full archives
+            and portfolio access, Institutional for direct analyst access and custom research.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="tbp-btn primary" href="/subscription.html">View subscription tiers <span class="arrow">→</span></a>
+            <a class="tbp-btn" href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">Free Substack <span class="arrow">↗</span></a>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; padding:18px 22px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:12px;">
+            <div style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.6); font-weight:700; font-size:14px;">F</div>
+            <div>
+              <div style="font-weight:700; color:#fff;">Free</div>
+              <div style="font-size:12px; color:rgba(255,255,255,.55);">Daily brief · core library</div>
+            </div>
+            <div style="font-family:'Inter Tight',sans-serif; font-weight:800; color:#fff;">£0</div>
+          </div>
+          <div style="display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; padding:18px 22px; background:rgba(200,163,90,.08); border:1px solid rgba(200,163,90,.3); border-radius:12px;">
+            <div style="width:36px; height:36px; border-radius:50%; background:var(--tbp-warm); display:flex; align-items:center; justify-content:center; color:#0a0f1c; font-weight:800; font-size:14px;">P</div>
+            <div>
+              <div style="font-weight:700; color:#fff;">Professional</div>
+              <div style="font-size:12px; color:rgba(255,255,255,.65);">Full archive · portfolios · tools</div>
+            </div>
+            <div style="font-family:'Inter Tight',sans-serif; font-weight:800; color:var(--tbp-warm);">£24<span style="font-size:11px;">/mo</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; padding:18px 22px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:12px;">
+            <div style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.6); font-weight:700; font-size:14px;">I</div>
+            <div>
+              <div style="font-weight:700; color:#fff;">Institutional</div>
+              <div style="font-size:12px; color:rgba(255,255,255,.55);">Bespoke research · API · seats</div>
+            </div>
+            <div style="font-family:'Inter Tight',sans-serif; font-weight:800; color:#fff;">£499<span style="font-size:11px;">/mo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       QUANT TERMINAL, flagship (gated)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="qhome" aria-label="The Quant Terminal">
+    <div class="in">
+      <div class="grid">
+        <div>
+          <span class="eyebrow">The Quant Terminal · Subscriber access</span>
+          <h2>Systematic edge,<br>live on your screen.</h2>
+          <p class="lead">Meet <strong>v5c</strong>, our production quantitative strategy, distilled from roughly 1,500 trials across nine model versions. A diversified, volatility-targeted, regime-gated, credit-aware allocation that has compounded through every cycle since 2008. You can now pair it with <strong>Strategy 2 (VP-MACD)</strong>, a higher-tier monthly model with stronger backtested CAGR and drawdown control.</p>
+
+          <div class="stats">
+            <div class="stat"><div class="n">21.1%</div><div class="l">CAGR</div></div>
+            <div class="stat"><div class="n">1.01</div><div class="l">Sharpe</div></div>
+            <div class="stat"><div class="n">1.44</div><div class="l">Sortino</div></div>
+            <div class="stat"><div class="n">−25%</div><div class="l">Max Drawdown</div></div>
+            <div class="stat"><div class="n">~100%</div><div class="l">Deflated Sharpe</div></div>
+          </div>
+
+          <div class="know">
+            <div class="kcard"><h4>What is a quant fund?</h4><p>A fund run by rules and data, not gut feel. Every position is the output of a tested model and executed the same disciplined way every single day, removing emotion and hindsight.</p></div>
+            <div class="kcard"><h4>Regime switching</h4><p>Markets behave differently when calm, choppy or in crisis. v5c reads the VIX term structure and price trend to classify the regime and dial risk up or down accordingly.</p></div>
+            <div class="kcard"><h4>Volatility targeting</h4><p>Instead of fixed pound amounts it holds fixed <em>risk</em>, scaling exposure down as markets get wild. Less volatility drag means smoother, faster compounding.</p></div>
+            <div class="kcard"><h4>Diversifiers &amp; a credit gate</h4><p>Uncorrelated sleeves, managed futures, gold, Treasuries, plus a high-yield credit tripwire cut the deep drawdowns without giving up the upside.</p></div>
+          </div>
+
+          <a class="cta" href="/quant/">Enter the Quant Terminal →</a>
+          <div class="lockmini">🔒 Subscriber access · Professional (£24/month) for v5c, Premium Quant (£39/month) for Strategy 2.</div>
+        </div>
+
+        <div>
+          <div class="viz">
+            <div class="badge"><span class="dot"></span> v5c · live signal</div>
+            <svg viewBox="0 0 540 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative v5c growth curve vs benchmark with regime shading">
+              <defs>
+                <filter id="qglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <linearGradient id="qfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#28e0f0" stop-opacity="0.28"/><stop offset="1" stop-color="#28e0f0" stop-opacity="0"/></linearGradient>
+              </defs>
+              <!-- regime bands -->
+              <rect x="0" y="0" width="168" height="360" fill="rgba(44,232,166,0.06)"/>
+              <rect x="168" y="0" width="74" height="360" fill="rgba(247,189,87,0.07)"/>
+              <rect x="242" y="0" width="44" height="360" fill="rgba(255,93,114,0.08)"/>
+              <rect x="286" y="0" width="150" height="360" fill="rgba(44,232,166,0.06)"/>
+              <rect x="436" y="0" width="64" height="360" fill="rgba(247,189,87,0.07)"/>
+              <rect x="500" y="0" width="40" height="360" fill="rgba(44,232,166,0.06)"/>
+              <!-- grid -->
+              <g stroke="rgba(120,160,255,0.10)" stroke-width="1">
+                <line x1="0" y1="72" x2="540" y2="72"/><line x1="0" y1="144" x2="540" y2="144"/><line x1="0" y1="216" x2="540" y2="216"/><line x1="0" y1="288" x2="540" y2="288"/>
+              </g>
+              <!-- benchmark (muted) -->
+              <path d="M8,322 L80,316 L160,308 L240,292 L320,280 L400,262 L470,250 L532,232" fill="none" stroke="#5f769b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+              <!-- v5c area + glowing line -->
+              <path d="M8,300 L70,290 L120,300 L170,250 L220,266 L270,205 L320,232 L370,160 L420,150 L470,104 L532,66 L532,360 L8,360 Z" fill="url(#qfill)"/>
+              <path id="qline" d="M8,300 L70,290 L120,300 L170,250 L220,266 L270,205 L320,232 L370,160 L420,150 L470,104 L532,66" fill="none" stroke="#28e0f0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#qglow)" stroke-dasharray="900" stroke-dashoffset="900">
+                <animate attributeName="stroke-dashoffset" from="900" to="0" dur="2.4s" begin="0.3s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" values="900;0"/>
+              </path>
+              <!-- end node -->
+              <circle cx="532" cy="66" r="5" fill="#28e0f0" filter="url(#qglow)"><animate attributeName="r" values="5;8;5" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.5;1" dur="1.8s" repeatCount="indefinite"/></circle>
+              <text x="14" y="28" fill="#64748b" font-family="'JetBrains Mono',monospace" font-size="12">growth of £1 · since 2008</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════ -->
+  <footer class="tbp-footer" role="contentinfo">
+    <div class="tbp-container">
+      <div class="tbp-footer-top">
+        <div>
+          <div class="tbp-footer-brand">The Market<br>Brief Daily.</div>
+          <p class="tbp-footer-blurb">Independent macro and market structure research. Educational only, not investment advice.</p>
+        </div>
+        <div>
+          <h4>Content</h4>
+          <div class="tbp-footer-links">
+            <a href="/posts.html">Research</a>
+            <a href="/investments.html">Model Portfolios</a>
+            <a href="/methodology.html">Methodology</a>
+            <a href="/education.html">Education</a>
+            <a href="/quant/">Quant</a>
+            <a href="/glossary.html">Glossary</a>
+          </div>
+        </div>
+        <div>
+          <h4>Tools &amp; Reports</h4>
+          <div class="tbp-footer-links">
+            <a href="/tools/dcf.html">DCF Calculator</a>
+            <a href="/tools/macro-dashboard.html">Macro Dashboard</a>
+            <a href="/tools/cfa.html">CFA Study Tool</a>
+            <a href="/tools/bond-yield.html">Bond Yield</a>
+            <a href="/reports.html">Research Reports</a>
+            <a href="/subscription.html">Subscription</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="tbp-footer-links">
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+            <a href="/disclaimer.html">Disclaimer</a>
+            <a href="/disclaimer.html#privacy">Privacy</a>
+            <a href="https://marketbriefdaily.substack.com" target="_blank" rel="noopener">Substack ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="tbp-footer-massive" aria-hidden="true">MarketBriefDaily.</div>
+      <div class="tbp-footer-bottom">
+        <span>© 2026 The Market Brief Daily. Educational research only, not investment advice.</span>
+        <div class="legal">
+          <a href="/disclaimer.html">Full disclaimer</a>
+          <a href="mailto:hello@marketbriefdaily.com">hello@marketbriefdaily.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/tbp.js?v=ai-navigation-2" defer></script>
+  <script>
+  // Live market ticker: replace the static fallback with data/ticker.json.
+  (function () {
+    var track = document.getElementById('tbpTickerTrack');
+    if (!track) return;
+    fetch('/data/ticker.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var items = d && d.items;
+        if (!items || !items.length) return; // keep static fallback
+        function build() {
+          return items.map(function (it) {
+            var dir = it.dir === 'pos' ? 'pos' : (it.dir === 'neg' ? 'neg' : 'neut');
+            var s = document.createElement('span');
+            s.className = 'tbp-ticker-item';
+            s.innerHTML = '<span class="sym"></span><span></span><span class="' + dir + '"></span>';
+            s.children[0].textContent = it.sym;
+            s.children[1].textContent = it.value;
+            s.children[2].textContent = it.change;
+            return s;
+          });
+        }
+        track.replaceChildren();
+        build().forEach(function (n) { track.appendChild(n); });   // first pass
+        build().forEach(function (n) { track.appendChild(n); });   // duplicate for seamless loop
+      })
+      .catch(function () { /* leave static fallback in place */ });
+  })();
+  </script>
+</body>
+</html>

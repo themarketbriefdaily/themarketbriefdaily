@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {watchRows,chartSeries} from '../assets/hub/pattern-watchlist.mjs';
+const record=(symbol,matches,score=50,eligibleForRanking=true)=>({symbol,name:symbol,id:symbol,pattern:{score},matches,eligibleForRanking});
+const rows=[record('HB',['horizontal_base'],60),record('RISE',['rising_base'],70),record('BAD',['deteriorating'],90),record('OLD',['horizontal_base'],99,false),record('NONE',['none'])];
+assert.deepEqual(watchRows(rows).map(x=>x.symbol),['RISE','HB']);
+assert.deepEqual(watchRows(rows,{pattern:'horizontal_base'}).map(x=>x.symbol),['HB']);
+assert.deepEqual(watchRows(rows,{pattern:'pinned',pinned:['OLD','BAD']}).map(x=>x.symbol),['OLD','BAD']);
+assert.equal(watchRows(rows,{query:'hb'}).length,1);
+assert.equal(watchRows([{...rows[0],id:null}]).length,0);
+const bars=Array.from({length:260},(_,i)=>({time:String(i),close:i+1}));
+const series=chartSeries({chart:bars},70);
+assert.equal(series[0].ma200,null);assert.equal(series[9].ma200,100.5);assert.equal(series.at(-1).ma200,160.5);
+assert.equal(series[0].time,'190');
+assert.equal(chartSeries({chart:bars}).length,260);
+assert.equal(chartSeries({chart:bars},200).length,200);
+assert.equal(chartSeries({chart:bars.slice(0,150)},260).length,150);
+console.log('11 pattern-watchlist assertions passed');
+
+const formation={startIndex:30,endIndex:210};
+assert.equal(chartSeries({chart:bars},'pattern',formation).length,222);
+assert.equal(chartSeries({chart:bars},'pattern',formation)[0].sourceIndex,10);
+assert.equal(chartSeries({chart:bars},'all').length,260);
+const enriched=[{...rows[0],historyMatches:[],historyCount:0,entryResearch:{state:'no_setup'}},{...rows[1],historyMatches:['horizontal_base'],historyCount:1,entryResearch:{state:'watchlist',shapeScore:80}},{...rows[3],historyMatches:['horizontal_base'],historyCount:1,entryResearch:{state:'entry_ready',shapeScore:99}}];
+assert.deepEqual(watchRows(enriched,{pattern:'horizontal_base'}).map(x=>x.symbol),['RISE']);
+assert.deepEqual(watchRows(enriched,{pattern:'watchlist'}).map(x=>x.symbol),['RISE']);
+assert.equal(watchRows(enriched,{pattern:'entry_ready'}).length,0);
+console.log('6 full-history view assertions passed');

@@ -1,0 +1,3591 @@
+{
+  "spec": {
+    "version": "felix-confirmed-backtest-v1",
+    "historyStart": "2016-01-01",
+    "evaluationStart": "2017-01-01",
+    "end": "2026-11-09",
+    "capitalUSD": 100000,
+    "riskFraction": 0.005,
+    "nameCap": 0.05,
+    "grossCap": 0.5,
+    "primaryCostPerSide": 0.001,
+    "entry": "Existing constructive pattern AND close above prior 40-bar high AND volume >=1.5x prior 20-bar mean; next observed open",
+    "exit": "Fixed prior-base-low stop or next open after a completed close below MA200",
+    "priority": "Simultaneous eligible entries sorted by prior signal pattern score descending, then symbol",
+    "scope": "Confirmed chart-only research hypothesis. No historical news/fundamental gating, no score-threshold search, no trained classifier, no production kill-switch overlay."
+  },
+  "results": {
+    "Low 0.05%/side": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 199638.01690927055,
+      "return": 0.9963801690927054,
+      "CAGR": 0.07272298381525388,
+      "Sharpe": 0.8161406813025225,
+      "annualVol": 0.09130709107728574,
+      "maxDD": 0.21166966075960536,
+      "closedTrades": 654,
+      "openPositions": 32,
+      "winRate": 0.37920489296636084,
+      "avgHoldingDays": 145.28832186544344,
+      "profitFactor": 2.313228578709697,
+      "feesUSD": 1545.6030923496792,
+      "turnoverTimesInitialNAV": 30.912061846993595,
+      "avgGross": 0.4822081791506271,
+      "maxGross": 0.5638305218185504
+    },
+    "Primary 0.10%/side": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 199177.7163456088,
+      "return": 0.9917771634560879,
+      "CAGR": 0.07247157188201436,
+      "Sharpe": 0.8131451380905336,
+      "annualVol": 0.09136074272211894,
+      "maxDD": 0.21471400630259396,
+      "closedTrades": 657,
+      "openPositions": 31,
+      "winRate": 0.3683409436834094,
+      "avgHoldingDays": 144.4375,
+      "profitFactor": 2.287302129324429,
+      "feesUSD": 3071.0692228030293,
+      "turnoverTimesInitialNAV": 30.71069222803028,
+      "avgGross": 0.48217874290104745,
+      "maxGross": 0.5646461251215827
+    },
+    "High 0.20%/side": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 196529.59288958693,
+      "return": 0.9652959288958693,
+      "CAGR": 0.07101496915058769,
+      "Sharpe": 0.7972629632492254,
+      "annualVol": 0.09148724442355964,
+      "maxDD": 0.2202669499267721,
+      "closedTrades": 658,
+      "openPositions": 33,
+      "winRate": 0.3617021276595745,
+      "avgHoldingDays": 143.44050785207702,
+      "profitFactor": 2.2370623939936327,
+      "feesUSD": 6118.5444272275245,
+      "turnoverTimesInitialNAV": 30.59272213613767,
+      "avgGross": 0.4818324373044738,
+      "maxGross": 0.565819291461405
+    },
+    "SPY price buy-and-hold": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 334135.3034173612,
+      "return": 2.341353034173612,
+      "CAGR": 0.13031794798830565,
+      "Sharpe": 0.7660252272124863,
+      "annualVol": 0.18191532634094779,
+      "maxDD": 0.3410474689324394
+    },
+    "Initial 50% SPY / 50% cash (unrebalanced)": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 217067.6517086806,
+      "return": 1.170676517086806,
+      "CAGR": 0.08187942379000557,
+      "Sharpe": 0.7572759571149537,
+      "annualVol": 0.11250318442847668,
+      "maxDD": 0.20473557425134903
+    }
+  },
+  "yearly": {
+    "2017": {
+      "start": "2017-01-03",
+      "end": "2017-12-29",
+      "sessions": 251,
+      "endNAV": 111055.62011786926,
+      "return": 0.11055620117869247,
+      "CAGR": 0.1122557879097088,
+      "Sharpe": 1.6255027848765569,
+      "annualVol": 0.06612019492664095,
+      "maxDD": 0.031245110140253773
+    },
+    "2018": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "sessions": 251,
+      "endNAV": 118209.85849295839,
+      "return": 0.06442031810273052,
+      "CAGR": 0.06483229118515088,
+      "Sharpe": 0.6221551494638133,
+      "annualVol": 0.11056875770882967,
+      "maxDD": 0.10919437993045156
+    },
+    "2019": {
+      "start": "2019-01-02",
+      "end": "2019-12-31",
+      "sessions": 252,
+      "endNAV": 127329.36737236593,
+      "return": 0.07714677096877476,
+      "CAGR": 0.07764305600790222,
+      "Sharpe": 1.3958204174153026,
+      "annualVol": 0.0543045155290187,
+      "maxDD": 0.05323928773719411
+    },
+    "2020": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "sessions": 253,
+      "endNAV": 146674.93261766632,
+      "return": 0.15193325502612143,
+      "CAGR": 0.15249290778782343,
+      "Sharpe": 1.7107215533790168,
+      "annualVol": 0.08445712382214009,
+      "maxDD": 0.06790770257036705
+    },
+    "2021": {
+      "start": "2021-01-04",
+      "end": "2021-12-31",
+      "sessions": 252,
+      "endNAV": 160480.84550411068,
+      "return": 0.09412591940595516,
+      "CAGR": 0.09528525235569885,
+      "Sharpe": 0.88954153346596,
+      "annualVol": 0.10763430507151621,
+      "maxDD": 0.06742349594879171
+    },
+    "2022": {
+      "start": "2022-01-03",
+      "end": "2022-12-30",
+      "sessions": 251,
+      "endNAV": 136195.99728625943,
+      "return": -0.15132552512149622,
+      "CAGR": -0.15296331443426914,
+      "Sharpe": -2.1968482680007084,
+      "annualVol": 0.07372621594693823,
+      "maxDD": 0.155605648155127
+    },
+    "2023": {
+      "start": "2023-01-03",
+      "end": "2023-12-29",
+      "sessions": 250,
+      "endNAV": 144298.08342595364,
+      "return": 0.059488430652371305,
+      "CAGR": 0.060381653876256935,
+      "Sharpe": 0.9612966647917875,
+      "annualVol": 0.06263370358162391,
+      "maxDD": 0.06240911655635206
+    },
+    "2024": {
+      "start": "2024-01-02",
+      "end": "2024-12-31",
+      "sessions": 252,
+      "endNAV": 165012.03416647745,
+      "return": 0.14354972878869288,
+      "CAGR": 0.1440766103754747,
+      "Sharpe": 1.7739722297229397,
+      "annualVol": 0.0773137099241792,
+      "maxDD": 0.05250105239802161
+    },
+    "2025": {
+      "start": "2025-01-02",
+      "end": "2025-12-31",
+      "sessions": 250,
+      "endNAV": 198460.10676741667,
+      "return": 0.20270080767075527,
+      "CAGR": 0.20407751730013635,
+      "Sharpe": 1.5098907869295422,
+      "annualVol": 0.12874325449741078,
+      "maxDD": 0.10411100251511551
+    },
+    "2026": {
+      "start": "2026-01-02",
+      "end": "2026-11-09",
+      "sessions": 215,
+      "endNAV": 199177.7163456088,
+      "return": 0.003615888300579684,
+      "CAGR": 0.004247972032184633,
+      "Sharpe": 0.09505687435076557,
+      "annualVol": 0.11888459120777013,
+      "maxDD": 0.09626307750892527
+    }
+  },
+  "perSymbol": {
+    "UUUU": {
+      "trades": 9,
+      "netPnL": 1124.854564480229,
+      "wins": 2
+    },
+    "BA.L": {
+      "trades": 3,
+      "netPnL": 1689.219428524483,
+      "wins": 1
+    },
+    "WTB.L": {
+      "trades": 4,
+      "netPnL": -621.7983712258057,
+      "wins": 0
+    },
+    "URA": {
+      "trades": 4,
+      "netPnL": 2574.624643245019,
+      "wins": 2
+    },
+    "CCJ": {
+      "trades": 4,
+      "netPnL": 168.60906762017999,
+      "wins": 2
+    },
+    "AEM": {
+      "trades": 6,
+      "netPnL": 21.55966765620542,
+      "wins": 2
+    },
+    "RIO.L": {
+      "trades": 5,
+      "netPnL": -607.6498898121338,
+      "wins": 1
+    },
+    "UEC": {
+      "trades": 5,
+      "netPnL": -599.5215442240745,
+      "wins": 1
+    },
+    "LLY": {
+      "trades": 6,
+      "netPnL": 539.6616643351682,
+      "wins": 2
+    },
+    "SBRY.L": {
+      "trades": 5,
+      "netPnL": -640.2575365232263,
+      "wins": 1
+    },
+    "COST": {
+      "trades": 7,
+      "netPnL": -952.2213452583223,
+      "wins": 2
+    },
+    "EXPN.L": {
+      "trades": 3,
+      "netPnL": 237.68149410455248,
+      "wins": 2
+    },
+    "JD.L": {
+      "trades": 5,
+      "netPnL": 1520.3338633640442,
+      "wins": 3
+    },
+    "IHG.L": {
+      "trades": 6,
+      "netPnL": -169.0263888778165,
+      "wins": 2
+    },
+    "NKE": {
+      "trades": 4,
+      "netPnL": -467.3400586115783,
+      "wins": 1
+    },
+    "TSCO.L": {
+      "trades": 4,
+      "netPnL": -124.2487923632297,
+      "wins": 1
+    },
+    "AV.L": {
+      "trades": 4,
+      "netPnL": 51.9785172235012,
+      "wins": 2
+    },
+    "GDX": {
+      "trades": 8,
+      "netPnL": 3462.3926809116147,
+      "wins": 4
+    },
+    "CSX": {
+      "trades": 4,
+      "netPnL": 968.1329649380388,
+      "wins": 2
+    },
+    "TSLA": {
+      "trades": 4,
+      "netPnL": 2567.5539104823642,
+      "wins": 3
+    },
+    "BKNG": {
+      "trades": 6,
+      "netPnL": -736.4664414142543,
+      "wins": 1
+    },
+    "LLOY.L": {
+      "trades": 7,
+      "netPnL": 702.8000073763852,
+      "wins": 1
+    },
+    "DIS": {
+      "trades": 4,
+      "netPnL": -550.0738910784556,
+      "wins": 1
+    },
+    "ETN": {
+      "trades": 3,
+      "netPnL": -8.529773020994387,
+      "wins": 1
+    },
+    "RR.L": {
+      "trades": 7,
+      "netPnL": 12470.91397987564,
+      "wins": 2
+    },
+    "SO": {
+      "trades": 5,
+      "netPnL": -1020.0346977649937,
+      "wins": 1
+    },
+    "ALB": {
+      "trades": 4,
+      "netPnL": 4128.549269642077,
+      "wins": 3
+    },
+    "AVGO": {
+      "trades": 4,
+      "netPnL": 1858.4779640018778,
+      "wins": 3
+    },
+    "VUKE.L": {
+      "trades": 3,
+      "netPnL": 30.675245336091614,
+      "wins": 2
+    },
+    "KO": {
+      "trades": 4,
+      "netPnL": -60.25961218026616,
+      "wins": 2
+    },
+    "AAPL": {
+      "trades": 5,
+      "netPnL": -460.2162569877081,
+      "wins": 2
+    },
+    "CVX": {
+      "trades": 6,
+      "netPnL": -129.40734118034027,
+      "wins": 1
+    },
+    "JNJ": {
+      "trades": 2,
+      "netPnL": -144.56698171183308,
+      "wins": 0
+    },
+    "XLP": {
+      "trades": 4,
+      "netPnL": -99.6104221341068,
+      "wins": 0
+    },
+    "IAG.L": {
+      "trades": 3,
+      "netPnL": 1052.972903576813,
+      "wins": 2
+    },
+    "WFC": {
+      "trades": 3,
+      "netPnL": -309.04322032905617,
+      "wins": 0
+    },
+    "XLV": {
+      "trades": 3,
+      "netPnL": -12.52318993755458,
+      "wins": 2
+    },
+    "HLMA.L": {
+      "trades": 4,
+      "netPnL": 157.40635123792651,
+      "wins": 2
+    },
+    "QCOM": {
+      "trades": 2,
+      "netPnL": -221.64057641811948,
+      "wins": 0
+    },
+    "META": {
+      "trades": 5,
+      "netPnL": 3619.3525306756337,
+      "wins": 3
+    },
+    "GLEN.L": {
+      "trades": 6,
+      "netPnL": -447.00053471893494,
+      "wins": 2
+    },
+    "COPX": {
+      "trades": 4,
+      "netPnL": 56.29965566561471,
+      "wins": 3
+    },
+    "GSK.L": {
+      "trades": 7,
+      "netPnL": -781.2051278096815,
+      "wins": 0
+    },
+    "DE": {
+      "trades": 4,
+      "netPnL": 423.69487158368514,
+      "wins": 1
+    },
+    "SOXX": {
+      "trades": 2,
+      "netPnL": 337.32827192987094,
+      "wins": 2
+    },
+    "UPS": {
+      "trades": 4,
+      "netPnL": -563.5587789207876,
+      "wins": 1
+    },
+    "MCD": {
+      "trades": 6,
+      "netPnL": 80.02861504887429,
+      "wins": 1
+    },
+    "SCCO": {
+      "trades": 4,
+      "netPnL": 126.49244723707596,
+      "wins": 2
+    },
+    "JPM": {
+      "trades": 3,
+      "netPnL": 16.405263129270026,
+      "wins": 1
+    },
+    "FDX": {
+      "trades": 4,
+      "netPnL": -47.31509585165094,
+      "wins": 2
+    },
+    "AAL.L": {
+      "trades": 2,
+      "netPnL": -967.481026450975,
+      "wins": 0
+    },
+    "INTC": {
+      "trades": 4,
+      "netPnL": 1410.3951332285649,
+      "wins": 3
+    },
+    "EZJ.L": {
+      "trades": 1,
+      "netPnL": 25.406017278312532,
+      "wins": 1
+    },
+    "MU": {
+      "trades": 3,
+      "netPnL": -271.5612625083691,
+      "wins": 2
+    },
+    "ASML": {
+      "trades": 4,
+      "netPnL": 396.58213687224656,
+      "wins": 2
+    },
+    "SHOP": {
+      "trades": 3,
+      "netPnL": 5316.506964946419,
+      "wins": 2
+    },
+    "SIRI": {
+      "trades": 3,
+      "netPnL": -427.3054694176662,
+      "wins": 0
+    },
+    "GE": {
+      "trades": 4,
+      "netPnL": -75.8865433634382,
+      "wins": 1
+    },
+    "LSEG.L": {
+      "trades": 6,
+      "netPnL": -1632.3968253789808,
+      "wins": 2
+    },
+    "NOW": {
+      "trades": 4,
+      "netPnL": -179.0243353069768,
+      "wins": 2
+    },
+    "NVDA": {
+      "trades": 4,
+      "netPnL": 1280.2327181783871,
+      "wins": 4
+    },
+    "HD": {
+      "trades": 3,
+      "netPnL": -104.11229467415758,
+      "wins": 2
+    },
+    "NFLX": {
+      "trades": 9,
+      "netPnL": 4748.296242833966,
+      "wins": 4
+    },
+    "PG": {
+      "trades": 3,
+      "netPnL": 1533.8472186641015,
+      "wins": 1
+    },
+    "GLD": {
+      "trades": 8,
+      "netPnL": 264.13186963123894,
+      "wins": 5
+    },
+    "PANW": {
+      "trades": 6,
+      "netPnL": 534.6905957509722,
+      "wins": 2
+    },
+    "HON": {
+      "trades": 2,
+      "netPnL": -476.48717509221075,
+      "wins": 0
+    },
+    "AMZN": {
+      "trades": 5,
+      "netPnL": 5571.9616263385915,
+      "wins": 3
+    },
+    "UNP": {
+      "trades": 1,
+      "netPnL": -232.91727049986133,
+      "wins": 0
+    },
+    "UNH": {
+      "trades": 2,
+      "netPnL": -1062.3479854840057,
+      "wins": 0
+    },
+    "VST": {
+      "trades": 4,
+      "netPnL": 215.04098233232565,
+      "wins": 2
+    },
+    "AMD": {
+      "trades": 3,
+      "netPnL": 1423.216568247666,
+      "wins": 1
+    },
+    "CRM": {
+      "trades": 4,
+      "netPnL": 591.1428669486698,
+      "wins": 2
+    },
+    "MA": {
+      "trades": 5,
+      "netPnL": -656.4329522594724,
+      "wins": 1
+    },
+    "ADBE": {
+      "trades": 1,
+      "netPnL": 108.21642108545348,
+      "wins": 1
+    },
+    "V": {
+      "trades": 3,
+      "netPnL": 132.53298088548036,
+      "wins": 2
+    },
+    "SGE.L": {
+      "trades": 8,
+      "netPnL": -649.7957713254721,
+      "wins": 3
+    },
+    "STAN.L": {
+      "trades": 4,
+      "netPnL": -1051.057290422722,
+      "wins": 0
+    },
+    "TLT": {
+      "trades": 7,
+      "netPnL": 299.6388447020566,
+      "wins": 1
+    },
+    "NG.L": {
+      "trades": 3,
+      "netPnL": -562.5853836279314,
+      "wins": 0
+    },
+    "FTNT": {
+      "trades": 5,
+      "netPnL": 2706.0994470601636,
+      "wins": 3
+    },
+    "WPM": {
+      "trades": 6,
+      "netPnL": 2565.876949562595,
+      "wins": 4
+    },
+    "XLRE": {
+      "trades": 2,
+      "netPnL": -311.024379360053,
+      "wins": 0
+    },
+    "SLV": {
+      "trades": 12,
+      "netPnL": -140.28670528271584,
+      "wins": 6
+    },
+    "AZN.L": {
+      "trades": 4,
+      "netPnL": -627.1808232896312,
+      "wins": 2
+    },
+    "TGT": {
+      "trades": 5,
+      "netPnL": 170.32166451929922,
+      "wins": 3
+    },
+    "BATS.L": {
+      "trades": 3,
+      "netPnL": 4738.22677990399,
+      "wins": 1
+    },
+    "MRK": {
+      "trades": 2,
+      "netPnL": -279.54664238890985,
+      "wins": 1
+    },
+    "ANTO.L": {
+      "trades": 6,
+      "netPnL": 2656.0238320964418,
+      "wins": 2
+    },
+    "DUK": {
+      "trades": 5,
+      "netPnL": -326.5374121501746,
+      "wins": 1
+    },
+    "ZS": {
+      "trades": 2,
+      "netPnL": 814.9196813011027,
+      "wins": 2
+    },
+    "MDB": {
+      "trades": 3,
+      "netPnL": 1502.5936083563913,
+      "wins": 2
+    },
+    "DGE.L": {
+      "trades": 2,
+      "netPnL": -504.399714854907,
+      "wins": 0
+    },
+    "SBUX": {
+      "trades": 6,
+      "netPnL": 189.03884537172314,
+      "wins": 1
+    },
+    "UPBD": {
+      "trades": 5,
+      "netPnL": 2394.4082023910023,
+      "wins": 3
+    },
+    "KLAC": {
+      "trades": 1,
+      "netPnL": -185.5123918642875,
+      "wins": 0
+    },
+    "NOC": {
+      "trades": 2,
+      "netPnL": -908.713417136513,
+      "wins": 0
+    },
+    "XLI": {
+      "trades": 4,
+      "netPnL": -287.3326363342459,
+      "wins": 0
+    },
+    "WMT": {
+      "trades": 4,
+      "netPnL": -114.03497199325844,
+      "wins": 2
+    },
+    "BARC.L": {
+      "trades": 6,
+      "netPnL": -744.2401028662877,
+      "wins": 2
+    },
+    "NXT.L": {
+      "trades": 5,
+      "netPnL": -850.1342184603445,
+      "wins": 2
+    },
+    "BLK": {
+      "trades": 2,
+      "netPnL": 1170.349774026733,
+      "wins": 1
+    },
+    "PEP": {
+      "trades": 2,
+      "netPnL": 582.0587670756008,
+      "wins": 1
+    },
+    "GOOGL": {
+      "trades": 3,
+      "netPnL": 1429.1756021637393,
+      "wins": 2
+    },
+    "XLK": {
+      "trades": 3,
+      "netPnL": 53.16898957552331,
+      "wins": 2
+    },
+    "LQD": {
+      "trades": 4,
+      "netPnL": -310.27327297799496,
+      "wins": 0
+    },
+    "NEE": {
+      "trades": 3,
+      "netPnL": -931.5050348315297,
+      "wins": 0
+    },
+    "SSE.L": {
+      "trades": 2,
+      "netPnL": -22.47678274283632,
+      "wins": 1
+    },
+    "ABBV": {
+      "trades": 4,
+      "netPnL": 1376.1369281489572,
+      "wins": 1
+    },
+    "TSM": {
+      "trades": 3,
+      "netPnL": -96.17301462307816,
+      "wins": 1
+    },
+    "UBER": {
+      "trades": 3,
+      "netPnL": 24.625885055365185,
+      "wins": 2
+    },
+    "XLC": {
+      "trades": 4,
+      "netPnL": 2781.021940749112,
+      "wins": 3
+    },
+    "GS": {
+      "trades": 3,
+      "netPnL": 2008.72496189096,
+      "wins": 1
+    },
+    "MS": {
+      "trades": 1,
+      "netPnL": -78.10163905491301,
+      "wins": 0
+    },
+    "XLF": {
+      "trades": 2,
+      "netPnL": -314.4739778623833,
+      "wins": 0
+    },
+    "ULVR.L": {
+      "trades": 2,
+      "netPnL": -244.89330996213243,
+      "wins": 0
+    },
+    "SMIN.L": {
+      "trades": 2,
+      "netPnL": 12.929909806580723,
+      "wins": 1
+    },
+    "LGEN.L": {
+      "trades": 5,
+      "netPnL": -1326.878158593955,
+      "wins": 1
+    },
+    "MGM": {
+      "trades": 3,
+      "netPnL": -70.92760614011024,
+      "wins": 0
+    },
+    "NWG.L": {
+      "trades": 6,
+      "netPnL": -1131.0542164690185,
+      "wins": 3
+    },
+    "DIA": {
+      "trades": 1,
+      "netPnL": -55.8253833002647,
+      "wins": 0
+    },
+    "VTI": {
+      "trades": 1,
+      "netPnL": -8.968400233316403,
+      "wins": 0
+    },
+    "HSBA.L": {
+      "trades": 4,
+      "netPnL": 20.633356036238844,
+      "wins": 1
+    },
+    "IEF": {
+      "trades": 4,
+      "netPnL": 544.1621870429293,
+      "wins": 1
+    },
+    "MNG.L": {
+      "trades": 4,
+      "netPnL": -320.7339779128196,
+      "wins": 0
+    },
+    "DDOG": {
+      "trades": 4,
+      "netPnL": -598.2245640382121,
+      "wins": 0
+    },
+    "LOW": {
+      "trades": 2,
+      "netPnL": 71.04900535516265,
+      "wins": 1
+    },
+    "TENB": {
+      "trades": 3,
+      "netPnL": 472.9222501975365,
+      "wins": 1
+    },
+    "NEM": {
+      "trades": 4,
+      "netPnL": 2224.1165148018636,
+      "wins": 1
+    },
+    "MSTR": {
+      "trades": 8,
+      "netPnL": -110.02970157675509,
+      "wins": 4
+    },
+    "XLE": {
+      "trades": 2,
+      "netPnL": -211.24461843426857,
+      "wins": 1
+    },
+    "XOM": {
+      "trades": 4,
+      "netPnL": 303.78722086719154,
+      "wins": 1
+    },
+    "PYPL": {
+      "trades": 3,
+      "netPnL": 1185.526261433582,
+      "wins": 1
+    },
+    "HYG": {
+      "trades": 1,
+      "netPnL": -1.4813836118726822,
+      "wins": 0
+    },
+    "CRWD": {
+      "trades": 3,
+      "netPnL": 2568.6801245395177,
+      "wins": 2
+    },
+    "QBTS": {
+      "trades": 2,
+      "netPnL": 1544.7740038346228,
+      "wins": 1
+    },
+    "MAR": {
+      "trades": 5,
+      "netPnL": -606.3613455885234,
+      "wins": 1
+    },
+    "NET": {
+      "trades": 4,
+      "netPnL": 1214.7633892971949,
+      "wins": 1
+    },
+    "ORCL": {
+      "trades": 1,
+      "netPnL": 10.347050766346001,
+      "wins": 1
+    },
+    "SNOW": {
+      "trades": 2,
+      "netPnL": -11.953101039767628,
+      "wins": 1
+    },
+    "AMAT": {
+      "trades": 2,
+      "netPnL": -856.9559507026148,
+      "wins": 0
+    },
+    "QQQ": {
+      "trades": 1,
+      "netPnL": 111.316041392266,
+      "wins": 1
+    },
+    "MSFT": {
+      "trades": 4,
+      "netPnL": 1779.4687787441646,
+      "wins": 3
+    },
+    "CAT": {
+      "trades": 3,
+      "netPnL": 18.952430320206567,
+      "wins": 1
+    },
+    "MKS.L": {
+      "trades": 3,
+      "netPnL": 555.0021674337952,
+      "wins": 2
+    },
+    "ABNB": {
+      "trades": 2,
+      "netPnL": -591.8457882238088,
+      "wins": 0
+    },
+    "FCX": {
+      "trades": 2,
+      "netPnL": -492.9944896812666,
+      "wins": 0
+    },
+    "AA": {
+      "trades": 3,
+      "netPnL": 695.7260730951488,
+      "wins": 2
+    },
+    "FNV": {
+      "trades": 5,
+      "netPnL": 1693.8934289261917,
+      "wins": 2
+    },
+    "BRK-B": {
+      "trades": 4,
+      "netPnL": -229.61203934153085,
+      "wins": 0
+    },
+    "GD": {
+      "trades": 4,
+      "netPnL": -669.7589854582643,
+      "wins": 0
+    },
+    "QUBT": {
+      "trades": 4,
+      "netPnL": -96.31195614225746,
+      "wins": 1
+    },
+    "TECK": {
+      "trades": 2,
+      "netPnL": -313.8178723947564,
+      "wins": 1
+    },
+    "BP.L": {
+      "trades": 2,
+      "netPnL": 7.162710330056537,
+      "wins": 1
+    },
+    "SHEL.L": {
+      "trades": 3,
+      "netPnL": 87.1572995888847,
+      "wins": 1
+    },
+    "LMT": {
+      "trades": 4,
+      "netPnL": -214.2076876996174,
+      "wins": 0
+    },
+    "BA": {
+      "trades": 2,
+      "netPnL": -61.58581589683593,
+      "wins": 0
+    },
+    "XLY": {
+      "trades": 4,
+      "netPnL": -441.3535914211038,
+      "wins": 2
+    },
+    "COIN": {
+      "trades": 2,
+      "netPnL": -42.902544723594644,
+      "wins": 1
+    },
+    "RKLB": {
+      "trades": 3,
+      "netPnL": -96.29541455574295,
+      "wins": 2
+    },
+    "IONQ": {
+      "trades": 3,
+      "netPnL": 51.09929589050475,
+      "wins": 2
+    },
+    "JOBY": {
+      "trades": 2,
+      "netPnL": -405.03203596793355,
+      "wins": 0
+    },
+    "CNA.L": {
+      "trades": 3,
+      "netPnL": 674.4914748737725,
+      "wins": 1
+    },
+    "VUSA.L": {
+      "trades": 1,
+      "netPnL": -473.2761531711524,
+      "wins": 0
+    },
+    "ASTS": {
+      "trades": 1,
+      "netPnL": -304.4680435512676,
+      "wins": 0
+    },
+    "GDXJ": {
+      "trades": 2,
+      "netPnL": 4441.321459352777,
+      "wins": 2
+    },
+    "MP": {
+      "trades": 2,
+      "netPnL": -1025.2372484563168,
+      "wins": 0
+    },
+    "LUNR": {
+      "trades": 2,
+      "netPnL": -1282.8347721934379,
+      "wins": 0
+    },
+    "WM": {
+      "trades": 3,
+      "netPnL": 1021.8423995943197,
+      "wins": 1
+    },
+    "REL.L": {
+      "trades": 3,
+      "netPnL": -265.0270342798442,
+      "wins": 2
+    },
+    "IWM": {
+      "trades": 2,
+      "netPnL": 128.82478103079566,
+      "wins": 1
+    },
+    "LRCX": {
+      "trades": 1,
+      "netPnL": 492.3334442927088,
+      "wins": 1
+    },
+    "PRU.L": {
+      "trades": 2,
+      "netPnL": -328.0757020575087,
+      "wins": 0
+    },
+    "CEG": {
+      "trades": 1,
+      "netPnL": 1556.5404142600182,
+      "wins": 1
+    },
+    "XLU": {
+      "trades": 1,
+      "netPnL": 42.05234688797828,
+      "wins": 1
+    },
+    "VEA": {
+      "trades": 1,
+      "netPnL": -278.4083633048484,
+      "wins": 0
+    },
+    "APP": {
+      "trades": 2,
+      "netPnL": 1681.6792685780338,
+      "wins": 2
+    },
+    "RTX": {
+      "trades": 2,
+      "netPnL": -17.61264277341381,
+      "wins": 0
+    },
+    "OKLO": {
+      "trades": 1,
+      "netPnL": 6295.631726007657,
+      "wins": 1
+    },
+    "PLTR": {
+      "trades": 2,
+      "netPnL": 2059.439479964084,
+      "wins": 1
+    },
+    "RGTI": {
+      "trades": 1,
+      "netPnL": 1043.901648463231,
+      "wins": 1
+    },
+    "ARM": {
+      "trades": 2,
+      "netPnL": -416.75024319113436,
+      "wins": 0
+    },
+    "BAC": {
+      "trades": 1,
+      "netPnL": -135.4343722157264,
+      "wins": 0
+    },
+    "RDDT": {
+      "trades": 1,
+      "netPnL": -14.53358223453294,
+      "wins": 0
+    }
+  },
+  "perPatternOverlapping": {
+    "recovery": {
+      "trades": 544,
+      "netPnL": 75181.56620822924,
+      "wins": 205
+    },
+    "horizontal_base": {
+      "trades": 201,
+      "netPnL": 8083.278522363591,
+      "wins": 69
+    },
+    "continuation": {
+      "trades": 391,
+      "netPnL": 66516.86933470926,
+      "wins": 157
+    },
+    "rising_base": {
+      "trades": 242,
+      "netPnL": 44341.7448154169,
+      "wins": 85
+    },
+    "deteriorating": {
+      "trades": 1,
+      "netPnL": 19.595930574947232,
+      "wins": 1
+    }
+  },
+  "coverage": [
+    {
+      "symbol": "AAPL",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 43,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MSFT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 41,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NVDA",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 61,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AMZN",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 51,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GOOGL",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 43,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "META",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 45,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "TSLA",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 60,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BRK-B",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "JPM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 22,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "V",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 28,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MA",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 30,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AVGO",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 58,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LLY",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 56,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "UNH",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XOM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 21,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "WMT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 33,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "COST",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 34,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "HD",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 29,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "PG",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 21,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "KO",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 26,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "PEP",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 18,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "JNJ",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ABBV",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 39,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MRK",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 21,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "CVX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BAC",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 26,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "WFC",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 26,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GS",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 36,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MS",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BLK",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 38,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AMD",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 73,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "INTC",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 49,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ARM",
+      "status": "included",
+      "bars": 792,
+      "first": "2023-09-14",
+      "last": "2026-11-09",
+      "signals": 15,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ASML",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 65,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "TSM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 59,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "QCOM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 42,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MU",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 61,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AMAT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 41,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LRCX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 43,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "KLAC",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 35,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ADBE",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 34,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "CRM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 42,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ORCL",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NOW",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 43,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SNOW",
+      "status": "included",
+      "bars": 1545,
+      "first": "2020-09-16",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "PLTR",
+      "status": "included",
+      "bars": 1535,
+      "first": "2020-09-30",
+      "last": "2026-11-09",
+      "signals": 36,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "CRWD",
+      "status": "included",
+      "bars": 1864,
+      "first": "2019-06-12",
+      "last": "2026-11-09",
+      "signals": 40,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "PANW",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 47,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "FTNT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "TENB",
+      "status": "included",
+      "bars": 2084,
+      "first": "2018-07-26",
+      "last": "2026-11-09",
+      "signals": 29,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NET",
+      "status": "included",
+      "bars": 1799,
+      "first": "2019-09-13",
+      "last": "2026-11-09",
+      "signals": 37,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "DDOG",
+      "status": "included",
+      "bars": 1795,
+      "first": "2019-09-19",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ZS",
+      "status": "included",
+      "bars": 2175,
+      "first": "2018-03-16",
+      "last": "2026-11-09",
+      "signals": 35,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MDB",
+      "status": "included",
+      "bars": 2276,
+      "first": "2017-10-19",
+      "last": "2026-11-09",
+      "signals": 48,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SHOP",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 51,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "UBER",
+      "status": "included",
+      "bars": 1886,
+      "first": "2019-05-10",
+      "last": "2026-11-09",
+      "signals": 28,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ABNB",
+      "status": "included",
+      "bars": 1485,
+      "first": "2020-12-10",
+      "last": "2026-11-09",
+      "signals": 19,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NFLX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 61,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "RDDT",
+      "status": "included",
+      "bars": 662,
+      "first": "2024-03-21",
+      "last": "2026-11-09",
+      "signals": 4,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "APP",
+      "status": "included",
+      "bars": 1400,
+      "first": "2021-04-15",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "CAT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 54,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "DE",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 47,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GE",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 37,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BA",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 52,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "RTX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 29,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LMT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 35,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NOC",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 34,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GD",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "HON",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 26,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ETN",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 27,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "UPS",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 27,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "FDX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 41,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "UNP",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "CSX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "WM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 23,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NEE",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "DUK",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 22,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SO",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 19,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "DIS",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 38,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NKE",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MCD",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 30,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SBUX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "TGT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 32,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LOW",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BKNG",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 23,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MAR",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 39,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MGM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SIRI",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 35,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "UPBD",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 42,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "PYPL",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 34,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "RGTI",
+      "status": "included",
+      "bars": 1395,
+      "first": "2021-04-22",
+      "last": "2026-11-09",
+      "signals": 36,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "IONQ",
+      "status": "included",
+      "bars": 1470,
+      "first": "2021-01-04",
+      "last": "2026-11-09",
+      "signals": 33,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "QBTS",
+      "status": "included",
+      "bars": 1484,
+      "first": "2020-12-11",
+      "last": "2026-11-09",
+      "signals": 27,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "QUBT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 44,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BETA",
+      "status": "included",
+      "bars": 255,
+      "first": "2025-11-04",
+      "last": "2026-11-09",
+      "signals": 1,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "RKLB",
+      "status": "included",
+      "bars": 1496,
+      "first": "2020-11-24",
+      "last": "2026-11-09",
+      "signals": 36,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ASTS",
+      "status": "included",
+      "bars": 1764,
+      "first": "2019-11-01",
+      "last": "2026-11-09",
+      "signals": 42,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LUNR",
+      "status": "included",
+      "bars": 1249,
+      "first": "2021-11-17",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ACHR",
+      "status": "included",
+      "bars": 1479,
+      "first": "2020-12-18",
+      "last": "2026-11-09",
+      "signals": 32,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "JOBY",
+      "status": "included",
+      "bars": 1507,
+      "first": "2020-11-09",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "OKLO",
+      "status": "included",
+      "bars": 1342,
+      "first": "2021-07-08",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SMR",
+      "status": "included",
+      "bars": 1179,
+      "first": "2022-03-01",
+      "last": "2026-11-09",
+      "signals": 21,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "CCJ",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 63,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "UEC",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 70,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "UUUU",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 69,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AEM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 43,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "WPM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 43,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "FNV",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 35,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NEM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 33,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SCCO",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 43,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "FCX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 53,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "TECK",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 37,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AA",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 37,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ALB",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 49,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MP",
+      "status": "included",
+      "bars": 1605,
+      "first": "2020-06-22",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "CEG",
+      "status": "included",
+      "bars": 1207,
+      "first": "2022-01-19",
+      "last": "2026-11-09",
+      "signals": 16,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "VST",
+      "status": "included",
+      "bars": 2538,
+      "first": "2016-10-05",
+      "last": "2026-11-09",
+      "signals": 42,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "COIN",
+      "status": "included",
+      "bars": 1401,
+      "first": "2021-04-14",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MSTR",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 58,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LLOY.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 40,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "HSBA.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 37,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BARC.L",
+      "status": "included",
+      "bars": 2737,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 29,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NWG.L",
+      "status": "included",
+      "bars": 2740,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 40,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "STAN.L",
+      "status": "included",
+      "bars": 2739,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 37,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SHEL.L",
+      "status": "included",
+      "bars": 2742,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 19,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BP.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AZN.L",
+      "status": "included",
+      "bars": 2742,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GSK.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 27,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ULVR.L",
+      "status": "included",
+      "bars": 2742,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 17,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "DGE.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 10,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BATS.L",
+      "status": "included",
+      "bars": 2742,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "RIO.L",
+      "status": "included",
+      "bars": 2740,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AAL.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GLEN.L",
+      "status": "included",
+      "bars": 2734,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 36,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "ANTO.L",
+      "status": "included",
+      "bars": 2739,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 34,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "BA.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 35,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "RR.L",
+      "status": "included",
+      "bars": 2739,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 50,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LSEG.L",
+      "status": "included",
+      "bars": 2740,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 28,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "REL.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 15,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "EXPN.L",
+      "status": "included",
+      "bars": 2739,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SGE.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 26,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "HLMA.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SMIN.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NG.L",
+      "status": "included",
+      "bars": 2740,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 21,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SSE.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 22,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "CNA.L",
+      "status": "included",
+      "bars": 2740,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 18,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "TSCO.L",
+      "status": "included",
+      "bars": 2739,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 24,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SBRY.L",
+      "status": "included",
+      "bars": 2739,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 27,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MKS.L",
+      "status": "included",
+      "bars": 2739,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 40,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "NXT.L",
+      "status": "included",
+      "bars": 2742,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 32,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "JD.L",
+      "status": "included",
+      "bars": 2738,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 36,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "IAG.L",
+      "status": "included",
+      "bars": 2736,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 41,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "EZJ.L",
+      "status": "included",
+      "bars": 2740,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 35,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "IHG.L",
+      "status": "included",
+      "bars": 2743,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 33,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "WTB.L",
+      "status": "included",
+      "bars": 2743,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 22,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "PRU.L",
+      "status": "included",
+      "bars": 2740,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 22,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LGEN.L",
+      "status": "included",
+      "bars": 2741,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "AV.L",
+      "status": "included",
+      "bars": 2738,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 21,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "MNG.L",
+      "status": "included",
+      "bars": 1780,
+      "first": "2019-10-21",
+      "last": "2026-11-09",
+      "signals": 18,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SPY",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 14,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "QQQ",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 11,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "IWM",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 22,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "DIA",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 31,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "VTI",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 15,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "VEA",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 14,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "VWO",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 14,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "TLT",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 40,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "IEF",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 36,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "HYG",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 12,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "LQD",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 17,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GLD",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 81,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SLV",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 78,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GDX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 43,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "GDXJ",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 35,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLE",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLK",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLF",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLV",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 22,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLI",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 30,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLP",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 25,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLY",
+      "status": "included",
+      "bars": 2728,
+      "first": "2016-01-04",
+      "last": "2026-11-06",
+      "signals": 27,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLU",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 14,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLB",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 32,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLRE",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 12,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "XLC",
+      "status": "included",
+      "bars": 2110,
+      "first": "2018-06-19",
+      "last": "2026-11-09",
+      "signals": 20,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SMH",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 38,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "SOXX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 37,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "URA",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 76,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "COPX",
+      "status": "included",
+      "bars": 2729,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 98,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "VUSA.L",
+      "status": "included",
+      "bars": 2701,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 22,
+      "gapsOver7Days": 0
+    },
+    {
+      "symbol": "VUKE.L",
+      "status": "included",
+      "bars": 2728,
+      "first": "2016-01-04",
+      "last": "2026-11-09",
+      "signals": 18,
+      "gapsOver7Days": 0
+    }
+  ],
+  "candidates": 4821,
+  "blocked": {
+    "cash_or_gross_cap": 4131,
+    "gap_invalidated_entry": 2
+  },
+  "closedRealizedPnL": 86706.3761446,
+  "openPositions": [
+    {
+      "qty": 17.34919231830231,
+      "stop": 43.77000045776367,
+      "mark": 61.939998626708984,
+      "entryUSD": 50.36000061035156,
+      "entryNative": 50.36000061035156,
+      "entryStopUSD": 43.77000045776367,
+      "entryNAV": 206141.59585678927,
+      "entryGrossBefore": 102196.65573998795,
+      "entryValue": 873.705335738811,
+      "entryFee": 0.8737053357388109,
+      "entryTS": 1769783400,
+      "entryDate": "2026-01-30",
+      "signalDate": "2026-01-29",
+      "signalTS": 1769720400,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 100,
+      "symbol": "XLE"
+    },
+    {
+      "qty": 5.791292111326754,
+      "stop": 97.06999969482422,
+      "mark": 165.89999389648438,
+      "entryUSD": 123.95999908447266,
+      "entryNative": 123.95999908447266,
+      "entryStopUSD": 97.06999969482422,
+      "entryNAV": 209517.46412690132,
+      "entryGrossBefore": 104040.48455435027,
+      "entryValue": 717.8885648179781,
+      "entryFee": 0.7178885648179781,
+      "entryTS": 1772634600,
+      "entryDate": "2026-03-04",
+      "signalDate": "2026-03-03",
+      "signalTS": 1772571600,
+      "patterns": [
+        "recovery",
+        "continuation"
+      ],
+      "score": 70,
+      "symbol": "TGT"
+    },
+    {
+      "qty": 249.1123618049248,
+      "stop": 19.90999984741211,
+      "mark": 32.66999816894531,
+      "entryUSD": 23.8799991607666,
+      "entryNative": 23.8799991607666,
+      "entryStopUSD": 19.90999984741211,
+      "entryNAV": 200174.70225906867,
+      "entryGrossBefore": 78448.52198915866,
+      "entryValue": 5948.80299083819,
+      "entryFee": 5.948802990838191,
+      "entryTS": 1775482200,
+      "entryDate": "2026-04-06",
+      "signalDate": "2026-04-02",
+      "signalTS": 1775160000,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 100,
+      "symbol": "SIRI"
+    },
+    {
+      "qty": 10.601070612055988,
+      "stop": 255.97000122070312,
+      "mark": 397.6199951171875,
+      "entryUSD": 350.8800048828125,
+      "entryNative": 350.8800048828125,
+      "entryStopUSD": 255.97000122070312,
+      "entryNAV": 202717.41160575132,
+      "entryGrossBefore": 97421.23001915823,
+      "entryValue": 3719.703708121245,
+      "entryFee": 3.719703708121245,
+      "entryTS": 1776864600,
+      "entryDate": "2026-04-22",
+      "signalDate": "2026-04-21",
+      "signalTS": 1776801600,
+      "patterns": [
+        "recovery",
+        "continuation"
+      ],
+      "score": 83,
+      "symbol": "UNH"
+    },
+    {
+      "qty": 0.34312833122029707,
+      "stop": 245.50999450683594,
+      "mark": 350.69000244140625,
+      "entryUSD": 279.6600036621094,
+      "entryNative": 279.6600036621094,
+      "entryStopUSD": 245.50999450683594,
+      "entryNAV": 201021.76670079902,
+      "entryGrossBefore": 100414.87610039869,
+      "entryValue": 95.95927036564176,
+      "entryFee": 0.09595927036564175,
+      "entryTS": 1777901400,
+      "entryDate": "2026-05-04",
+      "signalDate": "2026-05-01",
+      "signalTS": 1777665600,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 80,
+      "symbol": "AAPL"
+    },
+    {
+      "qty": 7.774508014269628,
+      "stop": 143.5,
+      "mark": 330.8900146484375,
+      "entryUSD": 237.8300018310547,
+      "entryNative": 237.8300018310547,
+      "entryStopUSD": 143.5,
+      "entryNAV": 204521.84387578862,
+      "entryGrossBefore": 100410.98617699738,
+      "entryValue": 1849.011255269295,
+      "entryFee": 1.849011255269295,
+      "entryTS": 1778851800,
+      "entryDate": "2026-05-15",
+      "signalDate": "2026-05-14",
+      "signalTS": 1778788800,
+      "patterns": [
+        "recovery",
+        "continuation"
+      ],
+      "score": 68,
+      "symbol": "PANW"
+    },
+    {
+      "qty": 14.006052585256633,
+      "stop": 90.45175170898438,
+      "mark": 228.5800018310547,
+      "entryUSD": 154.9949951171875,
+      "entryNative": 154.9949951171875,
+      "entryStopUSD": 90.45175170898438,
+      "entryNAV": 201926.23971904826,
+      "entryGrossBefore": 98791.16637343518,
+      "entryValue": 2170.868052062923,
+      "entryFee": 2.1708680520629233,
+      "entryTS": 1779197400,
+      "entryDate": "2026-05-19",
+      "signalDate": "2026-05-18",
+      "signalTS": 1779134400,
+      "patterns": [
+        "recovery",
+        "continuation"
+      ],
+      "score": 63,
+      "symbol": "CRWD"
+    },
+    {
+      "qty": 3.89556337934189,
+      "stop": 238.1300048828125,
+      "mark": 297.010009765625,
+      "entryUSD": 275.6600036621094,
+      "entryNative": 275.6600036621094,
+      "entryStopUSD": 238.1300048828125,
+      "entryNAV": 205577.52233817085,
+      "entryGrossBefore": 101714.37322816235,
+      "entryValue": 1073.8510154153646,
+      "entryFee": 1.0738510154153647,
+      "entryTS": 1779975000,
+      "entryDate": "2026-05-28",
+      "signalDate": "2026-05-27",
+      "signalTS": 1779912000,
+      "patterns": [
+        "recovery",
+        "continuation"
+      ],
+      "score": 83,
+      "symbol": "UNP"
+    },
+    {
+      "qty": 0.03658809077707195,
+      "stop": 318.2300109863281,
+      "mark": 370.8999938964844,
+      "entryUSD": 372.8800048828125,
+      "entryNative": 372.8800048828125,
+      "entryStopUSD": 318.2300109863281,
+      "entryNAV": 205851.4327085798,
+      "entryGrossBefore": 102912.06656533857,
+      "entryValue": 13.642967467607376,
+      "entryFee": 0.013642967467607375,
+      "entryTS": 1780407000,
+      "entryDate": "2026-06-02",
+      "signalDate": "2026-06-01",
+      "signalTS": 1780344000,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 95,
+      "symbol": "VTI"
+    },
+    {
+      "qty": 65.65973113208966,
+      "stop": 141.97000122070312,
+      "mark": 188.3300018310547,
+      "entryUSD": 153.24000549316406,
+      "entryNative": 153.24000549316406,
+      "entryStopUSD": 141.97000122070312,
+      "entryNAV": 201244.0128847813,
+      "entryGrossBefore": 72872.39758004688,
+      "entryValue": 10061.697559361095,
+      "entryFee": 10.061697559361095,
+      "entryTS": 1780925400,
+      "entryDate": "2026-06-08",
+      "signalDate": "2026-06-05",
+      "signalTS": 1780689600,
+      "patterns": [
+        "horizontal_base",
+        "continuation"
+      ],
+      "score": 80,
+      "symbol": "XLV"
+    },
+    {
+      "qty": 18.233873376190388,
+      "stop": 190.75,
+      "mark": 293.29998779296875,
+      "entryUSD": 245.25999450683594,
+      "entryNative": 245.25999450683594,
+      "entryStopUSD": 190.75,
+      "entryNAV": 200574.48338852922,
+      "entryGrossBefore": 77455.11831963167,
+      "entryValue": 4472.039684082797,
+      "entryFee": 4.472039684082797,
+      "entryTS": 1782480600,
+      "entryDate": "2026-06-26",
+      "signalDate": "2026-06-25",
+      "signalTS": 1782417600,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 80,
+      "symbol": "ABBV"
+    },
+    {
+      "qty": 30.23118221932198,
+      "stop": 220.3699951171875,
+      "mark": 282.1099853515625,
+      "entryUSD": 253.19000244140625,
+      "entryNative": 253.19000244140625,
+      "entryStopUSD": 220.3699951171875,
+      "entryNAV": 201499.2176115545,
+      "entryGrossBefore": 85273.20195338086,
+      "entryValue": 7654.233099916729,
+      "entryFee": 7.654233099916729,
+      "entryTS": 1782739800,
+      "entryDate": "2026-06-29",
+      "signalDate": "2026-06-26",
+      "signalTS": 1782504000,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 80,
+      "symbol": "JNJ"
+    },
+    {
+      "qty": 50.35954555735668,
+      "stop": 107.9000015258789,
+      "mark": 148.75999450683594,
+      "entryUSD": 127.6500015258789,
+      "entryNative": 127.6500015258789,
+      "entryStopUSD": 107.9000015258789,
+      "entryNAV": 201491.56337845456,
+      "entryGrossBefore": 92927.43505329758,
+      "entryValue": 6428.396067239149,
+      "entryFee": 6.428396067239149,
+      "entryTS": 1782739800,
+      "entryDate": "2026-06-29",
+      "signalDate": "2026-06-26",
+      "signalTS": 1782504000,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 80,
+      "symbol": "MRK"
+    },
+    {
+      "qty": 1.1335181437166946,
+      "stop": 850.510009765625,
+      "mark": 1411.949951171875,
+      "entryUSD": 1222.780029296875,
+      "entryNative": 1222.780029296875,
+      "entryStopUSD": 850.510009765625,
+      "entryNAV": 201485.13498238733,
+      "entryGrossBefore": 99355.83112053674,
+      "entryValue": 1386.0433489824393,
+      "entryFee": 1.3860433489824393,
+      "entryTS": 1782739800,
+      "entryDate": "2026-06-29",
+      "signalDate": "2026-06-26",
+      "signalTS": 1782504000,
+      "patterns": [
+        "recovery",
+        "continuation"
+      ],
+      "score": 68,
+      "symbol": "LLY"
+    },
+    {
+      "qty": 74.23236963005452,
+      "stop": 20.0,
+      "mark": 43.66999816894531,
+      "entryUSD": 33.5099983215332,
+      "entryNative": 33.5099983215332,
+      "entryStopUSD": 20.0,
+      "entryNAV": 201570.8484537764,
+      "entryGrossBefore": 92930.29736512018,
+      "entryValue": 2487.526581706559,
+      "entryFee": 2.4875265817065593,
+      "entryTS": 1782826200,
+      "entryDate": "2026-06-30",
+      "signalDate": "2026-06-29",
+      "signalTS": 1782763200,
+      "patterns": [
+        "recovery"
+      ],
+      "score": 55,
+      "symbol": "TENB"
+    },
+    {
+      "qty": 216.81447696551206,
+      "stop": 332.6000061035156,
+      "mark": 9.244308096170426,
+      "entryUSD": 9.05554050207138,
+      "entryNative": 675.0,
+      "entryStopUSD": 4.462033816680851,
+      "entryNAV": 199973.0987971448,
+      "entryGrossBefore": 95696.34976148454,
+      "entryValue": 1963.3722775966169,
+      "entryFee": 1.963372277596617,
+      "entryTS": 1783926000,
+      "entryDate": "2026-07-13",
+      "signalDate": "2026-07-10",
+      "signalTS": 1783697400,
+      "patterns": [
+        "recovery",
+        "continuation"
+      ],
+      "score": 60,
+      "symbol": "EZJ.L"
+    },
+    {
+      "qty": 54.609560725523615,
+      "stop": 40.20000076293945,
+      "mark": 60.04999923706055,
+      "entryUSD": 55.40999984741211,
+      "entryNative": 55.40999984741211,
+      "entryStopUSD": 40.20000076293945,
+      "entryNAV": 199600.31668796955,
+      "entryGrossBefore": 96772.72963464053,
+      "entryValue": 3025.9157514685057,
+      "entryFee": 3.025915751468506,
+      "entryTS": 1784208600,
+      "entryDate": "2026-07-16",
+      "signalDate": "2026-07-15",
+      "signalTS": 1784145600,
+      "patterns": [
+        "horizontal_base",
+        "recovery"
+      ],
+      "score": 80,
+      "symbol": "PYPL"
+    },
+    {
+      "qty": 2.996739856811156,
+      "stop": 44.790000915527344,
+      "mark": 50.47999954223633,
+      "entryUSD": 52.77000045776367,
+      "entryNative": 52.77000045776367,
+      "entryStopUSD": 44.790000915527344,
+      "entryNAV": 198808.64108207577,
+      "entryGrossBefore": 99246.10350844036,
+      "entryValue": 158.13796361572335,
+      "entryFee": 0.15813796361572335,
+      "entryTS": 1784899800,
+      "entryDate": "2026-07-24",
+      "signalDate": "2026-07-23",
+      "signalTS": 1784836800,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 85,
+      "symbol": "CSX"
+    },
+    {
+      "qty": 13.785862981567169,
+      "stop": 139.24000549316406,
+      "mark": 199.0399932861328,
+      "entryUSD": 188.25999450683594,
+      "entryNative": 188.25999450683594,
+      "entryStopUSD": 139.24000549316406,
+      "entryNAV": 198577.96043647185,
+      "entryGrossBefore": 96692.35606580951,
+      "entryValue": 2595.326489181828,
+      "entryFee": 2.595326489181828,
+      "entryTS": 1789479000,
+      "entryDate": "2026-09-15",
+      "signalDate": "2026-09-14",
+      "signalTS": 1789416000,
+      "patterns": [
+        "recovery"
+      ],
+      "score": 45,
+      "symbol": "ZS"
+    },
+    {
+      "qty": 83.84470412430271,
+      "stop": 439.8999938964844,
+      "mark": 7.414284950494767,
+      "entryUSD": 6.723625278172185,
+      "entryNative": 506.79998779296875,
+      "entryStopUSD": 5.83607496067747,
+      "entryNAV": 199902.7172631051,
+      "entryGrossBefore": 99387.33638927547,
+      "entryValue": 563.7403720910294,
+      "entryFee": 0.5637403720910293,
+      "entryTS": 1791529200,
+      "entryDate": "2026-10-09",
+      "signalDate": "2026-10-08",
+      "signalTS": 1791473400,
+      "patterns": [
+        "recovery",
+        "continuation"
+      ],
+      "score": 75,
+      "symbol": "TSCO.L"
+    },
+    {
+      "qty": 16.567828643885047,
+      "stop": 2418.0,
+      "mark": 40.01830025911331,
+      "entryUSD": 38.15458047389984,
+      "entryNative": 2878.0,
+      "entryStopUSD": 32.05621111392975,
+      "entryNAV": 199447.53829920472,
+      "entryGrossBefore": 99091.31452905583,
+      "entryValue": 632.1385512708949,
+      "entryFee": 0.6321385512708949,
+      "entryTS": 1792134000,
+      "entryDate": "2026-10-16",
+      "signalDate": "2026-10-15",
+      "signalTS": 1792078200,
+      "patterns": [
+        "horizontal_base",
+        "recovery"
+      ],
+      "score": 88,
+      "symbol": "REL.L"
+    },
+    {
+      "qty": 44.351384570461896,
+      "stop": 3947.0,
+      "mark": 60.242747229337695,
+      "entryUSD": 59.18502779603005,
+      "entryNative": 4459.0,
+      "entryStopUSD": 52.38916903138161,
+      "entryNAV": 197348.52461201142,
+      "entryGrossBefore": 96048.0119084462,
+      "entryValue": 2624.9379285952054,
+      "entryFee": 2.6249379285952057,
+      "entryTS": 1792393200,
+      "entryDate": "2026-10-19",
+      "signalDate": "2026-10-16",
+      "signalTS": 1792164600,
+      "patterns": [
+        "horizontal_base",
+        "recovery"
+      ],
+      "score": 90,
+      "symbol": "BATS.L"
+    },
+    {
+      "qty": 49.32887938771652,
+      "stop": 8012.0,
+      "mark": 126.21777284145355,
+      "entryUSD": 127.0461106300354,
+      "entryNative": 9500.0,
+      "entryStopUSD": 107.14667772293092,
+      "entryNAV": 198830.1620588818,
+      "entryGrossBefore": 90753.68259861994,
+      "entryValue": 6267.042267947506,
+      "entryFee": 6.267042267947506,
+      "entryTS": 1792738800,
+      "entryDate": "2026-10-23",
+      "signalDate": "2026-10-22",
+      "signalTS": 1792683000,
+      "patterns": [
+        "horizontal_base",
+        "recovery"
+      ],
+      "score": 75,
+      "symbol": "LSEG.L"
+    },
+    {
+      "qty": 38.46172015675443,
+      "stop": 91.55999755859375,
+      "mark": 110.95999908447266,
+      "entryUSD": 105.38999938964844,
+      "entryNative": 105.38999938964844,
+      "entryStopUSD": 91.55999755859375,
+      "entryNAV": 199765.49349165076,
+      "entryGrossBefore": 95827.23934164828,
+      "entryValue": 4053.4806638451782,
+      "entryFee": 4.053480663845178,
+      "entryTS": 1793194200,
+      "entryDate": "2026-10-28",
+      "signalDate": "2026-10-27",
+      "signalTS": 1793131200,
+      "patterns": [
+        "recovery"
+      ],
+      "score": 75,
+      "symbol": "UPS"
+    },
+    {
+      "qty": 152.66059474742434,
+      "stop": 14.979999542236328,
+      "mark": 24.68000030517578,
+      "entryUSD": 20.049999237060547,
+      "entryNative": 20.049999237060547,
+      "entryStopUSD": 14.979999542236328,
+      "entryNAV": 200522.81230671832,
+      "entryGrossBefore": 97199.03092273998,
+      "entryValue": 3060.844808215067,
+      "entryFee": 3.060844808215067,
+      "entryTS": 1793367000,
+      "entryDate": "2026-10-30",
+      "signalDate": "2026-10-29",
+      "signalTS": 1793304000,
+      "patterns": [
+        "recovery"
+      ],
+      "score": 50,
+      "symbol": "UPBD"
+    },
+    {
+      "qty": 22.45281629625831,
+      "stop": 11552.0,
+      "mark": 189.2728350520134,
+      "entryUSD": 183.34090456008911,
+      "entryNative": 13704.0,
+      "entryStopUSD": 154.5500678253174,
+      "entryNAV": 199708.1506423467,
+      "entryGrossBefore": 95735.49741167101,
+      "entryValue": 4116.519649677508,
+      "entryFee": 4.116519649677508,
+      "entryTS": 1793606400,
+      "entryDate": "2026-11-02",
+      "signalDate": "2026-10-30",
+      "signalTS": 1793377800,
+      "patterns": [
+        "rising_base",
+        "recovery"
+      ],
+      "score": 80,
+      "symbol": "AZN.L"
+    },
+    {
+      "qty": 7.406786493299901,
+      "stop": 200.77999877929688,
+      "mark": 210.77999877929688,
+      "entryUSD": 232.5,
+      "entryNative": 232.5,
+      "entryStopUSD": 200.77999877929688,
+      "entryNAV": 199758.54423121203,
+      "entryGrossBefore": 98156.33321698394,
+      "entryValue": 1722.0778596922269,
+      "entryFee": 1.7220778596922268,
+      "entryTS": 1793629800,
+      "entryDate": "2026-11-02",
+      "signalDate": "2026-10-30",
+      "signalTS": 1793390400,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 88,
+      "symbol": "CVX"
+    },
+    {
+      "qty": 8.554442133083374,
+      "stop": 47.810001373291016,
+      "mark": 52.939998626708984,
+      "entryUSD": 53.5,
+      "entryNative": 53.5,
+      "entryStopUSD": 47.810001373291016,
+      "entryNAV": 199008.505326633,
+      "entryGrossBefore": 99046.36117786948,
+      "entryValue": 457.66265411996045,
+      "entryFee": 0.45766265411996043,
+      "entryTS": 1793716200,
+      "entryDate": "2026-11-03",
+      "signalDate": "2026-11-02",
+      "signalTS": 1793653200,
+      "patterns": [
+        "horizontal_base",
+        "continuation"
+      ],
+      "score": 88,
+      "symbol": "XLB"
+    },
+    {
+      "qty": 43.322093342585944,
+      "stop": 1096.5,
+      "mark": 16.894073966145516,
+      "entryUSD": 17.175599157214165,
+      "entryNative": 1278.5,
+      "entryStopUSD": 14.730578393340112,
+      "entryNAV": 197948.4590276081,
+      "entryGrossBefore": 98229.77456244543,
+      "entryValue": 744.0829099036725,
+      "entryFee": 0.7440829099036725,
+      "entryTS": 1793952000,
+      "entryDate": "2026-11-06",
+      "signalDate": "2026-11-05",
+      "signalTS": 1793896200,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 93,
+      "symbol": "NG.L"
+    },
+    {
+      "qty": 4.776293129253813,
+      "stop": 883.0999755859375,
+      "mark": 1066.1800537109375,
+      "entryUSD": 1045.25,
+      "entryNative": 1045.25,
+      "entryStopUSD": 883.0999755859375,
+      "entryNAV": 197640.91770764033,
+      "entryGrossBefore": 93825.54225027094,
+      "entryValue": 4992.420393352548,
+      "entryFee": 4.992420393352548,
+      "entryTS": 1793975400,
+      "entryDate": "2026-11-06",
+      "signalDate": "2026-11-05",
+      "signalTS": 1793912400,
+      "patterns": [
+        "rising_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 80,
+      "symbol": "COST"
+    },
+    {
+      "qty": 8.277801259321231,
+      "stop": 149.0,
+      "mark": 190.2899932861328,
+      "entryUSD": 193.3000030517578,
+      "entryNative": 193.3000030517578,
+      "entryStopUSD": 149.0,
+      "entryNAV": 198176.95194881194,
+      "entryGrossBefore": 97487.57691621299,
+      "entryValue": 1600.0990086886386,
+      "entryFee": 1.6000990086886386,
+      "entryTS": 1794234600,
+      "entryDate": "2026-11-09",
+      "signalDate": "2026-11-06",
+      "signalTS": 1793998800,
+      "patterns": [
+        "horizontal_base",
+        "recovery",
+        "continuation"
+      ],
+      "score": 70,
+      "symbol": "ABNB"
+    }
+  ],
+  "unrealizedNetOfEntryFees": 12471.34020100857,
+  "audit": {
+    "accountingResidualUSD": 2.1827872842550278e-10,
+    "signalBeforeEntry": true,
+    "nameCapAtEntry": true,
+    "grossCapAtEntry": true,
+    "plannedRiskAtEntry": true
+  },
+  "strategySHA256": "e85c73c5ddff8932779f83594242f6cc25cce8abbb3f27cb5bd7329f0f911bdd",
+  "generatedAt": "2026-11-09T22:53:32.288539+00:00"
+}
