@@ -1,119 +1,33 @@
 <!DOCTYPE html>
-<html lang="en-GB">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investment Education Library | The Market Brief Daily</title>
-  <meta name="description" content="CFA-depth curriculum with story-driven modules in derivatives, valuation, behavioural finance, ESG, and alternatives." />
-  <link rel="stylesheet" href="/assets/site.css" />
-  <link rel="stylesheet" href="/assets/education.css" />
-  <link rel="stylesheet" href="/assets/non-home-theme.css" />
-  <link rel="stylesheet" href="/assets/design-system.css">
-  <script src="/assets/animations.js" defer></script>
-  <style>
-    body{background:#f2f8ff}
-    .container{max-width:1180px;margin:0 auto;padding:110px 20px 90px}
-    .hero{border:1px solid #dbe6f6;background:linear-gradient(145deg,#fff,#edf5ff);border-radius:20px;padding:25px}
-    .hero h1{margin:8px 0 12px;font-size:clamp(1.8rem,4vw,2.5rem)}
-    .hero p{margin:0;color:#475569;line-height:1.65}
-    .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-    .stat{font-size:.8rem;font-weight:800;background:#eff6ff;border:1px solid #c9dbfb;color:#1d4ed8;border-radius:999px;padding:6px 10px}
-    .search-wrap{margin-top:14px}
-    .search{width:100%;border:1px solid #dbe6f6;border-radius:12px;padding:11px 12px;font:inherit}
-    .base-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
-    .topic{border:1px solid #dbe6f6;border-radius:14px;background:#fff;padding:13px}
-    .topic h3{margin:0 0 5px;color:#0f172a;font-size:1rem}
-    .topic p{margin:0;color:#475569;font-size:.9rem;line-height:1.58}
-    .module-wrap{margin-top:22px}
-    .module{border:1px solid #dbe6f6;border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden}
-    .module > button{width:100%;border:none;background:#fff;padding:14px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left}
-    .module-title{margin:0;font-size:1.02rem;color:#0f172a}
-    .module-sub{margin:4px 0 0;color:#475569;font-size:.86rem}
-    .module-intro{margin:0 0 10px}
-    .module-body{max-height:0;overflow:hidden;border-top:1px solid transparent;transition:max-height .26s ease,padding .26s ease,border-color .26s ease;padding:0 14px}
-    .module.open .module-body{max-height:8000px;padding:14px;border-color:#dbe6f6}
-    .lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
-    .lesson{border:1px solid #dbe6f6;border-radius:12px;padding:11px;background:#f8fbff}
-    .lesson h4{margin:0 0 5px;font-size:.93rem;color:#1e3a8a}
-    .lesson p{margin:0 0 7px;color:#334155;font-size:.85rem;line-height:1.6}
-    .lesson-open{display:inline-flex;align-items:center;gap:6px;border:1px solid #c9dbfb;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 10px;font-size:.74rem;font-weight:800;cursor:pointer}
-    .meta{font-size:.78rem;color:#1d4ed8}
-    .meta a{color:#1d4ed8}
-    .kicker{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
-    .caret{color:#64748b;font-size:1rem}
-    .lab{margin-top:18px;border:1px solid #dbe6f6;border-radius:14px;background:#fff;padding:14px}
-    .lab h3{margin:0 0 10px}
-    .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-    .tool{border:1px solid #dbe6f6;border-radius:12px;background:#f8fbff;padding:10px}
-    .tool h4{margin:0 0 6px;color:#1e3a8a;font-size:.92rem}
-    .tool p{margin:0 0 8px;color:#334155;font-size:.84rem;line-height:1.55}
-    .tool label{display:block;font-size:.78rem;color:#334155;margin-top:6px}
-    .tool input{width:100%;border:1px solid #dbe6f6;border-radius:8px;padding:6px 7px;font:inherit;background:#fff}
-    .tool-out{margin-top:8px;font-size:.84rem;font-weight:800;color:#1d4ed8}
-    .refs{margin-top:18px;border:1px solid #dbe6f6;border-radius:14px;background:#fff;padding:14px}
-    .refs h3{margin:0 0 8px}
-    .refs ul{margin:0;padding-left:18px;color:#334155}
-    .lesson-page-overlay{position:fixed;inset:0;background:rgba(15,23,42,.56);display:none;align-items:center;justify-content:center;padding:18px;z-index:90}
-    .lesson-page-overlay.open{display:flex}
-    .lesson-page{background:#fff;border-radius:16px;border:1px solid #dbe6f6;width:min(980px,96vw);max-height:90vh;overflow:auto}
-    .lesson-page-head{position:sticky;top:0;background:#fff;border-bottom:1px solid #dbe6f6;padding:14px;display:flex;justify-content:space-between;gap:10px;z-index:2}
-    .lesson-page-head h3{margin:0;color:#0f172a}
-    .lesson-page-sub{margin:4px 0 0;color:#475569;font-size:.84rem}
-    .close-page{border:1px solid #dbe6f6;background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer}
-    .lesson-page-body{padding:14px}
-    .lesson-page-grid{display:grid;grid-template-columns:1fr;gap:10px}
-    .lesson-block{border:1px solid #dbe6f6;border-radius:12px;padding:11px;background:#f8fbff}
-    .lesson-block h4{margin:0 0 6px;color:#1e3a8a;font-size:.9rem}
-    .lesson-block p,.lesson-block li{margin:0;color:#334155;line-height:1.58;font-size:.85rem}
-    .lesson-block ul{margin:0;padding-left:18px;display:grid;gap:5px}
-    .formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;border:1px solid #dbe6f6;border-radius:8px;padding:7px 9px;color:#0f172a;font-size:.82rem}
-    @media (max-width:760px){.lesson-page-overlay{padding:8px}.lesson-page{max-height:94vh}}
-  </style>
-</head>
-<body class="tbp">
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/">The Market Brief Daily</a>
-      <nav class="topbar-nav">
-        <a href="/">Home</a>
-        <a class="nav-link" href="/investments.html">Funds</a>
-        <a class="nav-link" href="/posts.html">Research</a>
-        <a class="nav-link" href="/methodology.html">Roadmap</a>
-        <div class="nav-dropdown">
-          <button class="nav-link nav-drop-toggle active" aria-haspopup="true" aria-expanded="false">Learn <span class="drop-caret" aria-hidden="true"></span></button>
-          <div class="nav-drop-menu" role="menu">
-            <a href="/glossary.html" role="menuitem"><span class="drop-icon">📖</span> Glossary</a>
-            <div class="nav-drop-divider"></div>
-            <a class="active" href="/education.html" role="menuitem"><span class="drop-icon">🎓</span> Education</a>
-          </div>
-        </div>
-        <a class="nav-link" href="/about.html">About</a>
-        <a class="nav-link" href="/contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investment Education Library | The Market Brief Daily</title><meta name="description" content="CFA-depth curriculum with story-driven modules in derivatives, valuation, behavioural finance, ESG, and alternatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=2"><link rel="stylesheet" href="/assets/mbd-hub.css?v=1"><link rel="icon" href="/assets/favicon.svg"><link rel="canonical" href="https://themarketbriefdaily.com/education-library.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Investment Education Library | The Market Brief Daily"><meta property="og:description" content="CFA-depth curriculum with story-driven modules in derivatives, valuation, behavioural finance, ESG, and alternatives."><meta property="og:url" content="https://themarketbriefdaily.com/education-library.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head><body>
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html" aria-current="page">Education</a><a href="/about.html">About</a><a class="ac" href="mailto:karlo.weeks@gmail.com?subject=MBD%20access">Request access</a></nav>
+</div></header>
 
-  <main class="container">
-    <section class="hero">
+<main id="main" class="hubp">
+    <section class="phero">
       <span class="kicker">Curriculum Hub</span>
       <h1>CFA-depth, story-first investment education</h1>
       <p>Each major concept is taught through a real case first, then decoded using theory, formulas, and practical implementation, “story-first” means each lesson opens with a real market or corporate episode before moving into formal tools. Every module is structured to move from intuition, to formal framework, to application and risk controls.</p>
       <div class="stats">
         <span class="stat">7 Curriculum Modules</span>
         <span class="stat">35 Story-Led Lesson Cards</span>
-        <span class="stat">CFA L1–L2 + MSc Rigor</span>
+        <span class="stat">MSc-level rigour</span>
       </div>
       <div class="search-wrap"><input id="lessonSearch" class="search" type="search" placeholder="Search modules, stories, formulas (e.g., LTCM, DCF, Dieselgate, Kelly)"></div>
     </section>
 
     <section class="base-grid" id="topicGrid">
-      <article class="topic" data-search="financial markets microstructure liquidity clearing settlement repo"><h3>Financial Markets</h3><p>Market structure, liquidity, price discovery, and systemic transmission mechanisms.</p></article>
-      <article class="topic" data-search="investing active passive factors attribution portfolio governance"><h3>Investing</h3><p>Policy design, active/passive evidence, factor construction, and behavioural controls.</p></article>
-      <article class="topic" data-search="personal finance household goals debt emergency insurance"><h3>Personal Finance</h3><p>Household capital allocation, risk protection, and lifecycle planning frameworks.</p></article>
-      <article class="topic" data-search="asset classes fixed income derivatives commodities alternatives"><h3>Asset Classes &amp; Types</h3><p>Cross-asset valuation, payoff structure, and risk regime analysis.</p></article>
-      <article class="topic" data-search="uk investing tax isa cgt dividends pensions hmrc"><h3>UK Investing &amp; Tax</h3><p>Tax-aware implementation for UK investors across wrappers and withdrawal sequencing.</p></article>
-      <article class="topic" data-search="pensions decumulation sequence risk glide path"><h3>Pensions</h3><p>Accumulation and retirement-income design with sequence-risk-aware drawdown policy.</p></article>
-    </section>
+      <article class="topic" data-search="financial markets microstructure liquidity clearing settlement repo"><h3><a href="/education-financial-markets.html">Financial Markets</a></h3><p>Market structure, liquidity, price discovery, and systemic transmission mechanisms.</p></article>
+      <article class="topic" data-search="investing active passive factors attribution portfolio governance"><h3><a href="/education-investing.html">Investing</a></h3><p>Policy design, active/passive evidence, factor construction, and behavioural controls.</p></article>
+      <article class="topic" data-search="asset classes fixed income derivatives commodities alternatives"><h3><a href="/education-asset-classes-types.html">Asset Classes &amp; Types</a></h3><p>Cross-asset valuation, payoff structure, and risk regime analysis.</p></article>
+      </section>
 
     <section class="module-wrap" id="advancedModules">
       <article class="module" data-search="risk derivatives ltcm barings aig orange county cdo var">
@@ -248,25 +162,35 @@
     </article>
   </div>
 
-  <script>
+  <footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
+
+<script>
     const search = document.getElementById('lessonSearch');
     const searchable = [...document.querySelectorAll('[data-search]')];
     // Tiny positive guard to prevent unstable denominator behavior when WACC and g are effectively equal.
     const MINIMUM_WACC_GROWTH_SPREAD = 0.000001;
     const calculateGordonGrowthTV = (fcfCurrentYear, waccPercent, growthPercent) => (fcfCurrentYear * (1 + growthPercent / 100)) / ((waccPercent - growthPercent) / 100);
     const modulePlaybook = {
-      a:{objectives:['Diagnose leverage, liquidity, and convexity risks before they become solvency risks.','Translate headline events into measurable distribution, funding, and collateral mechanics.','Apply VaR/CVaR limits with explicit model-risk and stress overrides.'],framework:'Use a three-layer risk stack: market risk (delta/gamma/vega), funding risk (margin/haircut), and governance risk (control failures).',exam:'Exam lens: identify why a strategy that is statistically profitable can still fail through path dependency.'},
-      b:{objectives:['Map agency frictions into valuation channels (cash flows, discount rates, terminal confidence).','Identify how governance design changes capital-allocation quality.','Differentiate accounting performance from economic value creation.'],framework:'Principal-agent diagnosis: incentive design -> behavior distortion -> accounting signal noise -> valuation error.',exam:'Exam lens: distinguish value destruction from temporary earnings weakness.'},
-      c:{objectives:['Build valuation from drivers, not multiples alone.','Run sensitivity and scenario analysis around WACC, reinvestment, and terminal assumptions.','Separate narrative plausibility from narrative overreach.'],framework:'Valuation stack: strategy narrative -> unit economics -> FCF conversion -> discount rate -> terminal value.',exam:'Exam lens: justify model choice (DCF, multiples, EVA) based on business maturity and data quality.'},
-      d:{objectives:['Evaluate skill-vs-luck with base rates and distribution thinking.','Explain factor cyclicality and implementation drag.','Design policy that survives career and benchmark pressure.'],framework:'Evidence hierarchy: gross signal -> net implementation -> persistence test -> governance feasibility.',exam:'Exam lens: infer whether outperformance likely came from alpha, factor tilts, or luck.'},
-      e:{objectives:['Link cognitive bias to measurable portfolio errors.','Explain why mispricing can persist despite apparent arbitrage.','Implement behavioral guardrails in policy and execution.'],framework:'Behavior chain: trigger -> bias -> trade error -> portfolio consequence -> corrective rule.',exam:'Exam lens: propose process changes that reduce repeat behavioral drawdowns.'},
-      f:{objectives:['Translate ESG claims into financially material variables.','Differentiate genuine impact from greenwashing.','Integrate transition and physical risk into valuation.'],framework:'Materiality bridge: ESG event -> Δcash flow / ΔWACC / Δterminal value -> repricing path.',exam:'Exam lens: identify when ESG information is decision-useful versus narrative noise.'},
-      g:{objectives:['Apply institutional risk principles to household finance.','Model sequence risk and withdrawal sustainability.','Build long-horizon behavior systems that survive stress.'],framework:'Lifecycle design: goals/liabilities -> asset mix -> withdrawal rules -> behavioral controls.',exam:'Exam lens: compare two retirees with same average return but different return sequence.'}
+      a:{objectives:['Diagnose leverage, liquidity, and convexity risks before they become solvency risks.','Translate headline events into measurable distribution, funding, and collateral mechanics.','Apply VaR/CVaR limits with explicit model-risk and stress overrides.'],framework:'Use a three-layer risk stack: market risk (delta/gamma/vega), funding risk (margin/haircut), and governance risk (control failures).',exam:'Key question: identify why a strategy that is statistically profitable can still fail through path dependency.'},
+      b:{objectives:['Map agency frictions into valuation channels (cash flows, discount rates, terminal confidence).','Identify how governance design changes capital-allocation quality.','Differentiate accounting performance from economic value creation.'],framework:'Principal-agent diagnosis: incentive design -> behavior distortion -> accounting signal noise -> valuation error.',exam:'Key question: distinguish value destruction from temporary earnings weakness.'},
+      c:{objectives:['Build valuation from drivers, not multiples alone.','Run sensitivity and scenario analysis around WACC, reinvestment, and terminal assumptions.','Separate narrative plausibility from narrative overreach.'],framework:'Valuation stack: strategy narrative -> unit economics -> FCF conversion -> discount rate -> terminal value.',exam:'Key question: justify model choice (DCF, multiples, EVA) based on business maturity and data quality.'},
+      d:{objectives:['Evaluate skill-vs-luck with base rates and distribution thinking.','Explain factor cyclicality and implementation drag.','Design policy that survives career and benchmark pressure.'],framework:'Evidence hierarchy: gross signal -> net implementation -> persistence test -> governance feasibility.',exam:'Key question: infer whether outperformance likely came from alpha, factor tilts, or luck.'},
+      e:{objectives:['Link cognitive bias to measurable portfolio errors.','Explain why mispricing can persist despite apparent arbitrage.','Implement behavioral guardrails in policy and execution.'],framework:'Behavior chain: trigger -> bias -> trade error -> portfolio consequence -> corrective rule.',exam:'Key question: propose process changes that reduce repeat behavioral drawdowns.'},
+      f:{objectives:['Translate ESG claims into financially material variables.','Differentiate genuine impact from greenwashing.','Integrate transition and physical risk into valuation.'],framework:'Materiality bridge: ESG event -> Δcash flow / ΔWACC / Δterminal value -> repricing path.',exam:'Key question: identify when ESG information is decision-useful versus narrative noise.'},
+      g:{objectives:['Apply institutional risk principles to household finance.','Model sequence risk and withdrawal sustainability.','Build long-horizon behavior systems that survive stress.'],framework:'Lifecycle design: goals/liabilities -> asset mix -> withdrawal rules -> behavioral controls.',exam:'Key question: compare two retirees with same average return but different return sequence.'}
     };
     const lessonDetailMap = {
       'module-a1':{focus:'LTCM combined convergence trades with extreme leverage; the strategy failed when spreads widened and financing evaporated simultaneously.',formula:'Portfolio VaR = z × σ × V; stress override: Liquidity-adjusted VaR = VaR + liquidation haircut.',worked:'If £2bn gross equity supports £50bn exposures (25:1), a 4% adverse spread move implies ~£2bn mark-to-market loss before financing strain.',implementation:['Run scenario ladders beyond normality assumptions.','Impose leverage caps linked to funding depth.','Predefine de-risk triggers before margin calls arrive.'],pitfalls:['Assuming correlation stability.','Ignoring market depth under stress.','Treating backtests as structural truth.'],sources:['Lowenstein, When Genius Failed','CFA Institute risk curriculum']},
       'module-a2':{focus:'Barings demonstrates how short convexity plus weak controls can create hidden tail exposures.',formula:'Option P&L ≈ ΔS·Delta + 0.5·Gamma·(ΔS)^2 + Vega·Δσ',worked:'A short-gamma position that earns £2m monthly can lose >£40m in one gap move when volatility spikes and delta hedging slips.',implementation:['Segregate trading and settlement functions.','Monitor gamma and vega limits, not only VaR.','Escalate unexplained reconciliation breaks immediately.'],pitfalls:['Relying on smooth volatility.','Control override culture.','Underestimating overnight gap risk.'],sources:['Barings post-mortems','Hull, Options Futures and Other Derivatives']},
-      'module-a3':{focus:'Orange County reached for yield using leveraged duration bets that unraveled when rates rose.',formula:'ΔP/P ≈ -D_modΔy + 0.5C(Δy)^2',worked:'With modified duration 8 and convexity 0.9, a +2% shock implies roughly -15.8% price impact before leverage amplification.',implementation:['Report duration in both asset and funded-status terms.','Stress non-parallel curve shifts.','Limit leverage on inverse-floater structures.'],pitfalls:['Confusing yield pickup with true risk-adjusted return.','Ignoring convexity under large shocks.','Liquidity mismatch.'],sources:['Orange County bankruptcy analyses','CFA fixed income readings']},
+      'module-a3':{focus:'Orange County reached for yield using leveraged duration bets that unraveled when rates rose.',formula:'ΔP/P ≈ -D_modΔy + 0.5C(Δy)^2',worked:'With modified duration 8 and convexity 0.9, a +2% shock implies roughly -16% price impact before leverage amplification.',implementation:['Report duration in both asset and funded-status terms.','Stress non-parallel curve shifts.','Limit leverage on inverse-floater structures.'],pitfalls:['Confusing yield pickup with true risk-adjusted return.','Ignoring convexity under large shocks.','Liquidity mismatch.'],sources:['Orange County bankruptcy analyses','CFA fixed income readings']},
       'module-a4':{focus:'AIG sold massive CDS protection with inadequate collateral and capital planning.',formula:'CDS value = PV(protection leg) - PV(premium leg)',worked:'Selling 150 bps protection on $100bn notionals generates $1.5bn annual premium but can trigger tens of billions in collateral needs under spread widening.',implementation:['Track wrong-way risk and collateral cliff points.','Model joint stress of spread widening and funding freeze.','Concentrate counterparty limits by sector and trigger events.'],pitfalls:['Mark-to-model complacency.','Under-collateralized bilateral books.','Tail-risk premium underpricing.'],sources:['The Big Short','ISDA and Basel CCR guidance']},
       'module-a5':{focus:'CDO tranching created apparent safety by redistributing, not eliminating, correlated credit risk.',formula:'Expected tranche loss = f(default probability, recovery, default correlation)',worked:'A mezzanine tranche can appear robust under 5% default assumptions yet be wiped out when defaults cluster and recovery falls together.',implementation:['Model correlation regime shifts explicitly.','Challenge rating assumptions with bottom-up loan quality.','Use waterfall simulation, not ratings labels, for risk limits.'],pitfalls:['Believing AAA equals low structural risk.','Ignoring underwriting drift.','Overfitting Gaussian copulas.'],sources:['Lewis, The Big Short','CFA structured products']},
       'module-a6':{focus:'Basis trades are vulnerable to financing shocks even when convergence thesis is correct.',formula:'Basis return ≈ carry + convergence - financing spread - margin drag',worked:'A 40 bps expected convergence can become negative if repo costs rise 60 bps and forced unwind crystallizes losses.',implementation:['Link gross notional to secured funding capacity.','Track haircut sensitivity daily.','Define forced-unwind hierarchy before stress.'],pitfalls:['Funding concentration.','Carry illusion during calm regimes.','Ignoring balance-sheet constraints.'],sources:['BIS repo market reports','Fixed income relative-value literature']},
@@ -320,7 +244,7 @@
         <section class="lesson-block"><h4>Worked mechanics</h4><p>${detail.worked}</p></section>
         <section class="lesson-block"><h4>Implementation checklist</h4><ul>${detail.implementation.map(x=>`<li>${x}</li>`).join('')}</ul></section>
         <section class="lesson-block"><h4>Failure modes and exam traps</h4><ul>${detail.pitfalls.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:7px"><strong>Exam-style prompt:</strong> ${modulePack.exam}</p></section>
-        <section class="lesson-block"><h4>Sources and further reading</h4><ul>${detail.sources.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:7px"><a href="/glossary.html" style="color:#1d4ed8">Revise linked formulas in glossary</a></p></section>
+        <section class="lesson-block"><h4>Sources and further reading</h4><ul>${detail.sources.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:7px"><a href="/glossary.html" style="color:#0E3B30">Revise linked formulas in glossary</a></p></section>
       </div>`;
       lessonPageOverlay.classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -420,6 +344,4 @@
     lessonPageClose.addEventListener('click', closeLessonPage);
     lessonPageOverlay.addEventListener('click', event => { if (event.target === lessonPageOverlay) closeLessonPage(); });
     window.addEventListener('keydown', event => { if (event.key === 'Escape' && lessonPageOverlay.classList.contains('open')) closeLessonPage(); });
-  </script>
-</body>
-</html>
+  </script></body></html>

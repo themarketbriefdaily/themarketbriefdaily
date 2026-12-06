@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When do Treasuries stop hedging equities? | The Market Brief Daily</title>
+<meta name="description" content="An MSc project in collaboration with J.P. Morgan: forecasting the equity-bond correlation with a regime-switching Student-t copula, plus an independent walk-forward replication.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=1">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://themarketbriefdaily.com/project-regimes.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="When do Treasuries stop hedging equities? | The Market Brief Daily"><meta property="og:description" content="An MSc project in collaboration with J.P. Morgan: forecasting the equity-bond correlation with a regime-switching Student-t copula, plus an independent walk-forward replication."><meta property="og:url" content="https://themarketbriefdaily.com/project-regimes.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html" aria-current="page">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html">Education</a><a href="/about.html">About</a><a class="ac" href="#institutional">Request access</a></nav>
+</div></header>
+
+<main id="main">
+<div class="phead"><img src="/assets/images/library-research.jpg" alt="Shelves of leather-bound books in a library">
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/research.html#s">Research</a> / Equity-bond correlation</div><h1>When do Treasuries stop hedging equities?</h1><p>An MSc applied research project in collaboration with J.P. Morgan, forecasting the equity-bond correlation, followed by an independent walk-forward replication on public data.</p></div></div>
+<div class="sec"><div class="wrap page">
+<nav class="toc" aria-label="On this page"><a href="#summary">Summary</a><a href="#question">The question</a><a href="#accuracy">Forecast accuracy</a><a href="#portfolio">Portfolio result</a><a href="#replication">Replication</a><a href="#leverage">Leverage test</a><a href="#limits">Limits</a></nav>
+<div>
+
+<div class="blk" id="summary">
+ <div class="callout verdict"><b>Finding: a risk-control tool, not a return edge</b><p>Equity-bond correlation can be forecast, and the forecasts cut portfolio volatility and drawdowns sharply against 60/40 and the S&amp;P 500. They do not beat the S&amp;P 500 on return, and adding leverage to try makes the Sharpe ratio worse.</p></div>
+ <div class="facts"><div><span>Forecast R², 63 days</span><b>0.81</b><small>out of sample, dissertation</small></div><div><span>Walk-forward Sharpe</span><b>0.70</b><small>copula, 2002 to 2026</small></div><div><span>Volatility</span><b>5.7%</b><small>S&amp;P 500: 18.8%</small></div><div><span>Maximum drawdown</span><b>−18.0%</b><small>S&amp;P 500: −55.2%</small></div></div>
+ <dl class="dl2"><div><dt>Type</dt><dd>MSc applied research project</dd></div><div><dt>Collaboration</dt><dd>With J.P. Morgan, London</dd></div><div><dt>Submitted</dt><dd>September 2025</dd></div><div><dt>Data</dt><dd>S&amp;P 500 and US Treasuries</dd></div><div><dt>Language</dt><dd>Python</dd></div><div><dt>Stage</dt><dd>Backtested</dd></div></dl>
+ <p class="note">Carried out in collaboration with J.P. Morgan and presented to its professionals. It was not employment at J.P. Morgan, and no client material is reproduced here.</p>
+</div>
+
+<div class="blk" id="question"><h2>The question</h2><p>A 60/40 portfolio assumes bonds rise when equities fall. In the 2021 to 2023 tightening cycle both fell together. When does the equity-bond correlation change sign, can it be forecast, and does a forecast make a portfolio better?</p>
+ <ol class="rules">
+  <li><b>Dependence</b><span>A Student-t copula, which allows equities and bonds to crash together more often than a normal distribution would.</span></li>
+  <li><b>Time variation</b><span>A score-driven (GAS) update, so the correlation moves with each new observation.</span></li>
+  <li><b>Regimes</b><span>Regime switching, so the model can tell crisis behaviour from inflationary tightening.</span></li>
+  <li><b>Macro drivers</b><span>MIDAS terms linking the correlation to inflation, yields, volatility and credit spreads, observed at mixed frequencies.</span></li>
+ </ol>
+</div>
+
+<div class="blk" id="accuracy"><h2>Forecast accuracy</h2><p>In the dissertation, out-of-sample accuracy rose with the forecast horizon, from an R² of 0.30 at five days to 0.81 at 63 trading days. The daily version called the direction of change about 78% of the time.</p>
+ <div class="chart" id="ch-r2"><h3>Out-of-sample R², by forecast horizon</h3><div class="csub">Macro-slow model, calibrated, as reported in the dissertation</div></div>
+</div>
+
+<div class="blk" id="portfolio"><h2>Portfolio result</h2><p>Used to size a weekly, long-only sleeve of the S&amp;P 500 and Treasuries, the dissertation's forecasts roughly halved volatility against 60/40 and cut the worst drawdown from 35% to 20%. The return was lower, because the sleeve is unlevered and holds only two assets.</p>
+ <div class="chart" id="ch-dis"><h3>Return and risk, 31 July 2002 to 2 September 2025, %</h3><div class="csub">Weekly rebalancing, 3 basis points per side, as reported in the dissertation</div></div>
+</div>
+
+<div class="blk" id="replication"><h2>Independent replication</h2><p>After the MSc, I rebuilt the copula from scratch as a forecaster and tested it walk-forward against simpler methods on public data. Each forecaster sees only data dated before each weekly rebalance. Sharpe ratios here are measured over the risk-free rate, so they run lower than the dissertation's.</p>
+ <div class="chart" id="ch-rep"><h3>Sharpe ratio, walk-forward, 31 July 2002 to 19 May 2026</h3><div class="csub">SPY and IEF total returns, weekly, 3 basis points per side</div></div>
+ <details class="nums"><summary>Show the numbers</summary><div class="scroll"><table class="t"><thead><tr><th scope="col">Strategy</th><th>Annual return</th><th>Volatility</th><th>Sharpe</th><th>Max drawdown</th></tr></thead><tbody><tr><td>GAS copula min-variance</td><td>5.64%</td><td>5.66%</td><td class="k">0.70</td><td>−17.95%</td></tr><tr><td>DCC-GARCH min-variance</td><td>5.43%</td><td>5.64%</td><td class="k">0.67</td><td>−17.75%</td></tr><tr><td>EWMA min-variance</td><td>5.23%</td><td>5.52%</td><td class="k">0.65</td><td>−18.08%</td></tr><tr><td>Rolling one-year min-variance</td><td>5.13%</td><td>5.53%</td><td class="k">0.63</td><td>−19.42%</td></tr><tr><td>60/40</td><td>8.67%</td><td>10.71%</td><td class="k">0.67</td><td>−31.39%</td></tr><tr><td>S&P 500</td><td>11.20%</td><td>18.84%</td><td class="k">0.57</td><td>−55.19%</td></tr></tbody></table></div></details>
+ <div class="callout"><b>Does the copula earn its complexity?</b><p>Modestly. It lifts the Sharpe ratio from 0.65 with a simple EWMA forecast to 0.70, and it captures the sign flip: its forecast correlation averaged −0.14 in the 2008 crisis and +0.10 in 2022, when bonds stopped hedging equities.</p></div>
+</div>
+
+<div class="blk" id="leverage"><h2>Can leverage turn it into a return strategy?</h2><p>No. Levering the low-volatility sleeve toward the market's risk raises return but never reaches the S&amp;P 500's 11.2% a year, while drawdowns more than double and the Sharpe ratio falls.</p>
+ <div class="chart" id="ch-lev"><h3>Return and drawdown as leverage rises, %</h3><div class="csub">EWMA min-variance sleeve levered to volatility targets of 6% to 19%</div></div>
+ <div class="chart" id="ch-levs"><h3>Sharpe ratio as leverage rises</h3></div>
+</div>
+
+<div class="blk" id="limits" style="padding-bottom:0"><h2>Limits</h2>
+ <ul class="lim">
+  <li><b>Risk control only.</b> Most of the apparent alpha disappears once exposure to term risk is accounted for.</li>
+  <li><b>Transitions.</b> Accuracy is weakest when the market is moving between regimes, exactly when it matters most.</li>
+  <li><b>Two assets.</b> The sleeve holds only equities and Treasuries; a real portfolio would add other diversifiers.</li>
+  <li><b>Unfinished rebuild.</b> The replication covers the copula but not yet the regime switching and macro drivers, which is why its Sharpe is below the dissertation's.</li>
+  <li><b>Dissertation.</b> The full 42-page dissertation is available on request.</li>
+ </ul>
+</div>
+</div></div></div>
+<div class="split" id="institutional">
+ <div class="ph"><img src="/assets/images/glass-tower.jpg" alt="Office floors lit at night in a glass tower" loading="lazy"></div>
+ <div class="tx"><h2>Want the dissertation?</h2><p>Ask for the full 42-page dissertation and the replication code, and say what you cover.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=Equity-bond%20research%20request" style="margin-top:28px">Request access</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
+
+<script src="/assets/mbd-charts.js?v=2"></script>
+<script>
+(function(){const G='#118A5E',B='#C28A2C',N='#0E3B30',S='#9AA8A3';
+MBD.bar(document.getElementById('ch-r2'),{labels:['5 days','10 days','21 days','63 days'],series:[{name:'R²',color:G,colors:['#9DCFB9','#6FBA98','#3FA478',G],values:[0.30,0.52,0.66,0.81]}],fmt:v=>v.toFixed(2),valueLabels:true,maxBar:70});
+MBD.bar(document.getElementById('ch-dis'),{labels:['Model A sleeve','Model B sleeve','60/40','S&P 500'],series:[{name:'S&P 500 return',color:'#6E7F79',values:Array(7).fill(11.2)},{name:'Annual return',color:G,values:[5.20,5.11,8.24,10.85]},{name:'Volatility',color:'#9DB7AD',values:[5.58,5.76,10.71,19.00]},{name:'Max drawdown',color:B,values:[-20.05,-17.22,-34.52,-55.19]}],fmt:v=>(v<0?'−':'')+Math.abs(v).toFixed(1)+'%',maxBar:34});
+MBD.bar(document.getElementById('ch-rep'),{labels:['GAS copula','DCC-GARCH','EWMA','Rolling 1y','60/40','S&P 500'],series:[{name:'Sharpe',color:G,colors:[G,'#6FBA98','#6FBA98','#6FBA98',S,S],values:[0.70,0.67,0.65,0.63,0.67,0.57]}],fmt:v=>v.toFixed(2),valueLabels:true,highlight:0,maxBar:64});
+MBD.line(document.getElementById('ch-lev'),{x:[1.0, 1.4, 1.86, 2.24, 2.51, 2.74, 2.88],series:[{name:'Annual return',color:G,values:[5.24, 5.92, 7.04, 8.13, 8.66, 8.75, 8.83]},{name:'Max drawdown',color:B,values:[18.08, 17.76, 23.67, 28.36, 31.68, 35.67, 41.66].map(v=>-v)}],fmt:v=>(v<0?'−':'')+Math.abs(v).toFixed(1)+'%',xfmt:v=>v.toFixed(1)+'x',xunit:' average leverage',xlabel:'Average leverage'});
+MBD.line(document.getElementById('ch-levs'),{x:[1.0, 1.4, 1.86, 2.24, 2.51, 2.74, 2.88],series:[{name:'Sharpe',color:N,values:[0.65, 0.65, 0.63, 0.63, 0.6, 0.56, 0.53]}],fmt:v=>v.toFixed(2),xfmt:v=>v.toFixed(1)+'x',xunit:' average leverage',xlabel:'Average leverage'});
+})();
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>s&&io.observe(s));
+</script>
+</body>
+</html>

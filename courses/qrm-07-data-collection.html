@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Collection · Quantitative Research Methods | The Market Brief Daily</title>
+<meta name="description" content="Sources of data, sampling, survivorship and look-ahead bias, cleaning, winsorising, reproducibility, and legal and ethical use.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=2"><link rel="stylesheet" href="/assets/course.css"><link rel="stylesheet" href="/assets/mbd-course.css?v=2">
+<link rel="icon" href="/assets/favicon.svg">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<link rel="canonical" href="https://themarketbriefdaily.com/courses/qrm-07-data-collection.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Data Collection · Quantitative Research Methods | The Market Brief Daily"><meta property="og:description" content="Sources of data, sampling, survivorship and look-ahead bias, cleaning, winsorising, reproducibility, and legal and ethical use."><meta property="og:url" content="https://themarketbriefdaily.com/courses/qrm-07-data-collection.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body class="course-page" data-course="quantitative-research-methods" data-lesson="07">
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html" aria-current="page">Education</a><a href="/about.html">About</a><a class="ac" href="mailto:karlo.weeks@gmail.com?subject=MBD%20access">Request access</a></nav>
+</div></header>
+
+<div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Course menu">☰</button><a class="home" href="/education.html"><span class="dot"></span> Education</a><span class="sep">/</span><a class="crumb" href="/courses/quantitative-research-methods.html">Quantitative Research Methods</a><span class="spacer"></span><div class="tb-progress" data-progress-course="quantitative-research-methods" title="Your progress in this course"><div class="pbar"><i></i></div><span class="pct">0%</span></div></div>
+<div class="lesson-app"><aside class="curric" id="curric" aria-label="Course curriculum"></aside><div class="scrim" id="scrim"></div>
+<main class="reading" id="main"><div class="reading-inner">
+<div class="lesson-meta">Lesson 7 · Quantitative Research Methods</div><h1>Data Collection</h1><p class="summary">Where data come from, how samples go wrong, how to clean without distorting, and the habits that make a result reproducible.</p>
+<details class="contents"><summary>On this page</summary><div class="toc-grid"><a href="#why">The data decide</a><a href="#sources">Sources of data</a><a href="#sampling">Sampling and its biases</a><a href="#clean">Cleaning</a><a href="#repro">Reproducibility</a><a href="#ethics">Legal and ethical use</a><a href="#checklist">Checklist</a><a href="#check">Check your understanding</a></div></details>
+<p class="lead">Every model is only as honest as the data it is given.</p>
+<div class="outcomes-card"><h4>Learning outcomes</h4><ol><li>Classify data sources and document them properly.</li><li>Identify survivorship, look-ahead, backfill and selection biases.</li><li>Clean data with rule-based, logged procedures, including winsorising.</li><li>Describe the practices that make research reproducible.</li><li>Recognise the legal limits on using data.</li></ol></div>
+
+<h2 id="why">The data decide the answer</h2>
+<p>Most failures in empirical finance are not failures of statistics. They are failures of data: the sample did not contain what it should have, was cleaned in a way that changed the answer, or contained information that no one could have had at the time. This lesson is about keeping the data honest, before any model sees it.</p>
+<h2 id="sources">Sources of data</h2>
+<ul>
+<li><strong>Primary data</strong> is collected for the question at hand: surveys, experiments, own records, a trading log. You control the design, and bear the cost.</li>
+<li><strong>Secondary data</strong> is collected by others: exchanges, central banks, statistical agencies, regulators (company filings), and commercial vendors. It is cheap and broad, but you inherit their definitions, errors and revisions.</li>
+<li><strong>Alternative data</strong> (web traffic, shipping, satellite, card spending) can add information, but is usually short, noisy and costly to clean, and its value fades when many users trade on it.</li>
+</ul>
+<p>For any source, record what it measures, how often, since when, who provides it, how it is revised, and under what licence. A series with no documentation is not usable evidence.</p>
+<h2 id="sampling">Sampling and its biases</h2>
+<p>A <strong>random sample</strong> gives every unit the same chance of selection and supports the inference of Lesson 2. <strong>Stratified</strong> sampling guarantees representation of subgroups. A <strong>convenience</strong> sample, whatever is easy to get, supports no such inference. Financial datasets almost always have some selection built in. The standard biases are:</p>
+<ul>
+<li><strong>Survivorship bias.</strong> The dataset contains only firms or funds that still exist. Failures, which had worse returns, have disappeared.</li>
+<li><strong>Look-ahead bias.</strong> The analysis uses information that was not available at the decision date: accounting figures before they were published, restated rather than originally reported numbers, or an index membership known only in hindsight. The remedy is <strong>point-in-time</strong> data.</li>
+<li><strong>Backfill bias.</strong> A vendor adds a fund's history when it joins the database, usually after good performance.</li>
+<li><strong>Selection and self-reporting.</strong> Voluntarily reported data, such as hedge-fund returns, over-represent success.</li>
+<li><strong>Data-mining bias.</strong> Choosing the sample window, universe or definition after seeing results.</li>
+</ul>
+<div class="example"><div class="ex-head"><span class="ex-tag">Worked example</span><h4>Survivorship bias in a fund database</h4></div><div class="ex-body"><p>Simulated: 5,000 funds, each with no skill (true annual return 6%, volatility 15%). Funds close the first year their value falls to 75% of the starting level. Compare the average annualised return of funds that survive with the average of all funds.</p><details><summary>Show solution</summary><div class="sol"><p>15% of the funds close within ten years. The average annualised return of the <strong>survivors is 6.1%</strong>, while the average over <strong>all funds is 3.4%</strong>. Every fund follows the same process, so the all-funds figure is the honest one: the survivor-only figure flatters the group by 2.7 percentage points a year with no skill in the data at all.<span class="answer">Survivor-only average 6.1% against 3.4% for all funds</span></div></details></div></div>
+<div class="chart"><h3>Average annual return, simulated no-skill funds</h3><div class="csub">Survivors only against all funds. Every fund follows the same no-skill process.</div><div id="ch-sv"></div></div>
+<h2 id="clean">Cleaning without distorting</h2>
+<p>Raw data contain errors: missing values, duplicate rows, unit changes, stock splits, delisted tickers reused, and extreme values. Cleaning is necessary and also a source of researcher discretion, so every step must be rule-based and recorded.</p>
+<ul>
+<li><strong>Missing data.</strong> Deleting incomplete rows is fine if the missingness is unrelated to the outcome. If not (firms stop reporting when they are distressed), it biases results. Impute only with a stated method.</li>
+<li><strong>Corporate actions.</strong> Adjust prices for splits and dividends before computing returns, or returns will show spurious jumps.</li>
+<li><strong>Alignment.</strong> Match frequencies, time zones, trading calendars and the exact dates information became public. Lag fundamentals by their publication delay.</li>
+<li><strong>Outliers.</strong> Distinguish errors (a price of 0.01 for a 100 stock) from genuine extremes. Do not delete genuine extremes: they are the data that matter most for risk.</li>
+</ul>
+<div class="example"><div class="ex-head"><span class="ex-tag">Worked example</span><h4>Winsorising an outlier</h4></div><div class="ex-body"><p>Ten price-to-earnings ratios: 2.1, 1.8, 2.5, 1.9, 2.2, 2.0, 2.4, 1.7, 2.3 and 38.0 (a data error: the true value was 2.8). Compare the raw mean, the median, and the mean after winsorising at the 10th and 90th percentiles.</p><details><summary>Show solution</summary><div class="sol"><p>Raw mean: <strong>5.7</strong>. Median: <strong>2.15</strong>. After replacing values beyond the 10th and 90th percentiles with those percentiles, the mean is <strong>2.50</strong>. A single entry error moved the mean from about 2.2 to 5.7. Winsorising limits the damage, but the better fix is to find and correct the error.<span class="answer">Winsorising or using the median removes most of the effect of the outlier</span></div></details></div></div>
+<h2 id="repro">Reproducibility</h2>
+<p>A result no one can reproduce is a claim, not a finding. The minimum standard is: keep the raw data untouched; write every transformation as code, not as manual edits; fix random seeds; record data versions and download dates; and keep a log of every specification tried. This costs little at the start and is very hard to reconstruct later. It also protects you from your own memory, which will otherwise round "I tried a lot of things" into "I tried this".</p>
+<h2 id="ethics">Legal and ethical use</h2>
+<p>Data are subject to licences (many vendors forbid redistribution), to privacy law where they relate to individuals (in the UK and EU, GDPR), and to rules on material non-public information. Scraped data may breach a site's terms. When data are used for published research or for any client-facing claim, check the licence first, and cite the source.</p>
+<h2 id="checklist">A data-quality checklist</h2>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Does the sample include dead and delisted entities?</td><td>Survivorship bias</td></tr>
+<tr><td>Was each value knowable on the date it is used?</td><td>Look-ahead bias</td></tr>
+<tr><td>Are prices adjusted for splits and dividends?</td><td>Spurious returns</td></tr>
+<tr><td>Were the universe and window chosen before seeing results?</td><td>Data-mining bias</td></tr>
+<tr><td>Is every cleaning step rule-based and logged?</td><td>Discretion and replication</td></tr>
+<tr><td>Can someone else rebuild the dataset from the raw files?</td><td>Reproducibility</td></tr></tbody></table></div>
+<script src="/assets/mbd-charts.js?v=2"></script><script>MBD.bar(document.getElementById('ch-sv'),{labels:['Survivors only','All funds'],series:[{name:'Average annual return',colors:['#C28A2C','#118A5E'],values:[6.11,3.44]}],fmt:function(v){return v.toFixed(1)+'%'},valueLabels:true});</script>
+<div class="takeaways"><h4>Key takeaways</h4><ul><li>Sampling bias, not statistics, is the usual <strong>source of false findings</strong>.</li><li><strong>Survivorship</strong> and <strong>look-ahead</strong> bias flatter results. Use point-in-time data and include dead entities.</li><li>Clean with <strong>rules, not judgement</strong>, and log every step. Do not delete genuine extremes.</li><li><strong>Reproducibility</strong> means raw data, code, seeds and a log of everything tried.</li><li>Check <strong>licences and privacy law</strong> before using data.</li></ul></div>
+<h2 id="check">Check your understanding</h2><div class="check-q" data-right="1"><div class="q">A fund database contains only funds still operating today. Reported average returns will be…</div><div class="opts"><button type="button" class="opt" data-i="0">Understated</button><button type="button" class="opt" data-i="1">Overstated</button><button type="button" class="opt" data-i="2">Unbiased</button><button type="button" class="opt" data-i="3">Unaffected</button></div><div class="why">Failed funds, which did worse, are missing, so averages are overstated.</div></div><div class="check-q" data-right="1"><div class="q">Using a company's annual figures on its year-end date, before the report was published, is…</div><div class="opts"><button type="button" class="opt" data-i="0">Standard practice</button><button type="button" class="opt" data-i="1">Look-ahead bias</button><button type="button" class="opt" data-i="2">Survivorship bias</button><button type="button" class="opt" data-i="3">Winsorising</button></div><div class="why">The numbers were not available to investors at that date.</div></div><div class="check-q" data-right="1"><div class="q">A single data-entry error creates an extreme value. The first response is to…</div><div class="opts"><button type="button" class="opt" data-i="0">Delete the whole row without comment</button><button type="button" class="opt" data-i="1">Find out whether it is an error, then correct or document it</button><button type="button" class="opt" data-i="2">Ignore it</button><button type="button" class="opt" data-i="3">Use it as the benchmark</button></div><div class="why">Distinguish errors from genuine extremes, and record what you did.</div></div>
+<div class="complete-row"><button class="mark-btn" id="markBtn"><span class="ck">✓</span><span class="lbl">Mark lesson complete</span></button><span class="hint">Saved in your browser. Your progress bars update automatically.</span></div>
+<nav class="lesson-nav"><a class="prev" href="/courses/qrm-06-model-accuracy.html"><span class="dir">← Previous</span><span class="ttl">Testing and Model Accuracy</span></a><a class="next disabled" href="#"><span class="dir">End of course</span><span class="ttl">&nbsp;</span></a></nav>
+</div>
+<footer class="course-foot"><p class="disc">Educational material for MSc-level study. Not investment advice. Figures are illustrative teaching examples.</p><a href="/courses/quantitative-research-methods.html">← Quantitative Research Methods</a></footer></main></div>
+<script src="/assets/progress.js"></script><script src="/assets/courses-data.js"></script><script src="/assets/courses-ui.js"></script><script>document.querySelectorAll('.check-q').forEach(function(q){q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){if(q.classList.contains('done'))return;var r=+q.dataset.right;q.classList.add('done');q.querySelectorAll('.opt').forEach(function(x,i){if(i===r)x.classList.add('right');else if(x===b)x.classList.add('wrong')})})})});</script>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
+
+
+</body>
+</html>
