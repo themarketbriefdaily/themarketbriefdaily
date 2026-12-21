@@ -30,12 +30,12 @@ SERIES = {
 
 def get(url):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=40) as r:
+    with urllib.request.urlopen(req, timeout=15) as r:
         return r.read().decode("utf-8", "replace")
 
 
 def fetch(sid):
-    for attempt in range(4):
+    for attempt in range(2 if not KEY else 4):
         try:
             if KEY:
                 q = urllib.parse.urlencode({"series_id": sid, "api_key": KEY, "file_type": "json",
@@ -133,8 +133,11 @@ def indicator(key, name, group, s, unit, rule, sig, decimals=1, spark=None, note
 def main():
     print("Fetching FRED series" + (" via API" if KEY else " via public CSV (set FRED_API_KEY for reliability)"))
     raw = {}
-    for k, sid in SERIES.items():
+    for n, (k, sid) in enumerate(SERIES.items()):
         raw[k] = fetch(sid)
+        if n == 1 and not raw["fedfunds"] and not raw["balance"]:
+            print("FRED is not answering from this connection; keeping the previous Fed monitor data.")
+            sys.exit(1)
         print(f"  {k:11} {sid:20} {len(raw[k])} obs" + (f", latest {raw[k][-1]}" if raw[k] else " FAILED"))
 
     inputs = json.loads(INPUTS.read_text()) if INPUTS.exists() else {}
