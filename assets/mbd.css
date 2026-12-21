@@ -236,3 +236,14 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 .bgrid a{text-decoration:none;color:inherit;display:block}.bgrid .ph{aspect-ratio:16/9;overflow:hidden;background:#ccd}.bgrid img{width:100%;height:100%;object-fit:cover}
 .bgrid time{display:block;font-size:13.5px;color:var(--ink3);margin-top:16px}.bgrid h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.22;margin-top:6px}.bgrid p{font-size:15.5px;color:var(--ink2);margin-top:8px}.bgrid a:hover h3{text-decoration:underline;text-decoration-color:#C28A2C;text-underline-offset:4px}
 @media(max-width:800px){.bgrid{grid-template-columns:1fr}.pr{font-size:18px;padding-top:44px}}
+
+/* mobile navigation: links stay reachable as a scrollable row under the brand */
+@media (max-width:1060px){
+ .hdr .wrap{height:auto;flex-wrap:wrap;row-gap:4px;padding-top:16px}
+ .menu{order:3;width:100%;gap:22px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .menu::-webkit-scrollbar{display:none}
+ .menu a:not(.ac){display:inline-block;white-space:nowrap;font-size:14.5px;flex:none}
+ .menu .ac{flex:none}
+ .hero{padding-top:156px}
+ .phead .wrap{padding-top:170px}
+}
