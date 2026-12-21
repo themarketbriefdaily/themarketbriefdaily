@@ -1,0 +1,6 @@
+{"written":"2026-11-21 before the stop/take-profit grid was run",
+ "grid":{"stop_pips":[6,8,10,12,14,16,20,25,30,"none"],"take_profit_pips":["none",10,15,20,30,40,50]},
+ "rule":"short 09:55 JST, close 10:30 JST, all-in cost 1.3 pips, 75x fixed leverage compounding, score = log growth",
+ "selection":"best log growth on 2019-2022; judge on 2023-2026; walk-forward re-pick yearly 2021-2026 vs the default (stop 12, no target)",
+ "robustness":"a pick only counts if its neighbours on the grid are within 25% of its growth (plateau, not a spike); stress with 1 extra pip of slippage on every stop",
+ "adopt":"only if OOS growth and walk-forward growth both beat the default and the result survives the slippage stress"}

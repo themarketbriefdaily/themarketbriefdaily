@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCF valuation calculator | The Market Brief Daily</title>
+<meta name="description" content="Free discounted cash flow calculator with a WACC and terminal growth sensitivity table. No sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=1">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="DCF valuation calculator | The Market Brief Daily"><meta property="og:description" content="Free discounted cash flow calculator with a WACC and terminal growth sensitivity table. No sign-up."><meta property="og:url" content="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html" aria-current="page">Education</a><a href="/about.html">About</a><a class="ac" href="#institutional">Request access</a></nav>
+</div></header>
+
+<main id="main">
+<div class="phead"><img src="/assets/images/library-research.jpg" alt="A research library">
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / DCF</div><h1>DCF valuation calculator</h1><p>Turn growth, margin and discount-rate assumptions into a value per share, and see how much of it rests on the terminal value.</p></div></div>
+<div class="sec"><div class="wrap page">
+<nav class="toc" aria-label="On this page"><a href="#calc">Calculator</a><a href="#sens-h">Sensitivity</a></nav>
+<div>
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:start;margin-top:22px}
+@media(max-width:860px){.cg{grid-template-columns:1fr}}
+.cf{border-top:2px solid var(--ink);padding-top:6px}.cf label{display:block;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px;color:var(--ink2)}
+.cf label span{display:block;margin-bottom:5px}.cf input,.cf select{width:100%;padding:10px 11px;border:1px solid #9aa8a3;border-radius:0;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.cf input:focus-visible,.cf select:focus-visible,.cf button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.cf .h{font-size:12px;color:#5b6b66;margin-top:4px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin-bottom:24px}
+.kp div{background:#fff;padding:14px 16px}.kp small{display:block;font-size:12px;color:var(--ink2)}.kp b{display:block;font-family:Newsreader,Georgia,serif;font-size:26px;color:var(--ink);margin-top:2px}
+.kp .main{background:var(--ink)}.kp .main small{color:#bcd0c8}.kp .main b{color:#fff}
+.up{color:#118A5E}.dn{color:#a3382c}
+.nt{font-size:13px;color:var(--ink2);max-width:70ch;margin-top:14px}.err{color:#a3382c;font-size:14px;min-height:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl thead th{border-bottom:2px solid var(--ink)}
+.tbl td.cur{outline:2px solid var(--brass);outline-offset:-2px;font-weight:600}
+.chart{margin:8px 0 24px}.cap{font-size:13px;color:var(--ink2);margin:0 0 8px}
+</style><div class="blk" id="calc"><h2>Calculator</h2><p class="lead">Project free cash flow for up to ten years, add a terminal value, and discount at the WACC. Figures are in millions of the currency you use; defaults are illustrative, not a real company.</p>
+<div class="cg"><form class="cf" id="f" onsubmit="return false" aria-label="DCF assumptions">
+<label><span>Starting revenue (m)</span><input id="rev" type="number" step="any" value="1000"></label>
+<label><span>Revenue growth per year (%)</span><input id="gr" type="number" step="any" value="8"></label>
+<label><span>EBIT margin (%)</span><input id="mg" type="number" step="any" value="18"></label>
+<label><span>Tax rate (%)</span><input id="tx" type="number" step="any" value="25"></label>
+<label><span>Net reinvestment (% of revenue)</span><input id="cx" type="number" step="any" value="5"><div class="h">Capex plus working-capital investment, minus depreciation</div></label>
+<label><span>WACC (%)</span><input id="wc" type="number" step="any" value="8.5"></label>
+<label><span>Terminal growth (%)</span><input id="tg" type="number" step="any" value="2.5"></label>
+<label><span>Forecast years</span><input id="yr" type="number" min="1" max="10" step="1" value="10"></label>
+<label><span>Net debt (m)</span><input id="nd" type="number" step="any" value="400"></label>
+<label><span>Shares outstanding (m)</span><input id="sh" type="number" step="any" value="100"></label>
+<label><span>Current share price (optional)</span><input id="px" type="number" step="any" value="" placeholder="e.g. 18.50"></label>
+</form>
+<div aria-live="polite"><p class="err" id="er"></p><div class="kp" id="kp"></div>
+<p class="cap">Present value of each year's free cash flow and of the terminal value (m)</p><div class="chart" id="ch"></div></div></div>
+<h2 style="margin-top:40px" id="sens-h">Sensitivity</h2><p class="lead">Value per share as WACC and terminal growth change. The outlined cell is your base case.</p><div class="scroll" id="sens"></div>
+<h2 style="margin-top:40px">Projection</h2><div class="scroll" id="proj"></div>
+<p class="nt">Method: free cash flow = revenue &times; EBIT margin &times; (1 &minus; tax) &minus; net reinvestment. Terminal value = FCF in the final year &times; (1 + g) / (WACC &minus; g), discounted with the final year. Cash flows arrive at year end. Equity value = enterprise value &minus; net debt. A calculator shows what your assumptions imply; it does not test whether they are right. Terminal value is usually most of the answer, so read the sensitivity table before the headline number.</p></div>
+</div></div></div>
+<div class="split" id="institutional">
+ <div class="ph"><img src="/assets/images/glass-tower.jpg" alt="Office floors lit at night in a glass tower" loading="lazy"></div>
+ <div class="tx"><h2>Want the theory?</h2><p>The Equity Analysis course derives the model and its limits.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=DCF%20calculator" style="margin-top:28px">Request access</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html" aria-current="page">Education</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+</div></footer>
+
+<script src="/assets/mbd-charts.js?v=3"></script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function run(w,g,p){var r=p.rev,F=[],pv=[],tot=0;for(var t=1;t<=p.yr;t++){r*=1+p.gr;var f=r*p.mg*(1-p.tx)-r*p.cx;F.push({t:t,r:r,e:r*p.mg,n:r*p.mg*(1-p.tx),c:r*p.cx,f:f,d:f/Math.pow(1+w,t)});tot+=F[t-1].d}
+var tv=F[p.yr-1].f*(1+g)/(w-g),pvt=tv/Math.pow(1+w,p.yr),ev=tot+pvt;return{F:F,tv:tv,pvt:pvt,sum:tot,ev:ev,eq:ev-p.nd,ps:(ev-p.nd)/p.sh}}
+function fm(x,d){return x.toLocaleString('en-GB',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function go(){var p={rev:+$('rev').value,gr:$('gr').value/100,mg:$('mg').value/100,tx:$('tx').value/100,cx:$('cx').value/100,wc:$('wc').value/100,tg:$('tg').value/100,yr:Math.round(+$('yr').value),nd:+$('nd').value,sh:+$('sh').value,px:$('px').value===''?null:+$('px').value};
+var bad='';if(!(p.yr>=1&&p.yr<=10))bad='Forecast years must be between 1 and 10.';else if(!(p.sh>0))bad='Shares outstanding must be above zero.';else if(!(p.wc>p.tg))bad='WACC must be higher than terminal growth, or the terminal value is undefined.';
+$('er').textContent=bad;if(bad){return}
+var b=run(p.wc,p.tg,p),k='<div class="main"><small>Value per share</small><b>'+fm(b.ps,2)+'</b></div><div><small>Enterprise value (m)</small><b>'+fm(b.ev)+'</b></div><div><small>Equity value (m)</small><b>'+fm(b.eq)+'</b></div><div><small>Terminal value share of EV</small><b>'+fm(100*b.pvt/b.ev)+'%</b></div>';
+if(p.px){var u=b.ps/p.px-1;k+='<div><small>Versus current price</small><b class="'+(u>=0?'up':'dn')+'">'+(u>=0?'+':'')+fm(100*u,1)+'%</b></div>'}$('kp').innerHTML=k;
+var lab=b.F.map(function(x){return 'Y'+x.t}).concat(['Terminal']),val=b.F.map(function(x){return x.d}).concat([b.pvt]);
+MBD.bar($('ch'),{labels:lab,series:[{name:'Present value',color:'#118A5E',colors:val.map(function(_,i){return i==val.length-1?'#C28A2C':'#118A5E'}),values:val}],fmt:function(v){return fm(v)},valueLabels:b.F.length<=6});
+var ws=[-2,-1,0,1,2].map(function(i){return p.wc+i*0.01}),gs=[-1,-.5,0,.5,1].map(function(i){return p.tg+i*0.01}),h='<table class="tbl"><thead><tr><th>WACC \\ g</th>'+gs.map(function(g){return '<th>'+fm(g*100,1)+'%</th>'}).join('')+'</tr></thead><tbody>';
+ws.forEach(function(w,i){h+='<tr><td>'+fm(w*100,1)+'%</td>';gs.forEach(function(g,j){h+=(w>g)?'<td class="'+(i==2&&j==2?'cur':'')+'">'+fm(run(w,g,p).ps,2)+'</td>':'<td>n/a</td>'});h+='</tr>'});$('sens').innerHTML=h+'</tbody></table>';
+var q='<table class="tbl"><thead><tr><th>Year</th><th>Revenue</th><th>EBIT</th><th>NOPAT</th><th>Reinvestment</th><th>FCF</th><th>PV of FCF</th></tr></thead><tbody>';b.F.forEach(function(x){q+='<tr><td>'+x.t+'</td><td>'+fm(x.r)+'</td><td>'+fm(x.e)+'</td><td>'+fm(x.n)+'</td><td>'+fm(x.c)+'</td><td>'+fm(x.f)+'</td><td>'+fm(x.d)+'</td></tr>'});
+q+='<tr><td>Terminal</td><td></td><td></td><td></td><td></td><td>'+fm(b.tv)+'</td><td>'+fm(b.pvt)+'</td></tr></tbody></table>';$('proj').innerHTML=q}
+document.getElementById('f').addEventListener('input',go);window.addEventListener('load',go)})();
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>s&&io.observe(s));
+</script>
+</body>
+</html>

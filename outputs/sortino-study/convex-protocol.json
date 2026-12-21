@@ -1,0 +1,11 @@
+{
+ "written": "2026-11-21 before the out-of-sample convex-sizing test was run",
+ "rule_family": "leverage = L*f if the previous n trades were all wins, else L; n in {1,2,3}, f in {1.25,1.5,2.0}; L=75",
+ "fair_comparator": "plain fixed leverage equal to the rule's own average leverage over the same trades (so extra exposure alone earns no credit)",
+ "primary_metric": "log-growth of the rule minus log-growth of the matched plain comparator; also max drawdown difference",
+ "selection": "pick (n,f) with the best matched-leverage advantage on 2019-2022 only",
+ "judging": "2023-2026 with equity reset at 2023 (streak history carried over), 268 trades, paired moving-block bootstrap (block 6, 5000 draws) for the interval and a shuffle-order test (5000 shuffles) for the dependence null",
+ "walk_forward": "each year 2021-2026: choose (n,f) on prior years only, trade that year, sum yearly advantages",
+ "stress": "cost 0.7 pips worse per trade; cautious scenario (edge about halved, stops 2 pips worse)",
+ "success": "OOS advantage > 0 with bootstrap 90% interval above 0, shuffle p < 0.10, walk-forward advantage > 0, and still > 0 under the cost stress"
+}

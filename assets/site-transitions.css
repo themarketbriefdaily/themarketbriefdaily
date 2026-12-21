@@ -1,0 +1,18 @@
+/* Whole-page studio movement, including WebGL letters, with no opacity crossfade. */
+@view-transition{navigation:auto}
+:root{--mbd-exit-y:-100%;--mbd-enter-y:100%}
+::view-transition-group(root){animation-duration:1.25s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+::view-transition-image-pair(root){isolation:isolate}
+::view-transition-old(root),::view-transition-new(root){height:100%;width:100%;mix-blend-mode:normal;animation-duration:1.25s;animation-timing-function:cubic-bezier(.65,0,.2,1);animation-fill-mode:both}
+::view-transition-old(root){animation-name:mbd-studio-out}
+::view-transition-new(root){animation-name:mbd-studio-in}
+@keyframes mbd-studio-out{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--mbd-exit-y),0)}}
+@keyframes mbd-studio-in{from{transform:translate3d(0,var(--mbd-enter-y),0)}to{transform:translate3d(0,0,0)}}
+/* The initial branded introduction still runs on direct visits, not room changes. */
+html[data-mbd-arrival] #mbd-loader{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+ html.mbd-navigation-full::view-transition-group(root),html.mbd-navigation-full::view-transition-old(root),html.mbd-navigation-full::view-transition-new(root){animation-duration:1.25s!important}
+ html.mbd-navigation-full::view-transition-old(root){animation:mbd-studio-out 1.25s cubic-bezier(.65,0,.2,1) both!important}
+ html.mbd-navigation-full::view-transition-new(root){animation:mbd-studio-in 1.25s cubic-bezier(.65,0,.2,1) both!important}
+}

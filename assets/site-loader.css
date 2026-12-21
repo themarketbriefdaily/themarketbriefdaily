@@ -1,0 +1,22 @@
+/* Intro loader: a small original cat hops over candlesticks. Without JavaScript the page stays visible. */
+#mbd-loader{display:none}
+html.mbd-loader-enabled #mbd-loader{display:grid;place-items:center;position:fixed;inset:0;z-index:2147483000;background:#faf9f6;color:#0a0a0a;font-family:"Inter",system-ui,sans-serif;animation:mbd-loader-failsafe 0s 6.5s forwards}
+#mbd-loader[hidden]{display:none!important}
+html.mbd-loader-enabled body>#loader{display:none!important}
+#mbd-loader .cat-wrap{width:min(440px,78vw);display:flex;flex-direction:column;gap:22px}
+#mbd-loader .cat-name{margin:0;font:800 clamp(18px,3vw,26px)/1.1 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.025em}
+#mbd-loader .cat-stage{position:relative;height:64px}
+#mbd-loader .cat-track{position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:3px;background:#e3e0d8;overflow:hidden}
+#mbd-loader .cat-fill{height:100%;width:0;background:#0a0a0a;border-radius:3px}
+#mbd-loader .cat-cat{position:absolute;left:0;bottom:5px;width:48px;height:32px;color:#0a0a0a;will-change:transform}
+#mbd-loader .cat-candle{position:absolute;bottom:5px;width:7px;margin-left:-3px;border-radius:1px}
+#mbd-loader .cat-candle::before{content:"";position:absolute;left:3px;top:-5px;bottom:-4px;width:1px;background:currentColor}
+#mbd-loader .cat-candle.is-up{background:#1a8a4a;color:#1a8a4a}
+#mbd-loader .cat-candle.is-down{background:#b03030;color:#b03030}
+#mbd-loader .cat-status{margin:0;font-size:13px;color:#5a5a5a;letter-spacing:.01em}
+#mbd-loader .cat-skip{align-self:flex-start;font:inherit;font-size:13px;color:#0a0a0a;background:none;border:1px solid #cfcbc0;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+#mbd-loader .cat-skip:hover{border-color:#0a0a0a}
+#mbd-loader .cat-skip:focus-visible{outline:2px solid #0057e7;outline-offset:3px}
+#mbd-loader.mbd-intro-exit{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s;pointer-events:none}
+@keyframes mbd-loader-failsafe{to{visibility:hidden;opacity:0;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){html.mbd-loader-enabled #mbd-loader{animation:mbd-loader-failsafe 0s .5s forwards}#mbd-loader.mbd-intro-exit{transition:none}}

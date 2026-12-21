@@ -1,0 +1,392 @@
+{
+  "spec": {
+    "version": "felix-swings-v2-backtest-1",
+    "detector": "felix-swings-v2",
+    "detectorRules": {
+      "version": "felix-swings-v2",
+      "atrBars": 14,
+      "swingAtr": 1.5,
+      "minSwing": 0.035,
+      "maxSwing": 0.12,
+      "minLegBars": 4,
+      "minPivots": 5,
+      "minBaseBars": 30,
+      "maxBaseBars": 200,
+      "minFill": 0.55,
+      "maxDrift": 1.6,
+      "flatDrift": 0.6,
+      "maxDecline": 1.2,
+      "maxSpread": 0.3,
+      "ceilingTouches": 2,
+      "bandAtr": 1.25,
+      "bandRange": 0.22,
+      "priorDecline": 0.2,
+      "priorLookback": 150,
+      "breakoutVolume": 1.5,
+      "maxExtension": 0.04,
+      "maxRisk": 0.3,
+      "holdBars": 40,
+      "climaxVolume": 2.0,
+      "accumulationMin": 1.2,
+      "ma200Overhead": 0.03,
+      "maxAboveMA200": 0.4,
+      "pullbackRun": 0.25,
+      "pullbackBand": 0.03,
+      "scope": "Our translation of Felix chart drawings; unvalidated. Daily completed bars only."
+    },
+    "universe": "outputs/felix-backtest-20261109/universe.json",
+    "evaluationStart": "2017-01-01",
+    "end": "2026-11-09",
+    "capitalUSD": 100000,
+    "riskFraction": 0.005,
+    "nameCap": 0.05,
+    "grossCap": 0.5,
+    "entry": "Detector state 'entry_ready' on a completed daily bar; fill at the next observed open (no look-ahead).",
+    "stop": "Detector stop (last swing low, or base floor for multiple bottoms); gap and intraday stop handling as before.",
+    "exits": {
+      "A_ma200": "Stop, or next open after a close below the 200-day average (same as the 9 Nov backtest)",
+      "B_ma50": "Stop, or next open after a close below the 50-day average (closer to Felix's 'recovery' idea)"
+    },
+    "costsPerSide": [
+      0.0005,
+      0.001,
+      0.002
+    ],
+    "periods": {
+      "development": [
+        "2017-01-01",
+        "2021-12-31"
+      ],
+      "later": [
+        "2022-01-01",
+        "2026-11-09"
+      ]
+    },
+    "caveats": "Present-day universe (survivorship bias), retrospective vendor prices, dividends/tax excluded. Frozen before running."
+  },
+  "results": {
+    "A_ma200 cost 0.05%": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 190145.13927585573,
+      "return": 0.9014513927585572,
+      "CAGR": 0.06742934521557209,
+      "Sharpe": 0.4676058270115551,
+      "annualVol": 0.17107208219110498,
+      "maxDD": 0.36749409998429705,
+      "closedTrades": 257,
+      "openPositions": 11,
+      "winRate": 0.32684824902723736,
+      "avgHoldingDays": 126.64007782101167,
+      "profitFactor": 2.7129144788622646,
+      "feesUSD": 1139.0172678043382,
+      "turnoverTimesInitialNAV": 22.78034535608676,
+      "avgGross": 0.3859129570127804,
+      "maxGross": 0.6821281865023059,
+      "periods": {
+        "development": {
+          "start": "2017-01-03",
+          "end": "2021-12-31",
+          "sessions": 1259,
+          "endNAV": 115925.46841749296,
+          "return": 0.1592546841749296,
+          "CAGR": 0.030050827121583357,
+          "Sharpe": 0.5413220878124261,
+          "annualVol": 0.057725445996059235,
+          "maxDD": 0.10323998940560941
+        },
+        "later": {
+          "start": "2022-01-03",
+          "end": "2026-11-09",
+          "sessions": 1218,
+          "endNAV": 164804.1079694923,
+          "return": 0.648041079694923,
+          "CAGR": 0.10852976728147579,
+          "Sharpe": 0.5547495675704551,
+          "annualVol": 0.23679382563988086,
+          "maxDD": 0.36749409998429694
+        }
+      }
+    },
+    "A_ma200 cost 0.10%": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 188299.8433974232,
+      "return": 0.8829984339742318,
+      "CAGR": 0.06637284252083919,
+      "Sharpe": 0.46266627904266544,
+      "annualVol": 0.1705694472434968,
+      "maxDD": 0.36649361223702004,
+      "closedTrades": 257,
+      "openPositions": 11,
+      "winRate": 0.3229571984435798,
+      "avgHoldingDays": 126.64007782101167,
+      "profitFactor": 2.666672481097245,
+      "feesUSD": 2257.624353710871,
+      "turnoverTimesInitialNAV": 22.576243537108706,
+      "avgGross": 0.38576241233447256,
+      "maxGross": 0.6823185493792127,
+      "periods": {
+        "development": {
+          "start": "2017-01-03",
+          "end": "2021-12-31",
+          "sessions": 1259,
+          "endNAV": 115297.88000945852,
+          "return": 0.1529788000945851,
+          "CAGR": 0.02893113055148877,
+          "Sharpe": 0.5230934456286054,
+          "annualVol": 0.057651470092070056,
+          "maxDD": 0.10507002242110497
+        },
+        "later": {
+          "start": "2022-01-03",
+          "end": "2026-11-09",
+          "sessions": 1218,
+          "endNAV": 164092.83131464256,
+          "return": 0.6409283131464256,
+          "CAGR": 0.10754136274402204,
+          "Sharpe": 0.5519345416681603,
+          "annualVol": 0.23607365615687714,
+          "maxDD": 0.36649361223702004
+        }
+      }
+    },
+    "A_ma200 cost 0.20%": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 184673.1127880254,
+      "return": 0.8467311278802541,
+      "CAGR": 0.06426900719941697,
+      "Sharpe": 0.45271202439559904,
+      "annualVol": 0.1695792469079792,
+      "maxDD": 0.36453630558999384,
+      "closedTrades": 256,
+      "openPositions": 11,
+      "winRate": 0.3203125,
+      "avgHoldingDays": 126.64664713541667,
+      "profitFactor": 2.577433945645759,
+      "feesUSD": 4436.013487990443,
+      "turnoverTimesInitialNAV": 22.180067439952214,
+      "avgGross": 0.38543252194032,
+      "maxGross": 0.6826883455340668,
+      "periods": {
+        "development": {
+          "start": "2017-01-03",
+          "end": "2021-12-31",
+          "sessions": 1259,
+          "endNAV": 114040.15071856222,
+          "return": 0.14040150718562217,
+          "CAGR": 0.02667243241704398,
+          "Sharpe": 0.4859825613442845,
+          "annualVol": 0.057520286136799104,
+          "maxDD": 0.10879852026420034
+        },
+        "later": {
+          "start": "2022-01-03",
+          "end": "2026-11-09",
+          "sessions": 1218,
+          "endNAV": 162706.72688718914,
+          "return": 0.6270672688718915,
+          "CAGR": 0.10560539168801131,
+          "Sharpe": 0.5463832676385753,
+          "annualVol": 0.23465104028277714,
+          "maxDD": 0.36453630558999395
+        }
+      }
+    },
+    "B_ma50 cost 0.05%": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 160175.89565923624,
+      "return": 0.6017589565923624,
+      "CAGR": 0.04899978650684789,
+      "Sharpe": 0.4513232512608475,
+      "annualVol": 0.12319776527431248,
+      "maxDD": 0.3078326328779334,
+      "closedTrades": 385,
+      "openPositions": 8,
+      "winRate": 0.38441558441558443,
+      "avgHoldingDays": 51.8008658008658,
+      "profitFactor": 1.977978925802418,
+      "feesUSD": 1858.201686184115,
+      "turnoverTimesInitialNAV": 37.16403372368227,
+      "avgGross": 0.24845270922597626,
+      "maxGross": 0.543608355697677,
+      "periods": {
+        "development": {
+          "start": "2017-01-03",
+          "end": "2021-12-31",
+          "sessions": 1259,
+          "endNAV": 103110.16719771629,
+          "return": 0.031101671977162848,
+          "CAGR": 0.006155350309230645,
+          "Sharpe": 0.18346898567505757,
+          "annualVol": 0.03718424981912768,
+          "maxDD": 0.08959965613343956
+        },
+        "later": {
+          "start": "2022-01-03",
+          "end": "2026-11-09",
+          "sessions": 1218,
+          "endNAV": 155339.66625602308,
+          "return": 0.5533966625602307,
+          "CAGR": 0.09509037835572287,
+          "Sharpe": 0.6179909948145423,
+          "annualVol": 0.1715519383581874,
+          "maxDD": 0.3078326328779335
+        }
+      }
+    },
+    "B_ma50 cost 0.10%": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 157412.655690845,
+      "return": 0.5741265569084499,
+      "CAGR": 0.047147806663167424,
+      "Sharpe": 0.43787671057756444,
+      "annualVol": 0.12283400779810787,
+      "maxDD": 0.3071302599324738,
+      "closedTrades": 386,
+      "openPositions": 8,
+      "winRate": 0.37823834196891193,
+      "avgHoldingDays": 51.736614853195164,
+      "profitFactor": 1.9271019931350788,
+      "feesUSD": 3674.0841362111028,
+      "turnoverTimesInitialNAV": 36.74084136211103,
+      "avgGross": 0.24777831200683684,
+      "maxGross": 0.5423562667495007,
+      "periods": {
+        "development": {
+          "start": "2017-01-03",
+          "end": "2021-12-31",
+          "sessions": 1259,
+          "endNAV": 102361.2521933151,
+          "return": 0.02361252193315111,
+          "CAGR": 0.004686882229966605,
+          "Sharpe": 0.14445320444886325,
+          "annualVol": 0.03710633533927201,
+          "maxDD": 0.09275684875175705
+        },
+        "later": {
+          "start": "2022-01-03",
+          "end": "2026-11-09",
+          "sessions": 1218,
+          "endNAV": 153776.73427029484,
+          "return": 0.5377673427029483,
+          "CAGR": 0.0928088779042584,
+          "Sharpe": 0.6070897791803656,
+          "annualVol": 0.17103876040463548,
+          "maxDD": 0.3071302599324738
+        }
+      }
+    },
+    "B_ma50 cost 0.20%": {
+      "start": "2017-01-03",
+      "end": "2026-11-09",
+      "sessions": 2477,
+      "endNAV": 152168.3821382902,
+      "return": 0.521683821382902,
+      "CAGR": 0.04355119620371717,
+      "Sharpe": 0.4114990400720414,
+      "annualVol": 0.12211281400324887,
+      "maxDD": 0.3057313989108861,
+      "closedTrades": 386,
+      "openPositions": 8,
+      "winRate": 0.37823834196891193,
+      "avgHoldingDays": 51.736614853195164,
+      "profitFactor": 1.831997681356999,
+      "feesUSD": 7185.026306708498,
+      "turnoverTimesInitialNAV": 35.92513153354246,
+      "avgGross": 0.24642291318464796,
+      "maxGross": 0.5398720687758398,
+      "periods": {
+        "development": {
+          "start": "2017-01-03",
+          "end": "2021-12-31",
+          "sessions": 1259,
+          "endNAV": 100948.68138133019,
+          "return": 0.009486813813301742,
+          "CAGR": 0.0018935765016698802,
+          "Sharpe": 0.06962664939437382,
+          "annualVol": 0.036956582067319325,
+          "maxDD": 0.09886316499797343
+        },
+        "later": {
+          "start": "2022-01-03",
+          "end": "2026-11-09",
+          "sessions": 1218,
+          "endNAV": 150733.61457494792,
+          "return": 0.5073361457494792,
+          "CAGR": 0.08831333150215337,
+          "Sharpe": 0.585364067951286,
+          "annualVol": 0.17002034908100516,
+          "maxDD": 0.3057313989108861
+        }
+      }
+    }
+  },
+  "spyBuyAndHold": {
+    "start": "2017-01-03",
+    "end": "2026-11-09",
+    "sessions": 2477,
+    "endNAV": 334172.43122214806,
+    "return": 2.341724312221481,
+    "CAGR": 0.13033070079101505,
+    "Sharpe": 0.766087521169963,
+    "annualVol": 0.18191528851317093,
+    "maxDD": 0.3410474689324394,
+    "periods": {
+      "development": {
+        "start": "2017-01-03",
+        "end": "2021-12-31",
+        "sessions": 1259,
+        "endNAV": 210868.3980961335,
+        "return": 1.108683980961335,
+        "CAGR": 0.16122887851316015,
+        "Sharpe": 0.8841466060954721,
+        "annualVol": 0.18935214255883157,
+        "maxDD": 0.3410474689324394
+      },
+      "later": {
+        "start": "2022-01-03",
+        "end": "2026-11-09",
+        "sessions": 1218,
+        "endNAV": 157562.12260680465,
+        "return": 0.5756212260680464,
+        "CAGR": 0.09830345042937494,
+        "Sharpe": 0.6276369096133827,
+        "annualVol": 0.17393624576257866,
+        "maxDD": 0.25360573583036894
+      }
+    }
+  },
+  "previousDetector9Nov": {
+    "start": "2017-01-03",
+    "end": "2026-11-09",
+    "sessions": 2477,
+    "endNAV": 199177.7163456088,
+    "return": 0.9917771634560879,
+    "CAGR": 0.07247157188201436,
+    "Sharpe": 0.8131451380905336,
+    "annualVol": 0.09136074272211894,
+    "maxDD": 0.21471400630259396,
+    "closedTrades": 657,
+    "openPositions": 31,
+    "winRate": 0.3683409436834094,
+    "avgHoldingDays": 144.4375,
+    "profitFactor": 2.287302129324429,
+    "feesUSD": 3071.0692228030293,
+    "turnoverTimesInitialNAV": 30.71069222803028,
+    "avgGross": 0.48217874290104745,
+    "maxGross": 0.5646461251215827
+  },
+  "signalsTotal": 492,
+  "included": 190,
+  "generatedAt": "2026-11-15T23:21:16.461888+00:00",
+  "sourceSHA256": "4c64572d9df394614242710fa02764c5fc50877d44a8d4c7f362b52c56dc89b1"
+}

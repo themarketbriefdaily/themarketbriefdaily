@@ -1,0 +1,47 @@
+from lessonkit import *
+import numpy as np
+from scipy import stats
+n=554;mean=1.65;t=3.36;se=mean/t;sd=se*np.sqrt(n);lo=mean-1.96*se;hi=mean+1.96*se;p=2*stats.t.sf(t,n-1)
+ks=list(range(1,31));fw=[(1-.95**k)*100 for k in ks]
+n_pow=((1.96+0.8416)/0.5)**2
+body=r'''
+<h2 id="sampling">Samples, populations and the standard error</h2>
+<p>We almost never see the whole population of outcomes we care about. We see a <strong>sample</strong>, such as a few years of returns or a few hundred trades, and use it to learn about a parameter of the underlying process, such as the true mean return. The sample mean \(\bar x\) is a random variable: a different sample would give a different value. Its spread is the <strong>standard error</strong>.</p>
+''' + F('Standard error of the mean',r'SE(\bar x)=\frac{s}{\sqrt n}','Uncertainty falls with the square root of the sample size. To halve the standard error you need four times the data.') + r'''
+<p>The <strong>central limit theorem</strong> says that, for large enough samples and finite variance, the distribution of \(\bar x\) is approximately normal whatever the shape of the underlying data. That is why \(t\)-tests work reasonably well on skewed returns, as long as the sample is not tiny and the tails are not extreme.</p>
+<h2 id="ci">Confidence intervals</h2>
+<p>A 95% confidence interval for the mean is \(\bar x\pm t_{0.975,\,n-1}\,SE\), approximately \(\bar x\pm1.96\,SE\) for large samples. Read it correctly: if you repeated the study many times, 95% of the intervals so constructed would contain the true mean. It is not the statement that there is a 95% chance this interval holds the truth, but it is the most useful single summary of what the data can and cannot rule out.</p>
+<h2 id="test">Hypothesis testing</h2>
+<p>A hypothesis test asks whether the data are compatible with a specific claim, the <strong>null hypothesis</strong> \(H_0\), usually "no effect". The procedure is: state \(H_0\) and an alternative \(H_1\); compute a test statistic; find the probability, assuming \(H_0\) is true, of a result at least as extreme (the <strong>p-value</strong>); reject \(H_0\) if that probability is below a pre-set significance level \(\alpha\), typically 5%.</p>
+''' + F('One-sample t statistic',r't=\frac{\bar x-\mu_0}{s/\sqrt n}\ \sim\ t_{n-1}\ \text{under }H_0') + EX('Is a trading edge different from zero?','A study of 554 trades reports a mean net gain of 1.65 pips per trade with a t-statistic of 3.36 (the Gotobi study on this site). Reconstruct what the test says.',
+r'''<p>The standard error is \(1.65/3.36=@SE@\) pips, so the implied standard deviation of a trade is \(@SE@\times\sqrt{554}=@SD@\) pips. The 95% confidence interval is \(1.65\pm1.96\times@SE@=\) <strong>[@LO@, @HI@]</strong> pips.</p>
+<p>The two-sided p-value for \(t=3.36\) with 553 degrees of freedom is <strong>@P@</strong>. The mean is statistically different from zero at 5% and 1%. But the interval shows the edge could plausibly be under 1 pip, which matters once costs are considered.''','Reject the null of zero mean at 5%. The confidence interval is wide relative to the estimate')+r'''
+<h2 id="errors">Errors, size and power</h2>
+<div class="scroll"><table><thead><tr><th></th><th>\(H_0\) true</th><th>\(H_0\) false</th></tr></thead><tbody>
+<tr><td>Reject \(H_0\)</td><td>Type I error (false positive), probability \(\alpha\)</td><td>Correct. Probability = <strong>power</strong></td></tr>
+<tr><td>Do not reject</td><td>Correct</td><td>Type II error (false negative), probability \(\beta\)</td></tr></tbody></table></div>
+<p><strong>Power</strong>, \(1-\beta\), is the chance of detecting a real effect. It rises with the sample size and the size of the effect, and falls as \(\alpha\) is tightened. Failing to reject is not evidence of no effect: it may only mean the test could not have found one. As a guide for a one-sample test at \(\alpha=5\%\) with 80% power, the number of observations needed is about \(\big((1.96+0.84)/d\big)^2\), where \(d\) is the effect divided by the standard deviation. For \(d=0.5\) that is about @NPOW@ observations; for \(d=0.1\) it is about @N01@.</p>
+<h2 id="multiple">Testing many things</h2>
+<p>The 5% level means one in twenty true nulls will be rejected by chance. Research that tries many strategies, signals or parameters will find "significant" results even when nothing is there. If you run \(k\) independent tests at 5%, the chance of at least one false positive is \(1-0.95^k\).</p>
+<div class="chart"><h3>Chance of at least one false positive</h3><div class="csub">Independent tests, each at the 5% level.</div><div id="ch-fw"></div></div>
+<p>With 20 tests the chance is @F20@%. The standard remedies are the <strong>Bonferroni correction</strong> (use \(\alpha/k\) for each test, here 0.25%), the less conservative <strong>Holm</strong> and <strong>false-discovery-rate</strong> procedures, and above all pre-registering what you will test. A strategy found after a search should be judged against the distribution of the best result a search would find by luck, which is what a placebo or permutation test does.</p>
+<h2 id="nonparam">When the t-test is not enough</h2>
+<p>The t-test is sensitive to outliers and skew. <strong>Non-parametric tests</strong> make weaker assumptions: the <strong>sign test</strong> asks only whether more than half the outcomes are positive, and the <strong>Wilcoxon signed-rank test</strong> uses the ranks of the outcomes. When tests disagree, that is information. In the Gotobi study the t-test (p=0.0008) is strong but the Wilcoxon (p=0.132) and sign (p=0.188) tests are not, which tells you the average is being carried by a minority of large winning trades rather than by consistent small ones. A careful write-up reports all of them.</p>
+<p>A <strong>permutation (placebo) test</strong> goes further and needs no distributional assumption: shuffle the timing of the signal, recompute the statistic many times, and see where the real value falls in that distribution. It answers the question "how often would random timing do this well?"</p>
+''' + CO('Rule','Report the estimate, its interval and the number of things you tried. A p-value on its own, from a result chosen after looking at many, means very little.','warn')
+for k,val in {'SE':f'{se:.2f}','SD':f'{sd:.1f}','LO':f'{lo:.2f}','HI':f'{hi:.2f}','P':f'{p:.4f}','NPOW':f'{n_pow:.0f}','N01':f'{((1.96+.8416)/.1)**2:,.0f}','F20':f'{(1-.95**20)*100:.0f}'}.items(): body=body.replace('@'+k+'@',val)
+body+='''<script src="/assets/mbd-charts.js?v=2"></script><script>MBD.line(document.getElementById('ch-fw'),{x:%s,series:[{name:'P(at least one false positive)',color:'#C28A2C',values:%s}],fmt:function(v){return v.toFixed(0)+'%%'},xlabel:'Number of tests',xfmt:function(v){return v}});</script>'''%(ks,[round(v,1) for v in fw])
+lesson('quantitative-research-methods','02','qrm-02-inference','Inference and Hypothesis Testing',
+ 'Sampling distributions, standard errors, confidence intervals, t-tests, p-values, type I and II errors, power, multiple testing, and non-parametric and permutation tests.',
+ 'How to learn about a process from a sample: standard errors, confidence intervals, hypothesis tests, power, the multiple-testing trap, and tests that do not depend on the normal distribution.',
+ 'A result is only as convincing as the number of things you tried to get it.',
+ [('sampling','Samples and the standard error'),('ci','Confidence intervals'),('test','Hypothesis testing'),('errors','Errors, size and power'),('multiple','Testing many things'),('nonparam','Non-parametric tests')],
+ ['Explain the sampling distribution and compute a standard error.','Construct and interpret a confidence interval.','Carry out and interpret a t-test and p-value.','Define type I and II errors and power, and size a sample.','Adjust for multiple testing and apply non-parametric and permutation tests.'],
+ body,
+ ['The standard error \\(s/\\sqrt n\\) measures sampling uncertainty. Four times the data halves it.','Report a <strong>confidence interval</strong>, not just a p-value.','Failing to reject is <strong>not</strong> evidence of no effect. Check power.','Each extra test raises the chance of a <strong>false positive</strong>. Correct for it or discount the result.','When parametric and <strong>non-parametric tests disagree</strong>, outliers or skew are driving the result.'],
+ [('Sample size is quadrupled. The standard error of the mean…',['Halves','Is unchanged','Quarters','Doubles'],0,'\\(SE=s/\\sqrt n\\), so quadrupling \\(n\\) halves the standard error.'),
+  ('You test 20 independent signals at the 5% level. The chance at least one is "significant" with no real effect is about…',['5%','20%','64%','95%'],2,'\\(1-0.95^{20}=64\\%\\).'),
+  ('A p-value of 0.03 means…',['There is a 3% chance the null is true','If the null were true, data this extreme would occur about 3% of the time','The effect is large','The test has 97% power'],1,'It is a probability about the data given the null, not about the hypothesis.'),
+  ('The t-test is significant but the Wilcoxon test is not. The likeliest explanation is…',['A calculation error','Outliers or skew are driving the mean','The sample is too large','The null is true'],1,'The t-test uses means and is sensitive to extremes; rank tests are not.')],
+ ('/courses/qrm-01-foundations.html','Foundations of Quantitative Methods'),('/courses/qrm-03-ols.html','OLS Regression'))
+print(se,sd,lo,hi,p,n_pow)
