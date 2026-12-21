@@ -16,6 +16,8 @@ HOME = Path(os.path.expanduser("~"))
 # separate v5c strategy account and is only a fallback.
 KEY_FILES = [HOME / "Downloads" / "money-hub-broke" / "broke" / ".env.local",
              HOME / "OneDrive" / "Desktop" / "Trading212" / ".quant_env", HOME / "Desktop" / "Trading212" / ".quant_env"]
+# Broad index trackers: shown as core holdings, never counted as calls.
+CORE = {"VWRP", "SPXL", "EQGB", "VUSA", "VUAG", "EQQQ", "CSP1", "VWRL"}
 SUFFIX = {"l": ".L", "d": ".DE", "p": ".PA", "a": ".AS", "m": ".MI", "e": ".MC"}
 
 
@@ -76,6 +78,23 @@ def yahoo_symbol(t212):
     return head + SUFFIX.get(tail[:1], "") if tail else head
 
 
+def holding_lots(held, history):
+    """Walk back from today's quantity to the buy that opened the current holding.
+    Earlier round trips in the same share are ignored. Returns [(date, share of the buys)] or None."""
+    left, lots = held, []
+    for when, q in sorted(history, reverse=True):
+        left -= q
+        if q > 0:
+            lots.append([when[:10], q])
+        if abs(left) <= max(1e-6, held * 1e-4):
+            total = sum(x[1] for x in lots)
+            by = {}
+            for d, x in lots:
+                by[d] = by.get(d, 0) + x / total
+            return [[d, round(w, 3)] for d, w in sorted(by.items())]
+    return None
+
+
 def main():
     key, sec, env, src = read_key()
     acct = "isa" if src == ".env.local" else "strategy"
@@ -83,26 +102,27 @@ def main():
     print(f"Using the Trading 212 key in {src} ({env} account). Read-only requests only.")
     positions = get("/equity/positions", auth, env)
     print(f"  {len(positions)} open positions")
-    first_buy = {}
+    orders = {}  # ticker -> [(date, signed quantity)], used only to find when the current holding began
     try:
         path, pages = "/equity/history/orders?limit=50", 0
         while path and pages < 40:
             js = get(path, auth, env); pages += 1
             for it in js.get("items", []):
                 tk = find(it, "ticker")
-                side = str(find(it, "side", "type") or "").upper()
-                qty = find(it, "filledQuantity", "quantity")
+                side = str(find(it, "side") or "").upper()
                 status = str(find(it, "status") or "FILLED").upper()
                 when = find(it, "filledAt", "dateExecuted", "dateModified", "dateCreated", "createdAt")
-                if not tk or not when or "SELL" in side or status not in ("FILLED", "PARTIALLY_FILLED", "EXECUTED"):
+                fill = it.get("fill") if isinstance(it.get("fill"), dict) else {}
+                qty = fill.get("quantity") or find(it, "filledQuantity", "quantity")
+                if not tk or not when or status not in ("FILLED", "PARTIALLY_FILLED", "EXECUTED"):
                     continue
                 try:
-                    if float(qty) <= 0:
-                        continue
+                    q = float(qty)
                 except (TypeError, ValueError):
-                    pass
-                d = str(when)[:10]
-                first_buy[tk] = min(first_buy.get(tk, d), d)
+                    continue
+                if side == "SELL":
+                    q = -abs(q)
+                orders.setdefault(tk, []).append((str(when), q))
             nxt = js.get("nextPagePath")
             path = nxt.replace("/api/v0", "") if nxt else None
             if path:
@@ -120,12 +140,17 @@ def main():
         name = find(p, "name") or tk
         avg = find(p, "averagePricePaid", "averagePrice", "avgPrice")
         cur = find(p, "currencyCode", "currency") or ""
-        date = first_buy.get(tk) or str(find(p, "createdAt", "initialFillDate", "openDate") or "")[:10] or None
+        opened = str(find(p, "createdAt", "initialFillDate", "openDate") or "")[:10] or None
+        lots = holding_lots(float(find(p, "quantity") or 0), orders.get(tk, []))
+        date = lots[0][0] if lots else opened
+        if lots and opened and lots[0][0] != opened:
+            print(f"  note: {tk} order history says {lots[0][0]}, position says {opened}")
         prev = old.get(tk, {})
         c = {"t212": tk, "ticker": prev.get("ticker") or yahoo_symbol(tk).split(".")[0], "yahoo": prev.get("yahoo") or yahoo_symbol(tk),
              "name": prev.get("name") or name, "currency": prev.get("currency") or cur,
              "entryDate": prev.get("entryDate") if prev.get("lockDate") else date,
              "entryPrice": round(float(avg), 4) if avg is not None else prev.get("entryPrice"),
+             "lots": lots or ([[date, 1.0]] if date else []), "kind": prev.get("kind") or ("core" if tk.split("_")[0].rstrip("l") in CORE else "call"),
              "thesis": prev.get("thesis", ""), "show": prev.get("show", True), "status": "open", "account": acct}
         if prev.get("lockDate"):
             c["lockDate"] = True
@@ -135,7 +160,7 @@ def main():
             prev["status"] = "closed"; calls.append(prev)
     calls.sort(key=lambda c: (c.get("entryDate") or "9999"), reverse=True)
     OUT.write_text(json.dumps({"updated": dt.date.today().isoformat(), "calls": calls}, indent=1), encoding="utf-8")
-    print("\n  Ticker     First buy    Avg entry")
+    print("\n  Ticker     Held since   Avg entry")
     for c in calls:
         print(f"  {c['ticker']:<10} {str(c.get('entryDate') or '?'):<12} {c.get('entryPrice')} {c.get('currency','')}{'' if c.get('show', True) else '  (hidden)'}")
     print(f"\nSaved {OUT.relative_to(ROOT)}")

@@ -7,7 +7,7 @@
 <meta name="description" content="Gotobi USD/JPY: a Tokyo payment-day calendar effect, backtested over 554 trades, tested against placebo calendars and now paper traded.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/mbd.css?v=2">
+<link rel="stylesheet" href="/assets/mbd.css?v=4">
 <style>
 .page{display:grid;grid-template-columns:200px 1fr;gap:64px}
 .page>div{min-width:0}
@@ -48,24 +48,25 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 .heat td.ch{outline:2px solid #0E2A23;outline-offset:-2px}
 </style>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="canonical" href="https://themarketbriefdaily.com/quant/gotobi.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Gotobi USD/JPY | The Market Brief Daily"><meta property="og:description" content="Gotobi USD/JPY: a Tokyo payment-day calendar effect, backtested over 554 trades, tested against placebo calendars and now paper traded."><meta property="og:url" content="https://themarketbriefdaily.com/quant/gotobi.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<link rel="canonical" href="https://themarketbriefdaily.com/quant/gotobi.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Gotobi USD/JPY | The Market Brief Daily"><meta property="og:description" content="Gotobi USD/JPY: a Tokyo payment-day calendar effect, backtested over 554 trades, tested against placebo calendars and now paper traded."><meta property="og:url" content="https://themarketbriefdaily.com/quant/gotobi.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=4" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
  <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
- <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/fed-monitor.html">Fed monitor</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/education.html">Education</a><a href="/about.html">About</a><a class="ac" href="#institutional">Request access</a></nav>
+ <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+ <nav class="menu" id="menu" aria-label="Main"><div class="mi"><a class="top" href="/research.html" aria-current="true">Research</a><div class="dd"><a href="/research.html#strategies"><b>Strategies</b><span>v5c, Gotobi and the equity-bond study</span></a><a href="/research.html#company"><b>Company research</b><span>Harbour buyout, Unilever, Shell</span></a><a href="/posts.html"><b>The brief</b><span>Notes on macro and markets</span></a><a href="/methodology.html"><b>How we test</b><span>What each result has to pass</span></a></div></div><div class="mi"><a class="top" href="/fed-monitor.html">Live data</a><div class="dd"><a href="/fed-monitor.html"><b>Fed monitor</b><span>Which way US data pushes the Fed</span></a><a href="/track-record.html"><b>Track record</b><span>Dated positions against the S&amp;P 500</span></a></div></div><div class="mi"><a class="top" href="/education.html">Learn</a><div class="dd"><a href="/education.html#modules"><b>Courses</b><span>Six master&#x27;s-level modules</span></a><a href="/education.html#foundations"><b>Primers</b><span>Markets, asset classes, investing</span></a><a href="/education.html#tools"><b>Calculators</b><span>DCF and bond yield</span></a><a href="/glossary.html"><b>Glossary</b><span>237 terms in plain English</span></a></div></div><div class="mi"><a class="top" href="/about.html">About</a><div class="dd"><a href="/about.html"><b>Karlo Weeks</b><span>Background, experience and skills</span></a><a href="/contact.html"><b>Contact</b><span>Questions, errors and roles</span></a></div></div><a class="sr" href="/search.html">Search</a><a class="ac" href="/contact.html">Contact</a></nav>
 </div></header>
 
 <main id="main">
 <div class="phead"><img src="/assets/images/hero-london-night.jpg" alt="The City of London and Tower Bridge at night">
- <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/research.html#s">Strategies</a> / Gotobi</div><h1>Gotobi USD/JPY</h1><p>A calendar effect around the Tokyo fixing on Japanese payment days. Backtested over 554 trades from 2019, tested against 10,000 placebo calendars, and paper traded since 25 November 2026.</p></div></div>
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/research.html#strategies">Strategies</a> / Gotobi</div><h1>Gotobi USD/JPY</h1><p>A calendar effect around the Tokyo fixing on Japanese payment days. Backtested over 554 trades from 2019, tested against 10,000 placebo calendars, and paper traded since 25 November 2026.</p></div></div>
 
 <div class="sec"><div class="wrap page">
 <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#rule">The rule</a><a href="#backtest">Backtest</a><a href="#evidence">Is the edge real?</a><a href="#anatomy">Where it comes from</a><a href="#costs">Costs</a><a href="#paper">Paper trading</a><a href="#limits">Limitations</a></nav>
 <div>
 <div class="blk" id="overview">
  <div class="facts"><div><span>Average per trade</span><b>+1.65</b><small>pips, after 1.3 pips of cost</small></div><div><span>t-statistic</span><b>3.36</b><small>p = 0.0008</small></div><div><span>Placebo calendars beaten</span><b>10,000</b><small>of 10,000</small></div><div><span>Trades</span><b>554</b><small>Jan 2019 to Oct 2026</small></div></div>
- <dl class="dl2"><div><dt>Stage</dt><dd>Paper traded</dd></div><div><dt>Instrument</dt><dd>USD/JPY</dd></div><div><dt>Holding period</dt><dd>35 minutes</dd></div><div><dt>Trades a year</dt><dd>About 70</dd></div><div><dt>Win rate</dt><dd>52.9%</dd></div><div><dt>Profit factor</dt><dd>1.48</dd></div><div><dt>Stopped out</dt><dd>19.5% of trades</dd></div><div><dt>Paper trades so far</dt><dd>3</dd></div></dl>
+ <dl class="dl2"><div><dt>Stage</dt><dd>Paper traded</dd></div><div><dt>Instrument</dt><dd>USD/JPY</dd></div><div><dt>Holding period</dt><dd>35 minutes</dd></div><div><dt>Trades a year</dt><dd>About 70</dd></div><div><dt>Win rate</dt><dd>52.9%</dd></div><div><dt>Profit factor</dt><dd>1.48</dd></div><div><dt>Stopped out</dt><dd>19.5% of trades</dd></div><div><dt>Paper trades to 18 Dec</dt><dd>6</dd></div></dl>
  <p class="note">A pip is 0.01 yen on USD/JPY. Backtest results are hypothetical and do not predict future returns.</p>
 </div>
 
@@ -119,16 +120,16 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
  <p class="note">Retail spreads on USD/JPY are often quoted at about 0.7 pips on a standard account, before slippage. A demo account starts trading the rule on 10 December 2026 to log real spreads at 00:55 UTC.</p>
 </div>
 
-<div class="blk" id="paper"><h2>Paper trading</h2><p>Since 25 November 2026 the rule has been run forward on live one-minute mid prices in a paper book, with 1.3 pips of cost assumed. Three trades are far too few to judge anything; they are shown so the record is complete.</p>
- <div class="scroll"><table class="t"><thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">Exit</th><th scope="col">Exit by</th><th scope="col">Net pips</th><th scope="col">Paper P&amp;L</th></tr></thead><tbody><tr><td>2026-11-25</td><td>159.291</td><td>159.292</td><td>Time</td><td class="k">−1.40</td><td>−£13.19</td></tr><tr><td>2026-11-30</td><td>159.470</td><td>159.429</td><td>Time</td><td class="k">+2.80</td><td>+£26.16</td></tr><tr><td>2026-12-04</td><td>160.902</td><td>160.981</td><td>Time</td><td class="k">−9.20</td><td>−£86.33</td></tr></tbody></table></div>
- <p class="note">The paper book starts with £2,000 and is sized at 75 times capital, so a full stop costs about 6% of the book. Next trade: Thu 10 December 2026.</p>
+<div class="blk" id="paper"><h2>Paper trading</h2><p>Since 25 November 2026 the rule has been run forward on live one-minute mid prices in a paper book, with 1.3 pips of cost assumed. Six trades to 18 December add up to +17.10 pips, or +£155.04 on the £2,000 paper book. That is far too few to judge anything; they are shown so the record is complete.</p>
+ <div class="scroll"><table class="t"><thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">Exit</th><th scope="col">Exit by</th><th scope="col">Net pips</th><th scope="col">Paper P&amp;L</th></tr></thead><tbody><tr><td>2026-11-25</td><td>159.291</td><td>159.292</td><td>Time</td><td class="k">−1.40</td><td>−£13.19</td></tr><tr><td>2026-11-30</td><td>159.470</td><td>159.429</td><td>Time</td><td class="k">+2.80</td><td>+£26.16</td></tr><tr><td>2026-12-04</td><td>160.902</td><td>160.981</td><td>Time</td><td class="k">−9.20</td><td>−£86.33</td></tr><tr><td>2026-12-10</td><td>161.093</td><td>160.902</td><td>Time</td><td class="k">+17.80</td><td>+£159.67</td></tr><tr><td>2026-12-15</td><td>161.943</td><td>161.863</td><td>Time</td><td class="k">+6.70</td><td>+£64.72</td></tr><tr><td>2026-12-18</td><td>161.293</td><td>161.276</td><td>Time</td><td class="k">+0.40</td><td>+£4.00</td></tr></tbody></table></div>
+ <p class="note">The paper book starts with £2,000 and is sized at 75 times capital, so a full stop costs about 6% of the book.</p>
  <ol class="rules" style="margin-top:26px"><li><b>After 2 trades: Mechanics</b><span>Entry, stop and exit happen at the right times and the size matches the rule. Passed.</span></li><li><b>After 30 trades: Cost and streak check</b><span>Real all-in cost near 1.3 pips? Do streaks still predict? Decide whether x2 after three wins goes live. Pending.</span></li><li><b>After 70 trades: Full review</b><span>About 70 trades: enough to judge the edge against the 1.65-pip average. Pending.</span></li></ol>
 </div>
 
 <div class="blk" id="limits" style="padding-bottom:0"><h2>Limitations</h2>
  <ul class="lim">
   <li><b>Unverified source.</b> The idea comes from a community post and a paper described in a video. The original research has not been checked independently.</li>
-  <li><b>Costs are assumed.</b> Both the backtest and the paper book charge an assumed 1.3 pips. Real spreads at the Tokyo fixing are being measured from 10 December.</li>
+  <li><b>Costs are assumed.</b> Both the backtest and the paper book charge an assumed 1.3 pips. Real spreads at the Tokyo fixing have not been confirmed yet, and a wider one would remove much of the edge.</li>
   <li><b>Recent weakness.</b> 2026 averaged only +0.45 pips. The effect may be fading as more traders know about it.</li>
   <li><b>Policy risk.</b> A change in Bank of Japan policy or in how Japanese companies settle payments could remove the effect.</li>
   <li><b>Leverage.</b> A 35-minute trade needs high leverage to matter, so a gap through the stop could cost far more than 12 pips.</li>
@@ -137,17 +138,19 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 </div>
 </div></div></div>
 
+<nav class="nextup" aria-label="More research"><div class="wrap"><a href="/quant/v5c.html"><span>Previous</span><b>v5c regime allocation</b></a><a href="/project-regimes.html"><span>Next</span><b>When do Treasuries stop hedging equities?</b></a></div></nav>
 <div class="split" id="institutional">
  <div class="ph"><img src="/assets/images/glass-tower.jpg" alt="Office floors lit at night in a glass tower" loading="lazy"></div>
  <div class="tx"><h2>Want the trade-level data?</h2><p>Ask for the full write-up and the trade log behind this page, and say what you cover.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=Gotobi%20write-up%20request" style="margin-top:28px">Request access</a></div>
 </div>
 </main>
 <footer><div class="wrap">
- <div class="top">
-  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
-  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/track-record.html">Track record</a></li><li><a href="/research.html#strategies">Strategies</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/education.html">Education</a></li></ul></div>
-  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
-  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ <div class="top five">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p><p><a class="fs-link" href="/search.html">Search the site</a></p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/research.html#strategies">Strategies</a></li><li><a href="/research.html#company">Company research</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/methodology.html">How we test</a></li></ul></div>
+  <div><h4>Live data</h4><ul><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/track-record.html">Track record</a></li></ul></div>
+  <div><h4>Learn</h4><ul><li><a href="/education.html">Courses and primers</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li><li><a href="/tools/bond-yield.html">Bond yield calculator</a></li><li><a href="/glossary.html">Glossary</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="/about.html">Karlo Weeks</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
  </div>
  <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
 </div></footer>

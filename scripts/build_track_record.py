@@ -20,7 +20,9 @@ def close_on(h, day, after=False):
 
 def main():
     calls = [c for c in json.loads(CALLS.read_text(encoding="utf-8"))["calls"] if c.get("show", True)]
-    spy = yahoo_chart("SPY", "5y", "1d")
+    # Compare like with like: SPY for dollar shares, Vanguard's accumulating S&P 500 fund (VUAG) for sterling ones.
+    bench = {"USD": yahoo_chart("SPY", "5y", "1d"), "GBP": yahoo_chart("VUAG.L", "5y", "1d")}
+    bench["GBX"] = bench["GBP"]
     rows = []
     for c in calls:
         h = yahoo_chart(c["yahoo"], "5y", "1d")
@@ -38,21 +40,24 @@ def main():
                 last, exit_px = last * 100, exit_px * 100
                 h = {"dates": h["dates"], "closes": {d: v * 100 for d, v in h["closes"].items()}}
         ret = (exit_px / entry - 1) if entry else None
-        spy_ret = None
-        if ed:
-            _, s0 = close_on(spy, ed)
-            _, s1 = close_on(spy, exit_d)
-            spy_ret = (s1 / s0 - 1) if s0 and s1 else None
+        spy_ret, spy = None, bench.get(c.get("currency") or "USD", bench["USD"])
+        lots = c.get("lots") or ([[ed, 1.0]] if ed else [])
+        _, s1 = close_on(spy, exit_d)
+        if lots and s1:  # the same money put into the index on the same buy dates
+            parts = [(w, close_on(spy, d)[1]) for d, w in lots]
+            if all(px for _, px in parts):
+                spy_ret = sum(w * (s1 / px - 1) for w, px in parts) / sum(w for w, _ in parts)
         days = (dt.date.fromisoformat(exit_d) - dt.date.fromisoformat(ed)).days if ed else None
         spark = [[d, round(h["closes"][d], 4)] for d in h["dates"] if not ed or d >= ed][-120:]
         rows.append({"ticker": c["ticker"], "name": c["name"], "currency": c.get("currency", ""), "status": c.get("status", "open"),
                      "entryDate": ed, "entryPrice": entry, "price": round(exit_px, 4), "priceDate": exit_d,
                      "ret": None if ret is None else round(ret, 4), "spyRet": None if spy_ret is None else round(spy_ret, 4),
                      "excess": None if ret is None or spy_ret is None else round(ret - spy_ret, 4), "days": days,
-                     "thesis": c.get("thesis", ""), "spark": spark})
+                     "thesis": c.get("thesis", ""), "kind": c.get("kind", "call"), "buys": len(lots), "spark": spark})
         print(f"  + {c['ticker']}: {ret if ret is None else f'{ret:+.1%}'} vs SPY {spy_ret if spy_ret is None else f'{spy_ret:+.1%}'}")
-    done = [r for r in rows if r["ret"] is not None]
-    summary = {"calls": len(rows), "winners": sum(r["ret"] > 0 for r in done),
+    calls_only = [r for r in rows if r["kind"] == "call"]
+    done = [r for r in calls_only if r["ret"] is not None]
+    summary = {"calls": len(calls_only), "winners": sum(r["ret"] > 0 for r in done),
                "beatSpy": sum(1 for r in done if r["excess"] is not None and r["excess"] > 0),
                "avgRet": round(sum(r["ret"] for r in done) / len(done), 4) if done else None,
                "avgExcess": round(sum(r["excess"] for r in done if r["excess"] is not None) / max(1, sum(r["excess"] is not None for r in done)), 4) if done else None}
