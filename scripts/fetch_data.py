@@ -199,17 +199,17 @@ def yahoo_symbol(ticker: str):
 
 
 def parse_holdings(fund_id: str):
-    path = FUNDS_DIR / FUND_FILES[fund_id]
-    text = path.read_text(encoding="utf-8")
-    m = re.search(r"const holdings = \[(.*?)\];", text, re.S)
-    if not m:
+    """Holdings live in data/fund-holdings.json (the old per-fund pages were retired in the v4 redesign)."""
+    path = ROOT / "data" / "fund-holdings.json"
+    try:
+        spec = json.loads(path.read_text(encoding="utf-8")).get(fund_id, {})
+    except (OSError, ValueError):
         return []
-    pairs = re.findall(r"ticker:'([^']+)'[^}]*?\bw:\s*([0-9]+)", m.group(1))
     holdings = []
-    for tk, w in pairs:
-        sym = yahoo_symbol(tk)
-        if sym:
-            holdings.append({"sym": sym, "w": float(w)})
+    for h in spec.get("holdings", []):
+        sym = yahoo_symbol(h.get("ticker", ""))
+        if sym and h.get("w"):
+            holdings.append({"sym": sym, "w": float(h["w"])})
     return holdings
 
 
