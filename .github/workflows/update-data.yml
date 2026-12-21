@@ -35,11 +35,17 @@ jobs:
           ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
         run: python scripts/fetch_data.py ticker funds macro
 
+      - name: Build Fed monitor
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python scripts/build_fed_monitor.py
+
       - name: Commit updated data
         run: |
           git config user.name  "tmbd-data-bot"
           git config user.email "actions@github.com"
-          git add data/ticker.json data/macro.json data/funds-history.json
+          git add data/ticker.json data/macro.json data/funds-history.json data/fed-monitor.json
           if git diff --cached --quiet; then
             echo "No data changes."
           else

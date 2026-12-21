@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fed monitor | The Market Brief Daily</title>
+<meta name="description" content="Which way US data is pushing the Federal Reserve: the liquidity quadrant, jobs, inflation and activity indicators against simple thresholds, plus a market-timing checklist. Updated from FRED every weekday.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mbd.css?v=1">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://themarketbriefdaily.com/fed-monitor.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Fed monitor | The Market Brief Daily"><meta property="og:description" content="Which way US data is pushing the Federal Reserve, updated every weekday."><meta property="og:url" content="https://themarketbriefdaily.com/fed-monitor.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--tight:#B5452F;--ease:#2F6FA6;--neu:#8A9893}
+.fm-top{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
+.quad{display:grid;grid-template-columns:44px 1fr 1fr;grid-template-rows:1fr 1fr 34px;gap:6px;max-width:560px}
+.quad .ylab{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:var(--ink3);text-align:center}
+.quad .xlab{grid-column:2/4;font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;padding-top:6px}
+.qc{border:1px solid var(--hair);padding:18px 18px 20px;min-height:150px;background:#fff;position:relative}
+.qc b{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;display:block}
+.qc span{display:block;font-weight:600;font-size:14.5px;margin-top:8px}
+.qc p{font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.45}
+.qc.on{background:var(--green);color:#fff;border-color:var(--green)}
+.qc.on p{color:#C2D6CF}
+.qc.on::after{content:"Now";position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.55);padding:2px 8px}
+.verdict h2{font-weight:600;font-size:clamp(30px,3.2vw,44px);line-height:1.06;letter-spacing:-.03em}
+.verdict .lead{font-size:17.5px;color:var(--ink2);margin-top:16px;max-width:52ch}
+.tally{display:flex;margin-top:28px;height:12px;gap:2px}
+.tally i{display:block;height:100%}
+.tally-k{display:flex;gap:22px;margin-top:10px;font-size:14px;color:var(--ink2)}
+.tally-k span{display:flex;gap:8px;align-items:center}.tally-k i{width:10px;height:10px;display:block}
+.fmf{margin-top:28px;border-top:1px solid var(--hair)}
+.fmf>div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.fmf dt{color:var(--ink2)}.fmf dd{font-weight:600;text-align:right}
+.grp{margin-top:56px}
+.grp h3{font-weight:600;font-size:22px;letter-spacing:-.01em;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) 130px 150px minmax(0,1.3fr) 170px;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair)}
+.row .nm{font-weight:600;font-size:16px}.row .nm small{display:block;font-weight:400;color:var(--ink3);font-size:13px;margin-top:2px}
+.row .val{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.row .val small{display:block;font-size:12.5px;font-weight:400;color:var(--ink3);letter-spacing:0}
+.row .rule{font-size:13.5px;color:var(--ink2)}
+.row .rule em{font-style:normal;display:block;color:var(--ink3);font-size:12.5px;margin-top:3px}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.pill i{width:10px;height:10px;display:block;background:var(--c)}
+.pill small{display:block;font-weight:400;color:var(--ink3);font-size:12.5px}
+.spark{width:150px;height:40px;display:block;overflow:visible}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.chk{border-top:2px solid var(--ink)}
+.chk h3{font-weight:600;font-size:22px;padding:16px 0 4px}
+.chk>p{font-size:14.5px;color:var(--ink2);margin-bottom:10px}
+.ci{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.ci .mk{width:22px;height:22px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:var(--c);margin-top:1px}
+.ci b{font-weight:600;font-size:15.5px;display:block}.ci span{font-size:13.5px;color:var(--ink2)}
+.score{font-family:var(--serif);font-size:30px;font-weight:500;margin-top:16px}
+.notes2{columns:2;column-gap:56px;font-size:14.5px;color:var(--ink2)}
+.notes2 p{break-inside:avoid;margin-bottom:14px}
+.notes2 b{color:var(--ink);font-weight:600}
+.err{padding:20px;border:1px solid var(--hair);background:var(--stone)}
+@media (max-width:1060px){
+ .fm-top,.checks{grid-template-columns:1fr;gap:40px}
+ .row{grid-template-columns:1fr 1fr;gap:10px 18px}.row .nm,.row .rule{grid-column:1/3}
+ .notes2{columns:1}
+ .quad{grid-template-columns:28px 1fr 1fr}.qc{min-height:0;padding:14px}.qc b{font-size:30px}.qc p{display:none}
+ .row .val{font-size:22px}.spark{width:120px}
+}
+</style>
+</head>
+<body>
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <nav class="menu" aria-label="Main"><a href="/research.html">Research</a><a href="/fed-monitor.html" aria-current="page">Fed monitor</a><a href="/strategies.html">Strategies</a><a href="/posts.html">The brief</a><a href="/methodology.html">Methodology</a><a href="/about.html">About</a><a class="ac" href="/research.html#institutional">Request access</a></nav>
+</div></header>
+
+<main id="main">
+<div class="phead"><img src="/assets/images/fund-macro.jpg" alt="">
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/research.html#macro">Macro</a> / Fed monitor</div><h1>Fed monitor</h1><p>Which way the US data is pushing the Federal Reserve. Each indicator is read against a simple threshold and marked as pressure to tighten, pressure to ease, or neither.</p></div></div>
+
+<section class="sec"><div class="wrap" id="app">
+ <p class="err" id="loading">Loading the latest data…</p>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+ <div class="kick"><h2>How to read this page</h2><p>The thresholds are rules of thumb, not Fed policy. They give a quick sense of direction, and a reading near a boundary means little on its own.</p></div>
+ <div class="notes2">
+  <p><b>The liquidity quadrant.</b> It combines the direction of the policy rate (from the last change in the Fed's target range) with the direction of the Fed's balance sheet over the last 13 weeks, or 26 if the 13-week move is under 0.25%. Falling rates with a growing balance sheet (A) is the most supportive mix for risk assets; rising rates with a shrinking balance sheet (D) is the least.</p>
+  <p><b>Tightening and easing pressure.</b> A strong labour market, inflation above 2% or fast-growing activity gives the Fed a reason to keep rates high or raise them. Weak jobs, inflation below target or contracting activity gives it a reason to cut. The verdict at the top leans one way only when at least two more indicators point that way than the other.</p>
+  <p><b>Free substitutes.</b> The ISM PMIs, the Chicago PMI and the Conference Board confidence index are licensed, so this page uses free Federal Reserve and university series that track the same things: the Philadelphia Fed manufacturing survey, the Chicago Fed non-manufacturing survey, the Chicago Fed National Activity Index and University of Michigan sentiment. Their thresholds are rescaled to each series.</p>
+  <p><b>Inflation measures.</b> CPI and core CPI compare prices with a year earlier. Core PCE is the measure the Fed targets, and usually runs a little below CPI. PPI is shown month on month, so a single month can be noisy.</p>
+  <p><b>The checklist.</b> Five conditions that have tended to line up near market lows: high fear, a Fed that has stopped hiking, falling margin debt, a clear leading sector, and leaders beating earnings estimates. The trap checks ask whether a rebound could fail: frozen credit, inflation too high for the Fed to help, or doubts about company accounts. Margin debt (from FINRA) and the three judgement items are updated by hand each month.</p>
+  <p><b>Sources and timing.</b> All series come from FRED, the Federal Reserve Bank of St. Louis database, and refresh every weekday morning. Monthly data arrives with a lag of two to six weeks, and each figure shows the period it covers. This page is educational research, not investment advice or a signal to buy or sell anything.</p>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="top">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p></div>
+  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/strategies.html">Strategies</a></li><li><a href="/posts.html">The brief</a></li></ul></div>
+  <div><h4>Firm</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Thresholds are rules of thumb and indicators can stay at extremes for long periods. No client capital is managed.</div>
+</div></footer>
+
+<script>
+(()=>{
+const C={tighten:'var(--tight)',ease:'var(--ease)',neutral:'var(--neu)'};
+const L={tighten:'Tightening pressure',ease:'Easing pressure',neutral:'Neutral'};
+const Q={A:['Falling rates, growing balance sheet','Most supportive. Cheap money and added liquidity.'],
+ B:['High or rising rates, growing balance sheet','Mixed. Money is dear but liquidity is still being added.'],
+ C:['Falling rates, shrinking balance sheet','Mixed. Cuts help, but liquidity is being drained.'],
+ D:['High or rising rates, shrinking balance sheet','Least supportive. Dear money and draining liquidity.']};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mon=d=>{if(!d)return'';const x=new Date(d+'T00:00:00Z');return x.toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'})};
+const day=d=>{if(!d)return'';const x=new Date(d+'T00:00:00Z');return x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
+const fmt=(v,u,dec)=>v==null?'–':(u==='k'?Math.round(v).toLocaleString('en-GB')+'k':(+v).toFixed(dec)+(u||''));
+function spark(pts,c){if(!pts||pts.length<2)return'';const w=150,h=40,ys=pts.map(p=>p[1]),mn=Math.min(...ys),mx=Math.max(...ys),r=mx-mn||1;
+ const P=pts.map((p,i)=>[i/(pts.length-1)*w,h-3-(p[1]-mn)/r*(h-6)]);const last=P[P.length-1];
+ return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="var(--ink3)" stroke-width="1.5" points="${P.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}"/><circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`}
+function decOf(i){return i.dp!=null?i.dp:(String(i.value).split('.')[1]||'').length}
+function row(i){
+ if(i.missing)return `<div class="row"><div class="nm">${esc(i.name)}</div><div class="val">–<small>no data this run</small></div><div></div><div class="rule">${esc(i.rule)}</div><div></div></div>`;
+ const c=C[i.signal],d=decOf(i),isDaily=i.key==='claims';
+ return `<div class="row"><div class="nm">${esc(i.name)}<small>${isDaily?'Week to '+day(i.date):mon(i.date)} · previous ${fmt(i.prev,i.unit,d)}</small></div>
+ <div class="val">${fmt(i.value,i.unit,d)}<small>${esc(i.reading)}</small></div>
+ <div>${spark(i.spark,c)}</div>
+ <div class="rule">${esc(i.rule)}${i.note?`<em>${esc(i.note)}</em>`:''}</div>
+ <div><span class="pill" style="--c:${c}"><i></i><span>${L[i.signal]}</span></span></div></div>`}
+function chk(list){return list.map(b=>{const c=b.ok===true?'var(--line)':b.ok===false?'var(--tight)':'var(--neu)',m=b.ok===true?'✓':b.ok===false?'✕':'?';
+ return `<div class="ci"><span class="mk" style="--c:${c}" aria-label="${b.ok===true?'Yes':b.ok===false?'No':'Awaiting input'}">${m}</span><div><b>${esc(b.name)}</b><span>${esc(b.detail)}</span></div></div>`}).join('')}
+fetch('/data/fed-monitor.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
+ const q=D.quadrant,ln=D.lean,tot=ln.tighten+ln.ease+ln.neutral;
+ const head={tightening:'The data leans towards keeping policy tight',easing:'The data leans towards easier policy',balanced:'The data is balanced, with no clear push either way'}[ln.verdict];
+ const lm=q.lastMove,bsd=q.balanceSheet;
+ const cells=['B','D','A','C'].map(k=>`<div class="qc${q.id===k?' on':''}"><b>${k}</b><span>${Q[k][0]}</span><p>${Q[k][1]}</p></div>`).join('');
+ const groups=['Jobs','Inflation','Activity'];
+ const vix=D.markets.vix,hy=D.markets.hy,t10=D.markets.dgs10,t2=D.markets.dgs2;
+ const boxesYes=D.boxes.filter(b=>b.ok===true).length,trapsOk=D.traps.filter(b=>b.ok===true).length;
+ document.getElementById('app').innerHTML=`
+ <div class="fm-top">
+  <div><div class="quad"><div class="ylab">Policy rate: high or rising (top) · falling (bottom)</div>${cells}<div class="xlab"><span>Balance sheet growing</span><span>Balance sheet shrinking</span></div></div></div>
+  <div class="verdict">
+   <h2>${head}</h2>
+   <p class="lead">${ln.tighten} of ${tot} indicators point to tightening and ${ln.ease} to easing. The Fed is in quadrant ${esc(q.id||'–')}: ${q.id?Q[q.id][0].toLowerCase():'not enough data'}.</p>
+   <div class="tally" role="img" aria-label="${ln.tighten} tightening, ${ln.neutral} neutral, ${ln.ease} easing">
+    <i style="flex:${ln.tighten};background:var(--tight)"></i><i style="flex:${ln.neutral};background:var(--neu)"></i><i style="flex:${ln.ease};background:var(--ease)"></i></div>
+   <div class="tally-k"><span><i style="background:var(--tight)"></i>Tightening ${ln.tighten}</span><span><i style="background:var(--neu)"></i>Neutral ${ln.neutral}</span><span><i style="background:var(--ease)"></i>Easing ${ln.ease}</span></div>
+   <dl class="fmf">
+    <div><dt>Fed funds target (upper bound)</dt><dd>${q.fedFunds?q.fedFunds[1].toFixed(2)+'%':'–'}</dd></div>
+    <div><dt>Last rate move</dt><dd>${lm?(lm.dir==='cut'?'Cut':'Hike')+' to '+lm.to.toFixed(2)+'% on '+day(lm.date):'–'}</dd></div>
+    <div><dt>Balance sheet, last ${bsd.weeks||'–'} weeks</dt><dd>${bsd.changePct!=null?(bsd.changePct>0?'+':'')+bsd.changePct.toFixed(2)+'% ('+bsd.dir+')':'–'}</dd></div>
+    <div><dt>10-year minus 2-year Treasury</dt><dd>${t10&&t2?((t10.value-t2.value)*100).toFixed(0)+' bp ('+t10.value.toFixed(2)+'% / '+t2.value.toFixed(2)+'%)':'–'}</dd></div>
+    <div><dt>Data refreshed</dt><dd>${new Date(D.asOf).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})} UTC</dd></div>
+   </dl>
+  </div>
+ </div>
+ ${groups.map(g=>`<div class="grp"><h3>${g}</h3>${D.indicators.filter(i=>i.group===g).map(row).join('')}</div>`).join('')}
+ <div class="grp"><h3>Markets and credit</h3>
+  ${row({key:'vix',name:'VIX, expected S&P 500 volatility',date:vix&&vix.date,value:vix&&vix.value,dp:1,prev:null,unit:'',rule:'Under 20 calm · 20–30 nervous · over 30 fearful',reading:vix?(vix.value>30?'Fearful':vix.value>20?'Nervous':'Calm'):'',signal:'neutral',spark:vix&&vix.spark,missing:!vix}).replace(/previous –/,'daily close').replace(/<span class="pill"[\s\S]*?<\/span><\/span>/,'<span class="pill" style="--c:var(--neu)"><i></i><span>Sentiment, not a Fed signal</span></span>')}
+  ${row({key:'hy',name:'High-yield credit spread over Treasuries',date:hy&&hy.date,value:hy&&hy.value,dp:2,prev:null,unit:'%',rule:'Normal up to 8–10% · credit crunch 15–20%',reading:hy?(hy.value>=15?'Credit crunch':hy.value>=8?'Stressed':'Normal'):'',signal:'neutral',spark:hy&&hy.spark,missing:!hy}).replace(/previous –/,'daily close').replace(/<span class="pill"[\s\S]*?<\/span><\/span>/,'<span class="pill" style="--c:var(--neu)"><i></i><span>Stress gauge</span></span>')}
+ </div>
+ <div class="checks" style="margin-top:80px">
+  <div class="chk"><h3>Five-box timing checklist</h3><p>All five together have tended to mark a good time to buy broad risk.</p><div class="score">${boxesYes} of 5 met</div>${chk(D.boxes)}</div>
+  <div class="chk"><h3>Bull-trap checks</h3><p>Reasons a rebound could fail even if the boxes are ticked.</p><div class="score">${trapsOk} of 3 clear</div>${chk(D.traps)}</div>
+ </div>
+ <p class="fine">Source: ${esc(D.source)}. FINRA margin statistics and judgement items updated ${esc(day(D.inputsUpdated))}. Educational research only; not a recommendation to buy or sell.</p>`;
+}).catch(()=>{document.getElementById('loading').textContent='The data file could not be loaded. Please try again later.'});
+})();
+</script>
+</body>
+</html>
