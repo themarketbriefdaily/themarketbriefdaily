@@ -110,7 +110,7 @@ def monthly(s):
 
 
 def nice(d):
-    return dt.date.fromisoformat(d).strftime("%-d %b %Y") if d else ""
+    return (lambda x: f"{x.day} {x:%b %Y}")(dt.date.fromisoformat(d)) if d else ""
 
 
 def band(v, lo, hi, below, mid, above):
@@ -268,7 +268,7 @@ def main():
         print("Too many series failed; keeping the previous file.", missing)
         sys.exit(1)
     OUT.write_text(json.dumps(out, indent=1))
-    print(f"Wrote {OUT} — quadrant {quad}, Fed lean {lean} ({t} tighten / {e} ease)")
+    print(f"Wrote {OUT} - quadrant {quad}, Fed lean {lean} ({t} tighten / {e} ease)")
 
 
 if __name__ == "__main__":
