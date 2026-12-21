@@ -34,7 +34,20 @@ def get(url):
         return r.read().decode("utf-8", "replace")
 
 
+CSV_DIR = os.environ.get("FRED_CSV_DIR", "").strip()
+
+
 def fetch(sid):
+    if CSV_DIR:  # offline build from CSVs saved earlier (e.g. downloaded in a browser)
+        f = Path(CSV_DIR) / f"{sid}.csv"
+        if f.exists():
+            out = []
+            for row in list(csv.reader(io.StringIO(f.read_text())))[1:]:
+                try:
+                    out.append((row[0], float(row[1])))
+                except (ValueError, IndexError):
+                    pass
+            return out
     for attempt in range(2 if not KEY else 4):
         try:
             if KEY:
