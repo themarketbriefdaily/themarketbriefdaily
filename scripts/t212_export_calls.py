@@ -12,8 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "track-record-calls.json"
 HOME = Path(os.path.expanduser("~"))
-KEY_FILES = [HOME / "OneDrive" / "Desktop" / "Trading212" / ".quant_env", HOME / "Desktop" / "Trading212" / ".quant_env",
-             HOME / "Downloads" / "money-hub-broke" / "broke" / ".env.local"]
+# Money Hub's key is the Stocks ISA key: the ISA holds the research calls. The .quant_env key belongs to the
+# separate v5c strategy account and is only a fallback.
+KEY_FILES = [HOME / "Downloads" / "money-hub-broke" / "broke" / ".env.local",
+             HOME / "OneDrive" / "Desktop" / "Trading212" / ".quant_env", HOME / "Desktop" / "Trading212" / ".quant_env"]
 SUFFIX = {"l": ".L", "d": ".DE", "p": ".PA", "a": ".AS", "m": ".MI", "e": ".MC"}
 
 
@@ -28,8 +30,8 @@ def read_key():
                 continue
             k, v = line.split("=", 1)
             vals[k.strip()] = v.strip().strip("'\"")
-        key = vals.get("T212_API_KEY") or vals.get("TRADING212_API_KEY")
-        sec = vals.get("T212_API_SECRET") or vals.get("TRADING212_API_SECRET")
+        key = vals.get("TRADING212_API_KEY") or vals.get("T212_API_KEY")
+        sec = vals.get("TRADING212_API_SECRET") or vals.get("T212_API_SECRET")
         env = vals.get("TRADING212_ENV", "live")
         if key and sec and not key.lower().startswith("your_"):
             return key, sec, env, f.name
@@ -76,6 +78,7 @@ def yahoo_symbol(t212):
 
 def main():
     key, sec, env, src = read_key()
+    acct = "isa" if src == ".env.local" else "strategy"
     auth = "Basic " + base64.b64encode(f"{key}:{sec}".encode()).decode()
     print(f"Using the Trading 212 key in {src} ({env} account). Read-only requests only.")
     positions = get("/equity/positions", auth, env)
@@ -123,12 +126,12 @@ def main():
              "name": prev.get("name") or name, "currency": prev.get("currency") or cur,
              "entryDate": prev.get("entryDate") if prev.get("lockDate") else date,
              "entryPrice": round(float(avg), 4) if avg is not None else prev.get("entryPrice"),
-             "thesis": prev.get("thesis", ""), "show": prev.get("show", True), "status": "open"}
+             "thesis": prev.get("thesis", ""), "show": prev.get("show", True), "status": "open", "account": acct}
         if prev.get("lockDate"):
             c["lockDate"] = True
         calls.append(c)
     for tk, prev in old.items():  # positions you have since sold stay on the record as closed
-        if tk not in {c["t212"] for c in calls}:
+        if tk not in {c["t212"] for c in calls} and prev.get("account", acct) == acct:
             prev["status"] = "closed"; calls.append(prev)
     calls.sort(key=lambda c: (c.get("entryDate") or "9999"), reverse=True)
     OUT.write_text(json.dumps({"updated": dt.date.today().isoformat(), "calls": calls}, indent=1), encoding="utf-8")

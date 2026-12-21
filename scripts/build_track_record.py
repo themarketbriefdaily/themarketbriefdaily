@@ -29,6 +29,14 @@ def main():
         last_d, last = h["dates"][-1], h["closes"][h["dates"][-1]]
         exit_d, exit_px = (c.get("exitDate"), c.get("exitPrice")) if c.get("status") == "closed" and c.get("exitPrice") else (last_d, last)
         entry, ed = c.get("entryPrice"), c.get("entryDate")
+        if entry and last:  # pence vs pounds: Yahoo and Trading 212 sometimes quote the same London line in different units
+            r = last / entry
+            if r > 30:
+                last, exit_px = last / 100, exit_px / 100
+                h = {"dates": h["dates"], "closes": {d: v / 100 for d, v in h["closes"].items()}}
+            elif r < 1 / 30:
+                last, exit_px = last * 100, exit_px * 100
+                h = {"dates": h["dates"], "closes": {d: v * 100 for d, v in h["closes"].items()}}
         ret = (exit_px / entry - 1) if entry else None
         spy_ret = None
         if ed:
