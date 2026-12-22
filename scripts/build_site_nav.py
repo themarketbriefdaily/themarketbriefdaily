@@ -32,7 +32,7 @@ FOOT = [
 ]
 SEQ = [("quant/v5c.html", "v5c regime allocation"), ("quant/gotobi.html", "Gotobi USD/JPY"),
        ("project-regimes.html", "When do Treasuries stop hedging equities?"), ("project-harbour.html", "Project Harbour"),
-       ("project-unilever.html", "Unilever enterprise valuation"), ("project-shell.html", "Shell through the commodity cycle")]
+       ("project-unilever.html", "Unilever: what the share price needs"), ("project-shell.html", "Shell: the oil price in the share price")]
 
 
 def section(f):

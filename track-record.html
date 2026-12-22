@@ -25,7 +25,7 @@
  <div class="kpis" id="sum" style="border-top:2px solid var(--ink);margin-top:0;grid-template-columns:repeat(3,1fr)"></div>
  <div class="rg" style="padding-top:56px"><h2>Calls</h2><p>Single shares and sector funds bought on a view. Only these count in the figures above.</p><div class="tr-wrap"><table class="tr" id="calls"></table></div></div>
  <div class="rg"><h2>Core index holdings</h2><p>Broad index funds held for the long run. They are listed for completeness and are not counted as calls.</p><div class="tr-wrap"><table class="tr" id="core"></table></div></div>
- <p class="fine" id="note">Average entry prices come from brokerage records, and dates show when the current holding began. Position sizes are not shown. Latest prices are daily closes from Yahoo Finance in each holding's own currency. The S&amp;P 500 column puts the same money into the index on the same buy dates, using SPY for dollar shares and VUAG for sterling ones. Returns exclude fees and currency moves. A handful of positions over a few months says little about skill. This is a record of past decisions, not a recommendation to buy or sell.</p>
+ <p class="fine" id="note">Average entry prices come from brokerage records, and dates show when the current holding began. Position sizes are not shown. Latest prices are daily closes from Yahoo Finance in each holding's own currency. The S&amp;P 500 column puts the same money into the index on the same buy dates, using SPY for dollar shares and VUAG for sterling ones. Entries are the prices actually paid during the day, while the index uses daily closes, so gaps of a few tenths of a percent mean nothing. Returns exclude fees and currency moves. A handful of positions over a few months says little about skill. This is a record of past decisions, not a recommendation to buy or sell.</p>
 </div></section>
 <style>
 .tr-wrap{overflow-x:auto;margin-top:0}
@@ -48,9 +48,10 @@ const px=(v,c)=>v==null?'–':(c==='USD'?'$':c==='GBP'?'£':c==='EUR'?'€':'')+
 function spark(p,up){if(!p||p.length<2)return'';const ys=p.map(x=>x[1]),mn=Math.min(...ys),mx=Math.max(...ys),r=mx-mn||1;
  return `<svg viewBox="0 0 140 36" aria-hidden="true"><polyline fill="none" stroke="${up?'var(--line)':'#B5452F'}" stroke-width="1.5" points="${p.map((x,i)=>(i/(p.length-1)*138+1).toFixed(1)+','+(33-(x[1]-mn)/r*30).toFixed(1)).join(' ')}"/></svg>`}
 const head='<thead><tr><th>Holding</th><th>Held since</th><th class="n">Average price</th><th class="n">Latest</th><th class="n">Return</th><th class="n">S&amp;P 500, same dates</th><th class="n">Difference</th><th class="sp">Price since</th></tr></thead>';
+const TRACKS=new Set(['SPXL','VUSA','VUAG','CSP1']);
 const row=r=>`<tr><td><b>${esc(r.ticker)}${r.status==='closed'?'<span class="closed">Closed</span>':''}</b><small>${esc(r.name)}</small>${r.thesis?`<small style="display:block;margin-top:4px;color:var(--ink2)">${esc(r.thesis)}</small>`:''}</td>
   <td>${day(r.entryDate)}${r.buys>1?`<small style="display:block">${r.buys} buy dates</small>`:''}</td><td class="n">${px(r.entryPrice,r.currency)}</td><td class="n">${px(r.price,r.currency)}<small style="display:block">${day(r.priceDate)}</small></td>
-  <td class="n ${cls(r.ret)}">${pc(r.ret)}</td><td class="n">${pc(r.spyRet)}</td><td class="n ${cls(r.excess)}">${pc(r.excess)}</td><td class="sp">${spark(r.spark,(r.ret||0)>=0)}</td></tr>`;
+  <td class="n ${cls(r.ret)}">${pc(r.ret)}</td>${TRACKS.has(r.ticker)?'<td class="n" colspan="2" style="color:var(--ink3)">Tracks the S&amp;P 500</td>':`<td class="n">${pc(r.spyRet)}</td><td class="n ${cls(r.excess)}">${pc(r.excess)}</td>`}<td class="sp">${spark(r.spark,(r.ret||0)>=0)}</td></tr>`;
 fetch('/data/track-record.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
  const calls=D.rows.filter(r=>r.kind!=='core'),core=D.rows.filter(r=>r.kind==='core'),cmp=calls.filter(r=>r.excess!=null);
  document.getElementById('sum').innerHTML=[['Calls',calls.length,'open and closed'],['In profit',`${calls.filter(r=>r.ret>0).length} of ${calls.length}`,'on average entry price'],['Ahead of the S&amp;P 500',cmp.length?`${cmp.filter(r=>r.excess>0).length} of ${cmp.length}`:'–','over the same dates']]
