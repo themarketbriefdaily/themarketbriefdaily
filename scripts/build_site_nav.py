@@ -14,6 +14,7 @@ NAV = [
         ("/methodology.html", "How we test", "What each result has to pass")]),
     ("Live data", "/fed-monitor.html", [
         ("/fed-monitor.html", "Fed monitor", "Which way US data pushes the Fed"),
+        ("/quant/factsheet.html", "v5c factsheet", "Monthly returns, updated each weekday"),
         ("/track-record.html", "Track record", "Dated positions against the S&P 500")]),
     ("Learn", "/education.html", [
         ("/education.html#modules", "Courses", "Six master's-level modules"),
@@ -26,7 +27,7 @@ NAV = [
 ]
 FOOT = [
     ("Research", [("/research.html", "All research"), ("/research.html#strategies", "Strategies"), ("/research.html#company", "Company research"), ("/posts.html", "The brief"), ("/methodology.html", "How we test")]),
-    ("Live data", [("/fed-monitor.html", "Fed monitor"), ("/track-record.html", "Track record")]),
+    ("Live data", [("/fed-monitor.html", "Fed monitor"), ("/quant/factsheet.html", "v5c factsheet"), ("/track-record.html", "Track record")]),
     ("Learn", [("/education.html", "Courses and primers"), ("/tools/dcf.html", "DCF calculator"), ("/tools/bond-yield.html", "Bond yield calculator"), ("/glossary.html", "Glossary")]),
     ("About", [("/about.html", "Karlo Weeks"), ("/contact.html", "Contact"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
@@ -37,7 +38,7 @@ SEQ = [("quant/v5c.html", "v5c regime allocation"), ("quant/gotobi.html", "Gotob
 
 def section(f):
     if f.startswith(("courses/", "tools/", "education", "glossary")): return "Learn"
-    if f in ("fed-monitor.html", "track-record.html"): return "Live data"
+    if f in ("fed-monitor.html", "track-record.html", "quant/factsheet.html"): return "Live data"
     if f in ("about.html", "contact.html", "disclaimer.html"): return "About"
     if f.startswith(("quant/", "project-", "posts")) or f in ("research.html", "methodology.html"): return "Research"
     return None

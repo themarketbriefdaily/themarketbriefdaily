@@ -29,8 +29,9 @@ function line(box,o){legend(box,o.series);let svg=box.querySelector('svg');if(!s
   niceTicks(y0,y1,4).forEach(v=>{svg.appendChild(el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:Math.abs(v)<1e-9?'#9AA8A3':'#E6EAE8'}));svg.appendChild(txt(L-8,Y(v)+4,o.fmt(v),{'text-anchor':'end'}))});
   xs.forEach((v,i)=>{if(!o.every||i%o.every==0)svg.appendChild(txt(X(v),H-(o.xlabel?24:8),o.xfmt(v),{'text-anchor':'middle'}))});if(o.xlabel)svg.appendChild(txt(L+(W-L-R)/2,H-4,o.xlabel,{'text-anchor':'middle'}));
   (o.ref||[]).forEach(r=>{svg.appendChild(el('line',{x1:X(r.x),x2:X(r.x),y1:T,y2:H-B,stroke:'#0E2A23','stroke-dasharray':'4 4','stroke-opacity':.5}));svg.appendChild(txt(X(r.x)+6,T+10,r.label,{style:'fill:#0E2A23'}))});
-  o.series.forEach(s=>{const pts=xs.map((x,i)=>[x,s.values[i]]).filter(p=>p[1]!=null);svg.appendChild(el('path',{d:pts.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(''),fill:'none',stroke:s.color,'stroke-width':2.25}));
-   pts.forEach(p=>svg.appendChild(el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4,fill:s.color,stroke:'#fff','stroke-width':2})));const lp=pts[pts.length-1];svg.appendChild(txt(X(lp[0])+10,Y(lp[1])+4,s.name,{style:'font-weight:600;fill:#0E2A23'}))});
+  const ends=[];o.series.forEach(s=>{const pts=xs.map((x,i)=>[x,s.values[i]]).filter(p=>p[1]!=null);svg.appendChild(el('path',{d:pts.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(''),fill:'none',stroke:s.color,'stroke-width':2.25}));
+   if(o.dots!==false)pts.forEach(p=>svg.appendChild(el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4,fill:s.color,stroke:'#fff','stroke-width':2})));const lp=pts[pts.length-1];ends.push([X(lp[0])+10,Y(lp[1])+4,s.name])});
+  ends.sort((a,b)=>a[1]-b[1]).forEach((e,i)=>{if(i&&e[1]-ends[i-1][1]<15&&Math.abs(e[0]-ends[i-1][0])<60)e[1]=ends[i-1][1]+15;svg.appendChild(txt(e[0],e[1],e[2],{style:'font-weight:600;fill:#0E2A23'}))});
   xs.forEach((x,i)=>{const w=(W-L-R)/(xs.length-1||1),hit=el('rect',{x:X(x)-w/2,y:0,width:w,height:H,fill:'transparent'});hit.addEventListener('pointerenter',()=>{fill(t,o.xfmt(x)+(o.xunit||''),o.series.filter(s=>s.values[i]!=null).map(s=>[s.name,s.color,o.fmt(s.values[i])]));t.style.opacity=1;place(t,X(x),W)});hit.addEventListener('pointerleave',()=>t.style.opacity=0);svg.appendChild(hit)})};
  draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)})}
 

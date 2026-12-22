@@ -22,6 +22,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import numpy as np
@@ -41,6 +42,10 @@ SYMBOLS = [
     ("DBMF", "DBMF", True), ("GLD", "GLD", True), ("TLT", "TLT", True),
     ("HYG", "HYG", True), ("GBPUSD=X", "GBPUSD", False), ("GSG", "GSG", True),
 ]
+
+
+LONDON = ZoneInfo("Europe/London")
+COST_BPS = 11.6   # estimated spread cost per unit of turnover, about 0.57% a year for v5c
 
 
 def http_get(url, timeout=30, retries=4):
@@ -84,7 +89,8 @@ def yahoo_daily(symbol, use_adj):
         for t, c in zip(ts, vals):
             if c is None:
                 continue
-            idx.append(pd.Timestamp(datetime.fromtimestamp(t, tz=timezone.utc).date()))
+            # Yahoo stamps currency bars at midnight London time, which is the previous day in UTC during summer
+            idx.append(pd.Timestamp(datetime.fromtimestamp(t, tz=LONDON if symbol.endswith("=X") else timezone.utc).date()))
             data.append(float(c))
         s = pd.Series(data, index=pd.DatetimeIndex(idx), name=symbol)
         s = s[~s.index.duplicated(keep="last")].sort_index()
@@ -213,9 +219,14 @@ def main():
     S.load(px)
 
     # ---- model lines ----
-    r5, _, reg5, ag5, _ = S.run_line("v5")
-    r5b, _, _, _, _ = S.run_line("v5b")
-    r5c, W5c, reg, ag, credit = S.run_line("v5c")
+    # Published series trade one day after the signal and pay estimated costs. S.run_line() alone does neither.
+    def net(line):
+        _, W, rg, ag_, cr = S.run_line(line)
+        W = W.shift(1).fillna(0.0)
+        return S.backtest(W, ag_, fee_bps=COST_BPS), W, rg, ag_, cr
+    r5, _, reg5, ag5, _ = net("v5")
+    r5b, _, _, _, _ = net("v5b")
+    r5c, W5c, reg, ag, credit = net("v5c")
     spy = S.spy_buyhold()
     # align everything to v5c index
     idx = r5c.index

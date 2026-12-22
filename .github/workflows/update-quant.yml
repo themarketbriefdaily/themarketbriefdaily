@@ -37,12 +37,16 @@ jobs:
       - name: Compute quant dashboard data
         run: python scripts/quant_compute.py
 
+      - name: Rebuild the v5c factsheet
+        run: python scripts/build_factsheet.py
+
       - name: Commit updated quant data
         run: |
           git config user.name  "tmbd-data-bot"
           git config user.email "actions@github.com"
           git add data/quant/signal.json data/quant/backtest.json data/quant/risk.json \
-                  data/quant/returns.csv data/quant/meta.json data/quant/tracker_prices.json
+                  data/quant/returns.csv data/quant/meta.json data/quant/tracker_prices.json \
+                  quant/factsheet.html index.html
           if git diff --cached --quiet; then
             echo "No quant data changes."
           else
