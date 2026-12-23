@@ -38,7 +38,7 @@ jobs:
         run: python scripts/quant_compute.py
 
       - name: Rebuild the v5c factsheet
-        run: python scripts/build_factsheet.py
+        run: python scripts/build_factsheet.py && python scripts/build_covers.py
 
       - name: Commit updated quant data
         run: |
@@ -46,7 +46,7 @@ jobs:
           git config user.email "actions@github.com"
           git add data/quant/signal.json data/quant/backtest.json data/quant/risk.json \
                   data/quant/returns.csv data/quant/meta.json data/quant/tracker_prices.json \
-                  quant/factsheet.html index.html
+                  quant/factsheet.html index.html assets/covers
           if git diff --cached --quiet; then
             echo "No quant data changes."
           else

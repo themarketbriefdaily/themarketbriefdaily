@@ -83,6 +83,14 @@ def build():
         ys = [m for m in ms if m[:4] == str(y)]; c = "".join((f'<td style="{shade(mA[f"{y}-{i:02d}"])}">{pc(mA[f"{y}-{i:02d}"])[:-1]}</td>' if f"{y}-{i:02d}" in mA else "<td></td>") for i in range(1, 13))
         va, vb = tot([mA[m] for m in ys]), tot([mB[m] for m in ys]); h.append(f'<tr><th scope="row">{y}</th>{c}<td class="yr">{pc(va)[:-1]}</td><td class="yb">{pc(vb)[:-1]}</td></tr>')
     F["monthly"] = "".join(h)
+    # home page: one square per month, years across, January at the top
+    yrs = list(range(2008, int(D[-1][:4]) + 1)); cells = []
+    for m in ms:
+        yy, mm = int(m[:4]) - 2008, int(m[5:]) - 1; v = mA[m]; al = .16 + min(abs(v) / .12, 1) * .84
+        cells.append(f'<rect x="{yy * 30}" y="{mm * 30}" width="27" height="27" fill="{"#6FCF9F" if v >= 0 else "#E0AE5A"}" fill-opacity="{al:.2f}" data-m="{MON[mm]} {yy + 2008}" data-v="{pc(v)}" data-s="{pc(mB[m])}"/>')
+    yl = "".join(f'<text x="{(y - 2008) * 30 + 13.5}" y="378" text-anchor="middle">{y}</text>' for y in yrs if y % 3 == 2)
+    F["mosaic"] = f'<svg viewBox="0 0 {len(yrs) * 30 - 3} 384" role="img" aria-label="Monthly returns of v5c since 2008, one square per month">{"".join(cells)}{yl}</svg>'
+    F["mread"] = f"{len(ms)} months of v5c, one square each. Green gained, amber lost, brighter is larger."
     # rolling 12-month excess and beta
     rd, rx, ry = [], [], []
     for i in range(11, len(ms)):

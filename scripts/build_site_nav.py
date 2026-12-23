@@ -5,12 +5,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "4"
+V = "5"
 NAV = [
     ("Research", "/research.html", [
         ("/research.html#strategies", "Strategies", "v5c, Gotobi and the equity-bond study"),
         ("/research.html#company", "Company research", "Harbour buyout, Unilever, Shell"),
-        ("/posts.html", "The brief", "Notes on macro and markets"),
+        ("/posts.html", "The brief", "Notes on macro, markets and testing"),
         ("/methodology.html", "How we test", "What each result has to pass")]),
     ("Live data", "/fed-monitor.html", [
         ("/fed-monitor.html", "Fed monitor", "Which way US data pushes the Fed"),
