@@ -32,7 +32,7 @@ document.querySelectorAll('.scroll').forEach(s=>{if(s.scrollWidth>s.clientWidth+
 /* quick search */
 const sl=$('.menu .sr');if(!sl||location.pathname.startsWith('/search'))return;
 let dlg,inp,res,msg,cur=-1;
-const ready=()=>new Promise((ok,no)=>{if(window.MBDSearch)return ok();const s=mk('script');s.src='/assets/search.js?v=6';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>MBDSearch.load());
+const ready=()=>new Promise((ok,no)=>{if(window.MBDSearch)return ok();const s=mk('script');s.src='/assets/search.js?v=7';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>MBDSearch.load());
 const pick=i=>{const a=[...res.children];cur=a.length?(i+a.length)%a.length:-1;a.forEach((x,k)=>x.classList.toggle('on',k===cur));if(cur>=0)a[cur].scrollIntoView({block:'nearest'})};
 const draw=()=>{if(!window.MBDSearch)return;const q=inp.value,h=MBDSearch.find(q,8);cur=-1;
  res.innerHTML=h.map(p=>`<a href="${p.u}"><b>${MBDSearch.mark(p.t,q)}</b><span>${MBDSearch.esc(p.s)}</span><p>${MBDSearch.mark(p.d,q)}</p></a>`).join('');

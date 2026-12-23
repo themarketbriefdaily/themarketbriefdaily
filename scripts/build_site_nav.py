@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "6"
+V = "7"
 NAV = [
     ("Research", "/research.html", [
         ("/research.html#strategies", "Strategies", "v5c, Gotobi and the equity-bond study"),
@@ -18,6 +18,7 @@ NAV = [
         ("/quant/factsheet.html", "v5c factsheet", "Monthly returns, updated each weekday"),
         ("/track-record.html", "Track record", "Dated positions against the S&P 500")]),
     ("Learn", "/education.html", [
+        ("/start.html", "Start investing", "The basics in plain English"),
         ("/education.html#modules", "Courses", "Six master's-level modules"),
         ("/education.html#foundations", "Primers", "Markets, asset classes, investing"),
         ("/education.html#tools", "Calculators", "DCF and bond yield"),
@@ -29,7 +30,7 @@ NAV = [
 FOOT = [
     ("Research", [("/research.html", "All research"), ("/research.html#strategies", "Strategies"), ("/research.html#company", "Company research"), ("/posts.html", "The brief"), ("/methodology.html", "How we test")]),
     ("Live data", [("/fed-monitor.html", "Fed monitor"), ("/quant/factsheet.html", "v5c factsheet"), ("/track-record.html", "Track record")]),
-    ("Learn", [("/education.html", "Courses and primers"), ("/tools/dcf.html", "DCF calculator"), ("/tools/bond-yield.html", "Bond yield calculator"), ("/glossary.html", "Glossary")]),
+    ("Learn", [("/start.html", "Start investing"), ("/education.html", "Courses and primers"), ("/tools/dcf.html", "DCF calculator"), ("/tools/bond-yield.html", "Bond yield calculator"), ("/glossary.html", "Glossary")]),
     ("About", [("/about.html", "Karlo Weeks"), ("/contact.html", "Contact"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
 SEQ = [("quant/v5c.html", "v5c regime allocation"), ("quant/gotobi.html", "Gotobi USD/JPY"),
@@ -38,7 +39,7 @@ SEQ = [("quant/v5c.html", "v5c regime allocation"), ("quant/gotobi.html", "Gotob
 
 
 def section(f):
-    if f.startswith(("courses/", "tools/", "education", "glossary")): return "Learn"
+    if f.startswith(("courses/", "tools/", "education", "glossary", "start")): return "Learn"
     if f in ("fed-monitor.html", "track-record.html", "quant/factsheet.html"): return "Live data"
     if f in ("about.html", "contact.html", "disclaimer.html"): return "About"
     if f.startswith(("quant/", "project-", "posts")) or f in ("research.html", "methodology.html"): return "Research"
