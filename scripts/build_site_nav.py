@@ -13,7 +13,7 @@ FOOT = [
     ("Useful", [("/methodology.html", "How I test ideas"), ("/fed-monitor.html", "Fed monitor"), ("/glossary.html", "Glossary"), ("/tools/dcf.html", "DCF calculator")]),
     ("Contact", [("mailto:karlo.weeks@gmail.com", "Email"), ("https://www.linkedin.com/in/karloweeks/", "LinkedIn"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
-SEQ = [("project-transmedics.html", "TransMedics"), ("project-nvidia.html", "Nvidia"), ("project-shell.html", "Shell"), ("project-unilever.html", "Unilever"), ("project-harbour.html", "Project Harbour"),
+SEQ = [("project-transmedics.html", "TransMedics"), ("project-nvidia.html", "Nvidia"), ("project-staples.html", "Consumer staples"), ("project-shell.html", "Shell"), ("project-unilever.html", "Unilever"), ("project-harbour.html", "Project Harbour"),
        ("project-regimes.html", "Equity-bond correlation"), ("quant/v5c.html", "v5c strategy"), ("quant/gotobi.html", "Gotobi strategy")]
 
 
