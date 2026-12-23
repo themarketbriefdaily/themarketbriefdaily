@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/mbd.css?v=5">
+<link rel="stylesheet" href="/assets/mbd.css?v=6">
 <link rel="icon" href="/assets/favicon.svg">
-<meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Model portfolios | The Market Brief Daily"><meta property="og:description" content="Eight model portfolios, from a passive tracker to thematic rotation, each shown against its closest passive benchmark with risk statistics and holdings. Simulated, no client capital."><meta property="og:url" content="https://themarketbriefdaily.com/model-portfolios.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=5" defer></script></head>
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Model portfolios | The Market Brief Daily"><meta property="og:description" content="Eight model portfolios, from a passive tracker to thematic rotation, each shown against its closest passive benchmark with risk statistics and holdings. Simulated, no client capital."><meta property="og:url" content="https://themarketbriefdaily.com/model-portfolios.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=6" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
@@ -25,15 +25,15 @@
  <p class="fine" id="n" aria-live="polite"></p><div class="idx" id="r"></div>
 </div></section>
 <style>.sf input{width:100%;height:62px;border:1px solid var(--ink);padding:0 20px;font:400 20px var(--sans);color:var(--ink);background:#fff}#r a{grid-template-columns:200px 1fr}@media(max-width:1060px){#r a{grid-template-columns:1fr}}</style>
-<script>
-(()=>{const q=document.getElementById('q'),r=document.getElementById('r'),n=document.getElementById('n');let D=[];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function go(){const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);history.replaceState(null,'',w.length?'?q='+encodeURIComponent(q.value.trim()):location.pathname);
- if(!w.length){r.innerHTML='';n.textContent='Search research, lessons, primers and the glossary.';return}
- const hit=D.map(p=>{let s=0;for(const x of w){const a=p.t.toLowerCase().includes(x)?6:0,b=p.d.toLowerCase().includes(x)?3:0,c=p.h.toLowerCase().includes(x)?2:0;if(!(a+b+c))return null;s+=a+b+c}if(p.t.toLowerCase()===w.join(' '))s+=20;return{p,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,30);
- n.textContent=hit.length?hit.length+(hit.length===1?' result':' results'):'Nothing found. Try a shorter or more general word.';
- r.innerHTML=hit.map(({p})=>`<a href="${p.u}"><span class="ty">${esc(p.s)}</span><div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`).join('')}
-fetch('/data/search-index.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams(location.search).get('q')||'';go()}).catch(()=>{n.textContent='Search could not load. Use the menu to browse instead.'});
+<script src="/assets/search.js?v=6"></script><script>
+(()=>{const q=document.getElementById('q'),r=document.getElementById('r'),n=document.getElementById('n');let F='All';
+function go(){const v=q.value;history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname);
+ if(!v.trim()){r.innerHTML='';n.textContent='Search research, lessons, primers and the glossary.';return}
+ const all=MBDSearch.find(v,200),ks=['All',...new Set(all.map(p=>p.s))];if(!ks.includes(F))F='All';const hit=all.filter(p=>F==='All'||p.s===F).slice(0,40);
+ n.textContent=all.length?all.length+(all.length===1?' result':' results'):'Nothing found. Try a shorter or more general word.';
+ r.innerHTML=(all.length>1?'<div class="filters">'+ks.map(k=>`<button type="button" aria-pressed="${k===F}" data-k="${k}">${k}<span class="n">${k==='All'?all.length:all.filter(p=>p.s===k).length}</span></button>`).join('')+'</div>':'')+hit.map(p=>`<a href="${p.u}"><span class="ty">${MBDSearch.esc(p.s)}</span><div><h3>${MBDSearch.mark(p.t,v)}</h3><p>${MBDSearch.mark(p.d,v)}</p></div></a>`).join('')}
+r.addEventListener('click',e=>{const b=e.target.closest('button');if(b){F=b.dataset.k;go();const x=r.querySelector(`[data-k="${F}"]`);if(x)x.focus()}});
+MBDSearch.load().then(()=>{q.value=new URLSearchParams(location.search).get('q')||q.value;go()}).catch(()=>{n.textContent='Search could not load. Use the menu to browse instead.'});
 q.addEventListener('input',go)})();
 </script>
 </main>

@@ -7,9 +7,9 @@
 <meta name="description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/mbd.css?v=5">
+<link rel="stylesheet" href="/assets/mbd.css?v=6">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="canonical" href="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Bond yield calculator | The Market Brief Daily"><meta property="og:description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity."><meta property="og:url" content="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=5" defer></script></head>
+<link rel="canonical" href="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Bond yield calculator | The Market Brief Daily"><meta property="og:description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity."><meta property="og:url" content="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=6" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
@@ -39,6 +39,9 @@
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl thead th{border-bottom:2px solid var(--ink)}
 .tbl td.cur{outline:2px solid var(--brass);outline-offset:-2px;font-weight:600}
 .chart{margin:8px 0 24px}.cap{font-size:13px;color:var(--ink2);margin:0 0 8px}
+/* ui6 */.kp{grid-template-columns:1fr 1fr;gap:0;background:none;border:0;border-top:2px solid var(--ink)}.kp div{border-bottom:1px solid var(--hair);padding:14px 16px 14px 0}.kp div:nth-child(even):not(.main){padding-left:18px;border-left:1px solid var(--hair)}.kp b{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kp .main{grid-column:1/-1;padding:18px 20px;background:var(--green)}.kp .main b{font-size:40px;line-height:1.15}.kp .main~div:nth-child(even){padding-left:0;border-left:0}.kp .main~div:nth-child(odd){padding-left:18px;border-left:1px solid var(--hair)}
+@media(min-width:861px){.cf{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:end}.cg>div{position:sticky;top:84px}}
+@media(max-width:860px){.cf{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:end}.cg{gap:20px}.cg>div{display:contents}.cg>div .kp{order:-1;margin:0}.cg>div .err:empty{display:none}.kp .main b{font-size:32px}}
 </style><div class="blk" id="calc"><h2>Calculator</h2><p class="lead">Enter a bond's price and terms to get its yield to maturity, duration and convexity, and see how its price responds to yields.</p>
 <div class="cg"><form class="cf" id="f" onsubmit="return false" aria-label="Bond inputs">
 <label><span>Face value</span><input id="fv" type="number" step="any" value="100"></label>

@@ -1,11 +1,12 @@
 """One definition of the site's menu, footer, 'next in research' links, sitemap and search index.
 Edit NAV / FOOT / SEQ below, run `python scripts/build_site_nav.py`, and every page is updated."""
 import html, json, re, subprocess
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "5"
+V = "6"
 NAV = [
     ("Research", "/research.html", [
         ("/research.html#strategies", "Strategies", "v5c, Gotobi and the equity-bond study"),
@@ -70,6 +71,15 @@ def is_redirect(s): return "location.replace" in s and len(s) < 1500 or 'http-eq
 def text(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
+STOP = set("the and for that with this from are was were not but its has have had than then they their which when what who how into over under more most less one two three can could would should will may each any all also only same other such these those there here about after before between because being been your you our per out off very just does did".split())
+
+
+def words(body):
+    """Words used at least twice on the page, so search finds a page by its text and not only its headings."""
+    c = Counter(w for w in re.findall(r"[a-z][a-z0-9&'-]{2,}|v5c|r2", text(re.sub(r"<(script|style|svg).*?</\1>", " ", body, flags=re.S)).lower()) if w not in STOP)
+    return " ".join(w for w, n in c.most_common(260) if n > 1)
+
+
 def main():
     files = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if not p.relative_to(ROOT).as_posix().startswith(SKIP))
     index, locs, n = [], [], 0
@@ -97,7 +107,7 @@ def main():
         d = re.search(r'<meta name="description" content="([^"]*)"', s)
         body = s[s.find("<main"):s.find("</main>")]
         heads = [text(h) for h in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", body, re.S)][:40]
-        index.append({"u": "/" + ("" if f == "index.html" else f), "t": title, "d": html.unescape(d.group(1)) if d else "", "s": section(f) or "Home", "h": " | ".join(heads)[:1500]})
+        index.append({"u": "/" + ("" if f == "index.html" else f), "t": title, "d": html.unescape(d.group(1)) if d else "", "s": section(f) or "Home", "h": " | ".join(heads)[:1500], "b": words(body)})
     g = (ROOT / "glossary.html").read_text(encoding="utf-8")
     for i, t, d in re.findall(r'<details class="gt" id="([^"]+)".*?<span class="tn">(.*?)</span>.*?<span class="sd">(.*?)</span>', g, re.S):
         index.append({"u": f"/glossary.html#{i}", "t": text(t), "d": text(d), "s": "Glossary", "h": ""})
