@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "9"
+V = "10"
 NAV = [("Portfolio", "/portfolio.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("About", "/about.html")]
 FOOT = [
     ("Explore", [("/portfolio.html", "Portfolio"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/about.html", "About Karlo")]),
@@ -14,7 +14,7 @@ FOOT = [
     ("Contact", [("mailto:karlo.weeks@gmail.com", "Email"), ("https://www.linkedin.com/in/karloweeks/", "LinkedIn"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
 SEQ = [("project-transmedics.html", "TransMedics"), ("project-shell.html", "Shell"), ("project-unilever.html", "Unilever"), ("project-harbour.html", "Project Harbour"),
-       ("project-regimes.html", "When bonds stop protecting you"), ("quant/v5c.html", "v5c strategy"), ("quant/gotobi.html", "Gotobi strategy")]
+       ("project-regimes.html", "Equity-bond correlation"), ("quant/v5c.html", "v5c strategy"), ("quant/gotobi.html", "Gotobi strategy")]
 
 
 def section(f):
@@ -36,7 +36,7 @@ def header(f):
 def footer():
     cols = "".join(f'\n  <div><h4>{t}</h4><ul>' + "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in ls) + "</ul></div>" for t, ls in FOOT)
     return ('<footer><div class="wrap">\n <div class="top four">\n  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>'
-            '<p>Investing research, tested in the open by Karlo Weeks.</p></div>' + cols +
+            '<p>Investment research by Karlo Weeks.</p></div>' + cols +
             '\n </div>\n <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. '
             'Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>\n</div></footer>')
 
