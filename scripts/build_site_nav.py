@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "14"
+V = "15"
 NAV = [("Portfolio", "/portfolio.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("About", "/about.html")]
 FOOT = [
     ("Explore", [("/portfolio.html", "Portfolio"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/about.html", "About Karlo")]),
