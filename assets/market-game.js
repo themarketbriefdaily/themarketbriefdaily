@@ -14,10 +14,9 @@ return function(box){
  <div class="mg-hd"><h3>Your holdings</h3><table><thead><tr><th>Investment</th><th>Value</th><th>Gain</th></tr></thead><tbody></tbody></table></div></section>
  <div class="mg-mc"></div></div></div><div class="mg-ov"><div role="dialog" aria-label="Start the simulation"><p>Loading…</p></div></div></div>`;
  const $=s=>box.querySelector(s),$$=s=>[...box.querySelectorAll(s)],root=$('.mg'),svg=$('.mg-svg'),feed=$('.mg-feed'),amt=$('#mg-amt');
- let D,I,stops,S,sel='NVDA',view='y',speed=1,run=false,timer=null,live=false,all=false,pos=0,inc=0,brake=false,raf=0,last=0,txt=0,ax=null;
- const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let D,I,stops,S,sel='NVDA',view='y',speed=1,run=false,timer=null,live=false,all=false,pos=0,inc=0,brake=false,raf=0,last=0,ramp=0,txt=0,ax=null;
  // Curve through the weekly prices. It uses past prices only, so its shape never hints at the next week.
- const lg=Math.log,sl=(g,i)=>{const a=g(i-1),b=g(i);return a==null||b==null?0:.4*(lg(b)-lg(a))},cv=(g,p)=>{const i=Math.ceil(p-1e-9),t=p-i+1,b=g(i),a=g(i-1);if(a==null||t>=1||b==null)return b;const m0=sl(g,i-1),m1=sl(g,i),A=lg(a),B=lg(b),u=1-t;return Math.exp((1+2*t)*u*u*A+t*u*u*m0+t*t*(3-2*t)*B-t*t*u*m1)};
+ const lg=Math.log,sl=(g,i)=>{const a=g(i-1),b=g(i);return a==null||b==null?0:.8*(lg(b)-lg(a))},cv=(g,p)=>{const i=Math.ceil(p-1e-9),t=p-i+1,b=g(i),a=g(i-1);if(a==null||t>=1||b==null)return b;const m0=sl(g,i-1),m1=sl(g,i),A=lg(a),B=lg(b),u=1-t;return Math.exp((1+2*t)*u*u*A+t*u*u*m0+t*t*(3-2*t)*B-t*t*u*m1)};
  const PD=(x,p=pos)=>p<x.s?(Math.ceil(p)>=x.s?P(x,x.s):null):cv(i=>P(x,i),p),hd=x=>S.h[x.id]?S.h[x.id].n*PD(x):0,cd=()=>S.cash-(S.i-pos)*inc,td=()=>cd()+I.reduce((t,x)=>t+hd(x),0),bd=()=>cv(i=>i<0?null:bench(i),pos);
  const fresh=blind=>({i:0,cash:START,h:{},tr:[],fund:[START],rule:[START],dd:[0],blind,done:0,big:0,cs:0});
  const nm=x=>S&&S.blind&&x.id!=='SPY'?x.blind:x.name,by=id=>I.find(x=>x.id===id),at=(a,i)=>{let r=null;for(const x of a){if(x[0]>i)break;r=x}return r};
@@ -67,14 +66,13 @@ return function(box){
  function step(){const c0=S.cash;const m=at(D.macro,S.i),c=Math.max(0,m[1]-.25)/100/52.18,w=RULE[m[6]],s=spy(),a=P(s);let div=0;for(const x of I)div+=hv(x)*x.y/52.18;S.cash+=S.cash*c+div;inc=S.cash-c0;S.i++;S.rule.push(S.rule[S.i-1]*(1+w*(P(s)/a-1+s.y/52.18)+(1-w)*c));const t=tot();S.fund.push(t);S.big=Math.max(S.big,...I.filter(x=>x.id!=='SPY').map(x=>hv(x)/t));S.cs+=S.cash/t}
  function halt(){run=false;brake=false;clearTimeout(timer);cancelAnimationFrame(raf);if(S&&pos<S.i)pos=S.i;inc=0}
  function arrive(){pos=S.i;if(S.i>=D.n-1){halt();end();return false}
-  if(stops.includes(S.i)){halt();$$('.mg-tk .news').forEach(b=>b.classList.remove('news'));addNews(S.i);const E=evs(S.i),co=E.filter(e=>by(e[1]));co.forEach(e=>$(`.mg-tk [data-id="${e[1]}"]`).classList.add('news'));if(co.length){sel=co[co.length-1][1];if(view==='f')view='y'}feed.scrollTop=0;save();say(co.length?'The price already includes the first reaction. Press Play when you are ready.':'The Fed and the economy affect every share you hold. Press Play when you are ready.');draw();if(innerWidth<821&&feed.getBoundingClientRect().top<70)root.scrollIntoView({block:'start'});return false}
+  if(stops.includes(S.i)){halt();const was=sel;$$('.mg-tk .news').forEach(b=>b.classList.remove('news'));addNews(S.i);const E=evs(S.i),co=E.filter(e=>by(e[1]));co.forEach(e=>$(`.mg-tk [data-id="${e[1]}"]`).classList.add('news'));if(co.length){sel=co[co.length-1][1];if(view==='f')view='y'}if(sel!==was){svg.style.animation='none';void svg.getBoundingClientRect();svg.style.animation='mgi .45s ease-out'}feed.scrollTop=0;save();say(co.length?'The price already includes the first reaction. Press Play when you are ready.':'The Fed and the economy affect every share you hold. Press Play when you are ready.');draw();if(innerWidth<821&&feed.getBoundingClientRect().top<70)root.scrollIntoView({block:'start'});return false}
   if(brake){halt();draw();return false}return true}
  // Each week the price is fixed first, then the screen glides to it. Trades always use the fixed price.
- function frame(now){if(!run)return;let d=Math.min(100,now-last)/TICK*(brake?Math.max(4,speed):speed);last=now;
+ function frame(now){if(!run)return;const ms=Math.min(100,Math.max(0,now-last));last=now;ramp=Math.min(1,ramp+ms/600);const near=brake||S.i>=D.n-1||stops.includes(S.i)?Math.min(1,.22+(S.i-pos)*1.6):1;let d=ms/TICK*speed*ramp*near;
   while(d>0){const g=S.i-pos;if(d<g){pos+=d;d=0}else{d-=g;if(!arrive())return;step()}}
-  chart(false);if(now-txt>70){txt=now;bar();top();hold();facts();ticket();news()}raf=requestAnimationFrame(frame)}
- function slow(){if(!run)return;step();if(arrive()){draw();timer=setTimeout(slow,TICK/speed)}}
- function play(){if(!live||S.done)return;if(run){if(calm){halt();draw()}else{brake=true;top()}return}run=true;brake=false;say('');feed.querySelectorAll('.now').forEach(a=>a.classList.remove('now'));$$('.mg-tk .news').forEach(b=>b.classList.remove('news'));top();if(calm)timer=setTimeout(slow,TICK/speed);else{last=performance.now();txt=0;step();raf=requestAnimationFrame(frame)}}
+  chart(false);if(now-txt>32){txt=now;bar();top();hold();facts();ticket();news()}raf=requestAnimationFrame(frame)}
+ function play(){if(!live||S.done)return;if(run){brake=true;top();return}run=true;brake=false;say('');feed.querySelectorAll('.now').forEach(a=>a.classList.remove('now'));$$('.mg-tk .news').forEach(b=>b.classList.remove('news'));top();last=performance.now();txt=ramp=0;step();raf=requestAnimationFrame(frame)}
  function trade(side){const x=by(sel),p=P(x),h=S.h[x.id]||(S.h[x.id]={n:0,c:0,r:0}),want=all?Infinity:parse();let a;
   if(side>0){a=Math.min(want,room(x));if(a<1)return;h.n+=a*(1-COST)/p;h.c+=a;S.cash-=a}else{const v=hv(x);a=Math.min(want,v);if(a<1)return;const f=a/v,got=a*(1-COST);h.r+=got-h.c*f;h.c*=1-f;h.n*=1-f;S.cash+=got;if(f>.9999){h.n=0;h.c=0}}
   if(S.cash<.01)S.cash=0;S.tr.push([S.i,x.id,side*Math.round(a)]);S.fund[S.i]=tot();say(`${side>0?'Bought':'Sold'} ${$m(a)} of ${nm(x)} at ${px(p)}.`);all=false;save();draw()}
