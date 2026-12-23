@@ -33,6 +33,7 @@ OUT = ROOT / "data" / "quant"
 CACHE = ROOT / "cache"
 sys.path.insert(0, str(ROOT / "quant"))
 import strategy as S  # noqa: E402
+import realistic as Q  # noqa: E402
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 
@@ -41,11 +42,11 @@ SYMBOLS = [
     ("SPY", "SPY", True), ("^VIX", "VIX", False), ("^VIX3M", "VIX3M", False),
     ("DBMF", "DBMF", True), ("GLD", "GLD", True), ("TLT", "TLT", True),
     ("HYG", "HYG", True), ("GBPUSD=X", "GBPUSD", False), ("GSG", "GSG", True),
+    ("^IRX", "IRX", False),
 ]
 
 
 LONDON = ZoneInfo("Europe/London")
-COST_BPS = 11.6   # estimated spread cost per unit of turnover, about 0.57% a year for v5c
 
 
 def http_get(url, timeout=30, retries=4):
@@ -219,11 +220,8 @@ def main():
     S.load(px)
 
     # ---- model lines ----
-    # Published series trade one day after the signal and pay estimated costs. S.run_line() alone does neither.
-    def net(line):
-        _, W, rg, ag_, cr = S.run_line(line)
-        W = W.shift(1).fillna(0.0)
-        return S.backtest(W, ag_, fee_bps=COST_BPS), W, rg, ag_, cr
+    # Published series include the costs that strategy.py leaves out. See quant/realistic.py.
+    net = lambda line: Q.run(S, line, px["IRX"])
     r5, _, reg5, ag5, _ = net("v5")
     r5b, _, _, _, _ = net("v5b")
     r5c, W5c, reg, ag, credit = net("v5c")
@@ -308,7 +306,8 @@ def main():
     # ---------- returns.csv ----------
     df = pd.DataFrame({"date": [str(d.date()) for d in idx],
                        "v5c": r5c.to_numpy(), "v5b": r5b.to_numpy(),
-                       "v5": r5.to_numpy(), "spy": spy_r.to_numpy()})
+                       "v5": r5.to_numpy(), "spy": spy_r.to_numpy(),
+                       "cash": ag["cash"].reindex(idx).to_numpy()})
     df.to_csv(OUT / "returns.csv", index=False, float_format="%.6f")
     print("  wrote returns.csv")
 

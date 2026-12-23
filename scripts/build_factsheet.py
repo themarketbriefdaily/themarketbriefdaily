@@ -31,9 +31,11 @@ def num(v): return ("−" if v < 0 else "") + f"{abs(v):.2f}"
 def day(s): d = dt.date.fromisoformat(s); return f"{d.day} {MON[d.month - 1]} {d.year}"
 
 
-def stats(x):
-    ann = (1 + tot(x)) ** (252 / len(x)) - 1; down = math.sqrt(sum(min(v, 0) ** 2 for v in x) / len(x)) * math.sqrt(252); m = mdd(x)
-    return dict(ann=ann, vol=sd(x) * math.sqrt(252), sharpe=mean(x) / sd(x) * math.sqrt(252), sortino=mean(x) * 252 / down, mdd=m, calmar=ann / -m)
+def stats(x, cash=None):
+    """Sharpe and Sortino are measured above the return on cash."""
+    e = [a - b for a, b in zip(x, cash)] if cash else x
+    ann = (1 + tot(x)) ** (252 / len(x)) - 1; down = math.sqrt(sum(min(v, 0) ** 2 for v in e) / len(e)) * math.sqrt(252); m = mdd(x)
+    return dict(ann=ann, vol=sd(x) * math.sqrt(252), sharpe=mean(e) / sd(e) * math.sqrt(252), sortino=mean(e) * 252 / down, mdd=m, calmar=ann / -m)
 
 
 def months(D, X):
@@ -49,11 +51,11 @@ def shade(v):
 
 def build():
     R = [r for r in csv.DictReader(open(ROOT / "data/quant/returns.csv")) if r["date"] >= "2008-01-01"]
-    D = [r["date"] for r in R]; A = [float(r["v5c"]) for r in R]; B = [float(r["spy"]) for r in R]
+    D = [r["date"] for r in R]; A = [float(r["v5c"]) for r in R]; B = [float(r["spy"]) for r in R]; C = [float(r["cash"]) for r in R]
     k = next(i for i, d in enumerate(D) if d >= FIXED); last = D[-1]; F = {}
     mA, mB = months(D, A), months(D, B); ms = sorted(mA)
     up = [m for m in ms if mB[m] > 0]; dn = [m for m in ms if mB[m] <= 0]
-    a, b = stats(A), stats(B)
+    a, b = stats(A, C), stats(B, C)
     beta = cov(A, B) / cov(B, B)
     F["asof"] = day(last)
     F["facts"] = "".join(f"<div><span>{t}</span><b>{x}</b><small>S&amp;P 500: {y}</small></div>" for t, x, y in [
@@ -114,7 +116,7 @@ def build():
         if j is not None: g[j] += v
     x = [A[i] for i in w]; c = [p + 10 * q for p, q in zip(x, g)]; y = [B[i] for i in w]
     mx, mg = months(days, x), months(days, g); K = sorted(mx); cor = cov([mx[m] for m in K], [mg[m] for m in K]) / sd(list(mx.values())) / sd([mg[m] for m in K])
-    F["corr"] = num(cor); sx, sc, sy, sg = stats(x), stats(c), stats(y), stats([10 * v for v in g])
+    F["corr"] = num(cor); cw = [C[i] for i in w]; sx, sc, sy, sg = stats(x, cw), stats(c, cw), stats(y, cw), stats([10 * v for v in g])
     F["combo"] = "".join(f'<tr><td>{t}</td>' + "".join(f'<td{" class=k" if n == 2 else ""}>{f(s[q])}</td>' for n, s in enumerate((sx, sg, sc, sy))) + "</tr>" for t, q, f in
                          [("Annual return", "ann", pc), ("Volatility", "vol", pc), ("Sharpe ratio", "sharpe", num), ("Maximum drawdown", "mdd", pc)])
     F["comboper"] = f"January 2019 to {day(ge)}"
