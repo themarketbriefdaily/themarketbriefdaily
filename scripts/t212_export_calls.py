@@ -154,6 +154,7 @@ def main():
              "thesis": prev.get("thesis", ""), "show": prev.get("show", True), "status": "open", "account": acct}
         if prev.get("lockDate"):
             c["lockDate"] = True
+        c.update({k: prev[k] for k in ("url", "short") if prev.get(k)})  # link to the written note
         calls.append(c)
     for tk, prev in old.items():  # positions you have since sold stay on the record as closed
         if prev.get("manual"):  # added by hand, not held in this account: keep exactly as written
