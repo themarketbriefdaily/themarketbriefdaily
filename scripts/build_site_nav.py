@@ -6,64 +6,39 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "7"
-NAV = [
-    ("Research", "/research.html", [
-        ("/research.html#strategies", "Strategies", "v5c, Gotobi and the equity-bond study"),
-        ("/research.html#company", "Company research", "Harbour buyout, Unilever, Shell"),
-        ("/posts.html", "The brief", "Notes on macro, markets and testing"),
-        ("/methodology.html", "How we test", "What each result has to pass")]),
-    ("Live data", "/fed-monitor.html", [
-        ("/fed-monitor.html", "Fed monitor", "Which way US data pushes the Fed"),
-        ("/quant/factsheet.html", "v5c factsheet", "Monthly returns, updated each weekday"),
-        ("/track-record.html", "Track record", "Dated positions against the S&P 500")]),
-    ("Learn", "/education.html", [
-        ("/start.html", "Start investing", "The basics in plain English"),
-        ("/education.html#modules", "Courses", "Six master's-level modules"),
-        ("/education.html#foundations", "Primers", "Markets, asset classes, investing"),
-        ("/education.html#tools", "Calculators", "DCF and bond yield"),
-        ("/glossary.html", "Glossary", "237 terms in plain English")]),
-    ("About", "/about.html", [
-        ("/about.html", "Karlo Weeks", "Background, experience and skills"),
-        ("/contact.html", "Contact", "Questions, errors and roles")]),
-]
+V = "9"
+NAV = [("Portfolio", "/portfolio.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("About", "/about.html")]
 FOOT = [
-    ("Research", [("/research.html", "All research"), ("/research.html#strategies", "Strategies"), ("/research.html#company", "Company research"), ("/posts.html", "The brief"), ("/methodology.html", "How we test")]),
-    ("Live data", [("/fed-monitor.html", "Fed monitor"), ("/quant/factsheet.html", "v5c factsheet"), ("/track-record.html", "Track record")]),
-    ("Learn", [("/start.html", "Start investing"), ("/education.html", "Courses and primers"), ("/tools/dcf.html", "DCF calculator"), ("/tools/bond-yield.html", "Bond yield calculator"), ("/glossary.html", "Glossary")]),
-    ("About", [("/about.html", "Karlo Weeks"), ("/contact.html", "Contact"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
+    ("Explore", [("/portfolio.html", "Portfolio"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/about.html", "About Karlo")]),
+    ("Useful", [("/methodology.html", "How I test ideas"), ("/fed-monitor.html", "Fed monitor"), ("/glossary.html", "Glossary"), ("/tools/dcf.html", "DCF calculator")]),
+    ("Contact", [("mailto:karlo.weeks@gmail.com", "Email"), ("https://www.linkedin.com/in/karloweeks/", "LinkedIn"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
-SEQ = [("quant/v5c.html", "v5c regime allocation"), ("quant/gotobi.html", "Gotobi USD/JPY"),
-       ("project-regimes.html", "When do Treasuries stop hedging equities?"), ("project-harbour.html", "Project Harbour"),
-       ("project-unilever.html", "Unilever: what the share price needs"), ("project-shell.html", "Shell: the oil price in the share price")]
+SEQ = [("project-transmedics.html", "TransMedics"), ("project-shell.html", "Shell"), ("project-unilever.html", "Unilever"), ("project-harbour.html", "Project Harbour"),
+       ("project-regimes.html", "When bonds stop protecting you"), ("quant/v5c.html", "v5c strategy"), ("quant/gotobi.html", "Gotobi strategy")]
 
 
 def section(f):
-    if f.startswith(("courses/", "tools/", "education", "glossary", "start")): return "Learn"
-    if f in ("fed-monitor.html", "track-record.html", "quant/factsheet.html"): return "Live data"
-    if f in ("about.html", "contact.html", "disclaimer.html"): return "About"
-    if f.startswith(("quant/", "project-", "posts")) or f in ("research.html", "methodology.html"): return "Research"
+    if f.startswith(("courses/", "tools/", "learn", "glossary", "fed-monitor")): return "Learn"
+    if f == "portfolio.html": return "Portfolio"
+    if f in ("about.html", "disclaimer.html"): return "About"
+    if f.startswith(("quant/", "project", "posts")) or f == "methodology.html": return "Projects"
     return None
 
 
 def header(f):
-    sec, here, out = section(f), "/" + f, []
-    for name, href, kids in NAV:
-        cur = ' aria-current="true"' if name == sec else ""
-        dd = "".join(f'<a href="{h}"' + (' aria-current="page"' if h == here else "") + f'><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for h, t, d in kids)
-        out.append(f'<div class="mi"><a class="top" href="{href}"{cur}>{name}</a><div class="dd">{dd}</div></div>')
+    sec = section(f)
+    links = "".join(f'<a href="{h}"' + (' aria-current="page"' if "/" + f == h else ' aria-current="true"' if n == sec else "") + f'>{n}</a>' for n, h in NAV)
     return ('<header class="hdr"><div class="wrap">\n <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>\n'
             ' <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>\n'
-            ' <nav class="menu" id="menu" aria-label="Main">' + "".join(out) +
-            '<a class="sr" href="/search.html">Search</a><a class="ac" href="/contact.html">Contact</a></nav>\n</div></header>')
+            ' <nav class="menu" id="menu" aria-label="Main">' + links + '<a class="sr" href="/search.html">Search</a></nav>\n</div></header>')
 
 
 def footer():
     cols = "".join(f'\n  <div><h4>{t}</h4><ul>' + "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in ls) + "</ul></div>" for t, ls in FOOT)
-    return ('<footer><div class="wrap">\n <div class="top five">\n  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>'
-            '<p>Independent market research by Karlo Weeks, London.</p><p><a class="fs-link" href="/search.html">Search the site</a></p></div>' + cols +
-            '\n </div>\n <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. '
-            'Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>\n</div></footer>')
+    return ('<footer><div class="wrap">\n <div class="top four">\n  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>'
+            '<p>Investing research, tested in the open by Karlo Weeks.</p></div>' + cols +
+            '\n </div>\n <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. '
+            'Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>\n</div></footer>')
 
 
 def is_redirect(s): return "location.replace" in s and len(s) < 1500 or 'http-equiv="refresh"' in s and len(s) < 1500
@@ -97,9 +72,9 @@ def main():
             if sf != f: continue
             s = re.sub(r'\s*<nav class="nextup".*?</nav>', "", s, flags=re.S)
             a = SEQ[i - 1] if i else None; b = SEQ[i + 1] if i + 1 < len(SEQ) else None
-            nx = '\n<nav class="nextup" aria-label="More research"><div class="wrap">'
-            nx += f'<a href="/{a[0]}"><span>Previous</span><b>{a[1]}</b></a>' if a else '<a href="/research.html"><span>Back to</span><b>All research</b></a>'
-            nx += f'<a href="/{b[0]}"><span>Next</span><b>{b[1]}</b></a>' if b else '<a href="/research.html"><span>Back to</span><b>All research</b></a>'
+            nx = '\n<nav class="nextup" aria-label="More projects"><div class="wrap">'
+            nx += f'<a href="/{a[0]}"><span>Previous</span><b>{a[1]}</b></a>' if a else '<a href="/projects.html"><span>Back to</span><b>All projects</b></a>'
+            nx += f'<a href="/{b[0]}"><span>Next</span><b>{b[1]}</b></a>' if b else '<a href="/projects.html"><span>Back to</span><b>All projects</b></a>'
             s = s.replace('<div class="split" id="institutional">', nx + '</div></nav>\n<div class="split" id="institutional">', 1)
         if s != o: p.write_text(s, encoding="utf-8"); n += 1
         if f in ("404.html", "search.html"): continue

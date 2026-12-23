@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bond yield calculator | The Market Brief Daily</title>
 <meta name="description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/mbd.css?v=7">
+<link rel="stylesheet" href="/assets/mbd.css?v=9">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="canonical" href="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Bond yield calculator | The Market Brief Daily"><meta property="og:description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity."><meta property="og:url" content="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=7" defer></script></head>
+<link rel="canonical" href="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Bond yield calculator | The Market Brief Daily"><meta property="og:description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity."><meta property="og:url" content="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=9" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
  <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
  <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
- <nav class="menu" id="menu" aria-label="Main"><div class="mi"><a class="top" href="/research.html">Research</a><div class="dd"><a href="/research.html#strategies"><b>Strategies</b><span>v5c, Gotobi and the equity-bond study</span></a><a href="/research.html#company"><b>Company research</b><span>Harbour buyout, Unilever, Shell</span></a><a href="/posts.html"><b>The brief</b><span>Notes on macro, markets and testing</span></a><a href="/methodology.html"><b>How we test</b><span>What each result has to pass</span></a></div></div><div class="mi"><a class="top" href="/fed-monitor.html">Live data</a><div class="dd"><a href="/fed-monitor.html"><b>Fed monitor</b><span>Which way US data pushes the Fed</span></a><a href="/quant/factsheet.html"><b>v5c factsheet</b><span>Monthly returns, updated each weekday</span></a><a href="/track-record.html"><b>Track record</b><span>Dated positions against the S&amp;P 500</span></a></div></div><div class="mi"><a class="top" href="/education.html" aria-current="true">Learn</a><div class="dd"><a href="/start.html"><b>Start investing</b><span>The basics in plain English</span></a><a href="/education.html#modules"><b>Courses</b><span>Six master&#x27;s-level modules</span></a><a href="/education.html#foundations"><b>Primers</b><span>Markets, asset classes, investing</span></a><a href="/education.html#tools"><b>Calculators</b><span>DCF and bond yield</span></a><a href="/glossary.html"><b>Glossary</b><span>237 terms in plain English</span></a></div></div><div class="mi"><a class="top" href="/about.html">About</a><div class="dd"><a href="/about.html"><b>Karlo Weeks</b><span>Background, experience and skills</span></a><a href="/contact.html"><b>Contact</b><span>Questions, errors and roles</span></a></div></div><a class="sr" href="/search.html">Search</a><a class="ac" href="/contact.html">Contact</a></nav>
+ <nav class="menu" id="menu" aria-label="Main"><a href="/portfolio.html">Portfolio</a><a href="/projects.html">Projects</a><a href="/learn.html" aria-current="true">Learn</a><a href="/about.html">About</a><a class="sr" href="/search.html">Search</a></nav>
 </div></header>
 
 <main id="main">
 <div class="phead"><img src="/assets/images/library-research.jpg" alt="A research library">
- <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/education.html#tools">Tools</a> / Bond yield</div><h1>Bond yield calculator</h1><p>Yield to maturity, duration and convexity from a price and a coupon, with the price-yield curve.</p></div></div>
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/learn.html#tools">Tools</a> / Bond yield</div><h1>Bond yield calculator</h1><p>Yield to maturity, duration and convexity from a price and a coupon, with the price-yield curve.</p></div></div>
 <div class="sec"><div class="wrap page">
 <nav class="toc" aria-label="On this page"><a href="#calc">Calculator</a></nav>
 <div>
@@ -28,14 +26,14 @@
 .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:start;margin-top:22px}
 @media(max-width:860px){.cg{grid-template-columns:1fr}}
 .cf{border-top:2px solid var(--ink);padding-top:6px}.cf label{display:block;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px;color:var(--ink2)}
-.cf label span{display:block;margin-bottom:5px}.cf input,.cf select{width:100%;padding:10px 11px;border:1px solid #9aa8a3;border-radius:0;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.cf label span{display:block;margin-bottom:5px}.cf input,.cf select{width:100%;padding:10px 11px;border:1px solid #9BA3BF;border-radius:0;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .cf input:focus-visible,.cf select:focus-visible,.cf button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .cf .h{font-size:12px;color:#5b6b66;margin-top:4px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin-bottom:24px}
 .kp div{background:#fff;padding:14px 16px}.kp small{display:block;font-size:12px;color:var(--ink2)}.kp b{display:block;font-family:Newsreader,Georgia,serif;font-size:26px;color:var(--ink);margin-top:2px}
 .kp .main{background:var(--ink)}.kp .main small{color:#bcd0c8}.kp .main b{color:#fff}
-.up{color:#118A5E}.dn{color:#a3382c}
-.nt{font-size:13px;color:var(--ink2);max-width:70ch;margin-top:14px}.err{color:#a3382c;font-size:14px;min-height:20px}
+.up{color:#2F4BFF}.dn{color:#C2391B}
+.nt{font-size:13px;color:var(--ink2);max-width:70ch;margin-top:14px}.err{color:#C2391B;font-size:14px;min-height:20px}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl thead th{border-bottom:2px solid var(--ink)}
 .tbl td.cur{outline:2px solid var(--brass);outline-offset:-2px;font-weight:600}
 .chart{margin:8px 0 24px}.cap{font-size:13px;color:var(--ink2);margin:0 0 8px}
@@ -60,14 +58,13 @@
 </div>
 </main>
 <footer><div class="wrap">
- <div class="top five">
-  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Independent market research by Karlo Weeks, London.</p><p><a class="fs-link" href="/search.html">Search the site</a></p></div>
-  <div><h4>Research</h4><ul><li><a href="/research.html">All research</a></li><li><a href="/research.html#strategies">Strategies</a></li><li><a href="/research.html#company">Company research</a></li><li><a href="/posts.html">The brief</a></li><li><a href="/methodology.html">How we test</a></li></ul></div>
-  <div><h4>Live data</h4><ul><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/quant/factsheet.html">v5c factsheet</a></li><li><a href="/track-record.html">Track record</a></li></ul></div>
-  <div><h4>Learn</h4><ul><li><a href="/start.html">Start investing</a></li><li><a href="/education.html">Courses and primers</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li><li><a href="/tools/bond-yield.html">Bond yield calculator</a></li><li><a href="/glossary.html">Glossary</a></li></ul></div>
-  <div><h4>About</h4><ul><li><a href="/about.html">Karlo Weeks</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ <div class="top four">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Investing research, tested in the open by Karlo Weeks.</p></div>
+  <div><h4>Explore</h4><ul><li><a href="/portfolio.html">Portfolio</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/learn.html">Learn</a></li><li><a href="/about.html">About Karlo</a></li></ul></div>
+  <div><h4>Useful</h4><ul><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="mailto:karlo.weeks@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/karloweeks/">LinkedIn</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
  </div>
- <div class="legal">© 2026 The Market Brief Daily. Educational research only, not investment advice or a recommendation to buy or sell any security. Backtested and simulated results are hypothetical and have inherent limitations. No client capital is managed.</div>
+ <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>
 </div></footer>
 
 <script src="/assets/mbd-charts.js?v=3"></script>
@@ -82,7 +79,7 @@ var r=y/m,mac=0,cx=0,pvt=0;for(var k=1;k<=n;k++){var f=cf+(k==n?F:0),d=f/Math.po
 mac=mac/pvt/m;var mod=mac/(1+r);cx=cx/pvt/(m*m);var cy=F*c/P,real=(1+y)/(1+inf)-1,up=pv(y+.01,cf,n,m,F)/P-1,dn=pv(y-.01,cf,n,m,F)/P-1;
 $('kp').innerHTML='<div class="main"><small>Yield to maturity</small><b>'+fm(y*100,2)+'%</b></div><div><small>Current yield</small><b>'+fm(cy*100,2)+'%</b></div><div><small>Real yield (Fisher)</small><b>'+fm(real*100,2)+'%</b></div><div><small>Macaulay duration (years)</small><b>'+fm(mac,2)+'</b></div><div><small>Modified duration</small><b>'+fm(mod,2)+'</b></div><div><small>Convexity</small><b>'+fm(cx,1)+'</b></div><div><small>Price if yield +1pp</small><b class="dn">'+fm(up*100,1)+'%</b></div><div><small>Price if yield &minus;1pp</small><b class="up">+'+fm(dn*100,1)+'%</b></div>';
 var xs=[],ys=[];for(var j=-3;j<=3;j+=1){var yy=y+j/100;if(yy>-0.4){xs.push(yy);ys.push(pv(yy,cf,n,m,F))}}
-MBD.line($('ch'),{x:xs,series:[{name:'Bond price',color:'#118A5E',values:ys}],fmt:function(v){return fm(v,1)},xfmt:function(v){return fm(v*100,1)+'%'},xlabel:'Yield to maturity',free:true,every:2,ref:[{x:y,label:'Your yield'}]})}
+MBD.line($('ch'),{x:xs,series:[{name:'Bond price',color:'#2F4BFF',values:ys}],fmt:function(v){return fm(v,1)},xfmt:function(v){return fm(v*100,1)+'%'},xlabel:'Yield to maturity',free:true,every:2,ref:[{x:y,label:'Your yield'}]})}
 document.getElementById('f').addEventListener('input',go);window.addEventListener('load',go)})();
 const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>s&&io.observe(s));

@@ -12,7 +12,7 @@ m.addEventListener('mouseover',e=>{if(!e.target.closest('.dd'))m.classList.remov
 const long=document.body.scrollHeight>innerHeight*3.5,bar=long?mk('div','prog'):null;if(bar){bar.setAttribute('aria-hidden','true');document.body.appendChild(bar)}
 let last=scrollY,tick=false;
 const on=()=>{tick=false;const y=scrollY,up=y<last-4,dn=y>last+4;
- if(!root.classList.contains('menu-open')){if(y<420)H.classList.remove('stick','show');else if(up||dn){H.classList.add('stick');H.classList.toggle('show',up)}}
+ if(!root.classList.contains('menu-open')){if(y<420){}}
  if(up||dn)last=y;if(bar)bar.style.transform='scaleX('+Math.min(1,y/(document.documentElement.scrollHeight-innerHeight))+')'};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(on)}},{passive:true});
 H.addEventListener('focusin',()=>{if(H.classList.contains('stick'))H.classList.add('show')});
@@ -32,7 +32,7 @@ document.querySelectorAll('.scroll').forEach(s=>{if(s.scrollWidth>s.clientWidth+
 /* quick search */
 const sl=$('.menu .sr');if(!sl||location.pathname.startsWith('/search'))return;
 let dlg,inp,res,msg,cur=-1;
-const ready=()=>new Promise((ok,no)=>{if(window.MBDSearch)return ok();const s=mk('script');s.src='/assets/search.js?v=7';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>MBDSearch.load());
+const ready=()=>new Promise((ok,no)=>{if(window.MBDSearch)return ok();const s=mk('script');s.src='/assets/search.js?v=8';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>MBDSearch.load());
 const pick=i=>{const a=[...res.children];cur=a.length?(i+a.length)%a.length:-1;a.forEach((x,k)=>x.classList.toggle('on',k===cur));if(cur>=0)a[cur].scrollIntoView({block:'nearest'})};
 const draw=()=>{if(!window.MBDSearch)return;const q=inp.value,h=MBDSearch.find(q,8);cur=-1;
  res.innerHTML=h.map(p=>`<a href="${p.u}"><b>${MBDSearch.mark(p.t,q)}</b><span>${MBDSearch.esc(p.s)}</span><p>${MBDSearch.mark(p.d,q)}</p></a>`).join('');

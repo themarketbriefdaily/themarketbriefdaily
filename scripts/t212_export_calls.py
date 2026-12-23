@@ -156,6 +156,8 @@ def main():
             c["lockDate"] = True
         calls.append(c)
     for tk, prev in old.items():  # positions you have since sold stay on the record as closed
+        if prev.get("manual"):  # added by hand, not held in this account: keep exactly as written
+            calls.append(prev); continue
         if tk not in {c["t212"] for c in calls} and prev.get("account", acct) == acct:
             prev["status"] = "closed"; calls.append(prev)
     calls.sort(key=lambda c: (c.get("entryDate") or "9999"), reverse=True)

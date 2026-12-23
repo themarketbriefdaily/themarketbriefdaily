@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_data import yahoo_chart  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+SHORT = {"NVDA": "Nvidia", "ESIS": "European consumer staples"}
 CALLS, OUT = ROOT / "data" / "track-record-calls.json", ROOT / "data" / "track-record.json"
 
 
@@ -53,7 +54,7 @@ def main():
                      "entryDate": ed, "entryPrice": entry, "price": round(exit_px, 4), "priceDate": exit_d,
                      "ret": None if ret is None else round(ret, 4), "spyRet": None if spy_ret is None else round(spy_ret, 4),
                      "excess": None if ret is None or spy_ret is None else round(ret - spy_ret, 4), "days": days,
-                     "thesis": c.get("thesis", ""), "kind": c.get("kind", "call"), "buys": len(lots), "spark": spark})
+                     "thesis": c.get("thesis", ""), "short": c.get("short") or SHORT.get(c["ticker"], ""), "url": c.get("url", ""), "kind": c.get("kind", "call"), "buys": len(lots), "spark": spark})
         print(f"  + {c['ticker']}: {ret if ret is None else f'{ret:+.1%}'} vs SPY {spy_ret if spy_ret is None else f'{spy_ret:+.1%}'}")
     calls_only = [r for r in rows if r["kind"] == "call"]
     done = [r for r in calls_only if r["ret"] is not None]

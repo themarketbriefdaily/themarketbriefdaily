@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/covers"
-W, H, G, B, P = 800, 420, "#6FCF9F", "#E0AE5A", "#F2F4F3"
+W, H, G, B, P = 800, 420, "#8C9DFF", "#FF9478", "#F3F5FC"
 
 
 def svg(name, body): (OUT / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="none">{body}</svg>', encoding="utf-8")
@@ -50,10 +50,11 @@ def main():
     m = {}
     for r in R: m[r["date"][:7]] = m.get(r["date"][:7], 1) * (1 + float(r["v5c"]))
     ms = sorted(v - 1 for v in m.values()); bars("research", ms, [G if v >= 0 else B for v in ms])
-    bars("shell", [11.8, 21.0, 30.8, 39.3, 48.5, 57.6], ["#3C7A63", "#3C7A63", G, "#3C7A63", "#3C7A63", "#3C7A63"], 46.81)
-    bars("unilever", [38.4, 41.2, 44.0, 46.7, 49.5], ["#3C7A63", "#3C7A63", G, "#3C7A63", "#3C7A63"], 50.11)
-    bars("harbour", [100.4, 185.4, 240.8, 235.4, 230.1], ["#3C7A63", "#3C7A63", "#3C7A63", "#3C7A63", G])
-    bars("regimes", [.30, .52, .66, .81], ["#3C7A63", "#3C7A63", "#3C7A63", G])
+    lines("transmedics", [([67.5, 71.4, 74.3, 72.9, 73.2, 73.8, 68.4, 67.8, 71.1, 71.2, 75.4, 73.5, 71.1, 76.3, 76.5, 76.5, 88.4, 89.6, 90.7, 94.8, 92.2, 84.9, 87.0, 86.4, 85.9, 86.7, 88.1, 85.3, 83.4, 83.0, 79.0, 79.1, 70.8, 72.4, 70.6, 67.1, 67.3, 88.2, 92.0, 92.2, 94.0, 93.4, 96.0, 95.8, 93.8, 90.3, 90.4, 95.5], G, 3, 1)])   # closes, 1 Jun to 21 Dec 2026
+    bars("shell", [11.8, 21.0, 30.8, 39.3, 48.5, 57.6], ["#46549E", "#46549E", G, "#46549E", "#46549E", "#46549E"], 46.81)
+    bars("unilever", [38.4, 41.2, 44.0, 46.7, 49.5], ["#46549E", "#46549E", G, "#46549E", "#46549E"], 50.11)
+    bars("harbour", [100.4, 185.4, 240.8, 235.4, 230.1], ["#46549E", "#46549E", "#46549E", "#46549E", G])
+    bars("regimes", [.30, .52, .66, .81], ["#46549E", "#46549E", "#46549E", G])
 
 
 if __name__ == "__main__":
