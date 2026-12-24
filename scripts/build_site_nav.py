@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "16"
+V = "17"
 NAV = [("Portfolio", "/portfolio.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("Course", "/course.html"), ("About", "/about.html")]
 FOOT = [
     ("Explore", [("/portfolio.html", "Portfolio"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/course.html", "Course"), ("/about.html", "About Karlo")]),
@@ -28,9 +28,9 @@ def section(f):
 
 def header(f):
     sec = section(f)
-    links = "".join(f'<a href="{h}"' + (' aria-current="page"' if "/" + f == h else ' aria-current="true"' if n == sec else "") + f'>{n}</a>' for n, h in NAV)
+    links = "".join(f'<a href="{h}"' + (' class="cr"' if n == "Course" else "") + (' aria-current="page"' if "/" + f == h else ' aria-current="true"' if n == sec else "") + f'>{n}</a>' for n, h in NAV)
     return ('<header class="hdr"><div class="wrap">\n <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>\n'
-            ' <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>\n'
+            ' <a class="mcr" href="/course.html">Course</a>\n <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>\n'
             ' <nav class="menu" id="menu" aria-label="Main">' + links + '<a class="sr" href="/search.html">Search</a></nav>\n</div></header>')
 
 

@@ -78,6 +78,12 @@ def yahoo_chart(symbol: str, rng: str = "10y", interval: str = "1mo") -> dict:
                     continue
                 d = datetime.fromtimestamp(t, tz=timezone.utc).strftime("%Y-%m-%d")
                 closes[d] = float(c)
+            # Yahoo leaves the newest day's close blank for hours after the market shuts, but the quote has it.
+            px, pt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+            if interval == "1d" and px and pt:
+                d = datetime.fromtimestamp(pt, tz=timezone.utc).strftime("%Y-%m-%d")
+                if not closes or d > max(closes):
+                    closes[d] = float(px)
     except (json.JSONDecodeError, KeyError, TypeError, ValueError):
         pass
     out = {"dates": sorted(closes.keys()), "closes": closes, "meta": meta}

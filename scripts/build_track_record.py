@@ -52,8 +52,8 @@ def main():
         spark = [[d, round(h["closes"][d], 4)] for d in h["dates"] if not ed or d >= ed][-120:]
         rows.append({"ticker": c["ticker"], "name": c["name"], "currency": c.get("currency", ""), "status": c.get("status", "open"),
                      "entryDate": ed, "entryPrice": entry, "price": round(exit_px, 4), "priceDate": exit_d,
-                     "ret": None if ret is None else round(ret, 4), "spyRet": None if spy_ret is None else round(spy_ret, 4),
-                     "excess": None if ret is None or spy_ret is None else round(ret - spy_ret, 4), "days": days,
+                     "ret": None if ret is None else round(ret, 6), "spyRet": None if spy_ret is None else round(spy_ret, 6),
+                     "excess": None if ret is None or spy_ret is None else round(ret - spy_ret, 6), "days": days,
                      "thesis": c.get("thesis", ""), "short": c.get("short") or SHORT.get(c["ticker"], ""), "url": c.get("url", ""), "kind": c.get("kind", "call"), "buys": len(lots), "spark": spark})
         print(f"  + {c['ticker']}: {ret if ret is None else f'{ret:+.1%}'} vs SPY {spy_ret if spy_ret is None else f'{spy_ret:+.1%}'}")
     calls_only = [r for r in rows if r["kind"] == "call"]
