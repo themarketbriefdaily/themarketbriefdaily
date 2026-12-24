@@ -6,10 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "15"
-NAV = [("Portfolio", "/portfolio.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("About", "/about.html")]
+V = "16"
+NAV = [("Portfolio", "/portfolio.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("Course", "/course.html"), ("About", "/about.html")]
 FOOT = [
-    ("Explore", [("/portfolio.html", "Portfolio"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/about.html", "About Karlo")]),
+    ("Explore", [("/portfolio.html", "Portfolio"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/course.html", "Course"), ("/about.html", "About Karlo")]),
     ("Useful", [("/methodology.html", "How I test ideas"), ("/fed-monitor.html", "Fed monitor"), ("/glossary.html", "Glossary"), ("/tools/dcf.html", "DCF calculator")]),
     ("Contact", [("mailto:karlo.weeks@gmail.com", "Email"), ("https://www.linkedin.com/in/karloweeks/", "LinkedIn"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
@@ -18,6 +18,7 @@ SEQ = [("project-transmedics.html", "TransMedics"), ("project-nvidia.html", "Nvi
 
 
 def section(f):
+    if f == "course.html": return "Course"
     if f.startswith(("courses/", "tools/", "learn", "glossary", "fed-monitor")): return "Learn"
     if f == "portfolio.html": return "Portfolio"
     if f in ("about.html", "disclaimer.html"): return "About"
