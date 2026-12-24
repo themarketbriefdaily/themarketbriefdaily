@@ -29,11 +29,11 @@
 
 <h2 id="model">The simple linear regression model</h2>
 <p>Regression asks how one variable, the <strong>dependent variable</strong> \(y\), varies with another, the <strong>explanatory variable</strong> \(x\). The model is</p>
-<div class="formula"><div class="f-label">Simple linear regression</div><div class="mjx-row">$$ y_i=\alpha+\beta x_i+\varepsilon_i,\qquad i=1,\dots,n $$</div><div class="note">\(lpha\) is the intercept, \(eta\) the slope: the expected change in \(y\) for a one-unit change in \(x\). \(arepsilon_i\) is the error: everything that moves \(y\) that is not \(x\).</div></div>
+<div class="formula"><div class="f-label">Simple linear regression</div><div class="mjx-row">$$ y_i=\alpha+\beta x_i+\varepsilon_i,\qquad i=1,\dots,n $$</div><div class="note">\(\alpha\) is the intercept, \(\beta\) the slope: the expected change in \(y\) for a one-unit change in \(x\). \(\varepsilon_i\) is the error: everything that moves \(y\) that is not \(x\).</div></div>
 <p>In finance the best-known example is the <strong>market model</strong> of a stock's return on the market's return: \(\beta\) is the stock's market sensitivity and \(\alpha\) is the average return not explained by the market.</p>
 <h2 id="estimation">Ordinary least squares</h2>
 <p><strong>Ordinary least squares (OLS)</strong> chooses the line that minimises the sum of squared residuals \(\sum(y_i-a-bx_i)^2\). Setting derivatives to zero gives</p>
-<div class="formula"><div class="f-label">OLS estimators</div><div class="mjx-row">$$ \hat\beta=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\frac{\mathrm{Cov}(x,y)}{\mathrm{Var}(x)},\qquad \hat\alpha=\bar y-\hat\beta\bar x $$</div><div class="note">With several regressors the same result is written in matrix form, \(\hateta=(X^\top X)^{-1}X^\top y\).</div></div>
+<div class="formula"><div class="f-label">OLS estimators</div><div class="mjx-row">$$ \hat\beta=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\frac{\mathrm{Cov}(x,y)}{\mathrm{Var}(x)},\qquad \hat\alpha=\bar y-\hat\beta\bar x $$</div><div class="note">With several regressors the same result is written in matrix form, \(\hat\beta=(X^\top X)^{-1}X^\top y\).</div></div>
 <p>The slope is the covariance of \(x\) and \(y\) divided by the variance of \(x\): it scales the co-movement by how much \(x\) moves on its own. The fitted line always passes through the point of means \((\bar x,\bar y)\).</p>
 <h2 id="example">A worked regression</h2>
 <p>The data below are <strong>simulated</strong> for teaching: 60 months of market returns and a stock whose true market sensitivity is 1.2 and true alpha 0.2%, with noise. Because we generated the data, we know what the estimator should find.</p>
