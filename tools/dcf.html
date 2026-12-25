@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DCF valuation calculator | The Market Brief Daily</title>
 <meta name="description" content="Free discounted cash flow calculator with a WACC and terminal growth sensitivity table. No sign-up.">
-<link rel="stylesheet" href="/assets/mbd.css?v=18">
+<link rel="stylesheet" href="/assets/mbd.css?v=20">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="canonical" href="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="DCF valuation calculator | The Market Brief Daily"><meta property="og:description" content="Free discounted cash flow calculator with a WACC and terminal growth sensitivity table. No sign-up."><meta property="og:url" content="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=18" defer></script></head>
+<link rel="canonical" href="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="DCF valuation calculator | The Market Brief Daily"><meta property="og:description" content="Free discounted cash flow calculator with a WACC and terminal growth sensitivity table. No sign-up."><meta property="og:url" content="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=20" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
  <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
  <a class="mcr" href="/course.html">Course</a>
  <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
- <nav class="menu" id="menu" aria-label="Main"><a href="/portfolio.html">Portfolio</a><a href="/projects.html">Projects</a><a href="/learn.html" aria-current="true">Learn</a><a href="/course.html" class="cr">Course</a><a href="/about.html">About</a><a class="sr" href="/search.html">Search</a></nav>
+ <nav class="menu" id="menu" aria-label="Main"><a href="/portfolio.html">Portfolio</a><a href="/tracker.html">Tracker</a><a href="/projects.html">Projects</a><a href="/learn.html" aria-current="true">Learn</a><a href="/course.html" class="cr">Course</a><a href="/about.html">About</a><a class="sr" href="/search.html">Search</a></nav>
 </div></header>
 
 <main id="main">
@@ -58,7 +58,7 @@
 <div aria-live="polite"><p class="err" id="er"></p><div class="kp" id="kp"></div>
 <p class="cap">Present value of each year's free cash flow and of the terminal value (m)</p><div class="chart" id="ch"></div></div></div>
 <h2 style="margin-top:40px" id="sens-h">Sensitivity</h2><p class="lead">Value per share as WACC and terminal growth change. The outlined cell is your base case.</p><div class="scroll" id="sens"></div>
-<h2 style="margin-top:40px">Projection</h2><div class="scroll" id="proj"></div>
+<h2 style="margin-top:40px">Projection</h2><div class="scroll" id="proj" tabindex="0" role="region" aria-label="Projection table"></div>
 <p class="nt">Method: free cash flow = revenue &times; EBIT margin &times; (1 &minus; tax) &minus; net reinvestment. Terminal value = FCF in the final year &times; (1 + g) / (WACC &minus; g), discounted with the final year. Cash flows arrive at year end. Equity value = enterprise value &minus; net debt. A calculator shows what your assumptions imply; it does not test whether they are right. Terminal value is usually most of the answer, so read the sensitivity table before the headline number.</p></div>
 </div></div></div>
 <div class="split" id="institutional">
@@ -69,9 +69,9 @@
 <footer><div class="wrap">
  <div class="top four">
   <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Investment research by Karlo Weeks.</p></div>
-  <div><h4>Explore</h4><ul><li><a href="/portfolio.html">Portfolio</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/learn.html">Learn</a></li><li><a href="/course.html">Course</a></li><li><a href="/about.html">About Karlo</a></li></ul></div>
-  <div><h4>Useful</h4><ul><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="mailto:karlo.weeks@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/karloweeks/">LinkedIn</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+  <div><p class="fh">Explore</p><ul><li><a href="/portfolio.html">My portfolio</a></li><li><a href="/tracker.html">Portfolio tracker</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/learn.html">Learn</a></li><li><a href="/course.html">Course</a></li><li><a href="/about.html">About Karlo</a></li></ul></div>
+  <div><p class="fh">Useful</p><ul><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li></ul></div>
+  <div><p class="fh">Contact</p><ul><li><a href="mailto:karlo.weeks@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/karloweeks/">LinkedIn</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
  </div>
  <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>
 </div></footer>

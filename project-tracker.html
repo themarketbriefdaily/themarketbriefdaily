@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the portfolio tracker works | The Market Brief Daily</title>
+<meta name="description" content="A free portfolio tracker for UK investors: what it measures, how the calculations were tested and what it cannot do.">
+<link rel="stylesheet" href="/assets/mbd.css?v=20">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://themarketbriefdaily.com/project-tracker.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="How the portfolio tracker works | The Market Brief Daily"><meta property="og:description" content="A free portfolio tracker for UK investors: what it measures, how the calculations were tested and what it cannot do."><meta property="og:url" content="https://themarketbriefdaily.com/project-tracker.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><style>.lim{list-style:none;margin-top:14px;border-top:2px solid var(--ink)}.lim li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--ink2);max-width:78ch}.lim b{color:var(--ink)}</style><script src="/assets/nav.js?v=20" defer></script></head>
+<body>
+<a class="vh" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
+ <a class="mcr" href="/course.html">Course</a>
+ <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+ <nav class="menu" id="menu" aria-label="Main"><a href="/portfolio.html">Portfolio</a><a href="/tracker.html">Tracker</a><a href="/projects.html" aria-current="true">Projects</a><a href="/learn.html">Learn</a><a href="/course.html" class="cr">Course</a><a href="/about.html">About</a><a class="sr" href="/search.html">Search</a></nav>
+</div></header>
+
+<main id="main">
+<div class="phead"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/projects.html">Projects</a> / Portfolio tracker</div><h1>Portfolio tracker</h1><p>A free web app that measures returns properly, compares them with an index fund and shows where the risk comes from.</p></div></div>
+<div class="sec"><div class="wrap page">
+<nav class="toc" aria-label="On this page"><a href="#summary">Summary</a><a href="#why">Why it exists</a><a href="#measure">What it measures</a><a href="#data">Prices</a><a href="#tests">Testing</a><a href="#privacy">Privacy</a><a href="#limits">Limits</a></nav>
+<div>
+<div class="blk" id="summary">
+ <div class="facts"><div><span>Investments with prices</span><b>157</b><small>UK and US shares, funds and trusts</small></div><div><span>Test portfolios</span><b>40</b><small>random trades, checked against a second program</small></div><div><span>Largest difference</span><b>under 1p</b><small>on portfolios worth thousands</small></div><div><span>Data sent to the site</span><b>None</b><small>trades and notes stay in the browser</small></div></div>
+ <p style="margin-top:24px"><a class="btn" href="/tracker.html">Open the tracker</a></p>
+ <p style="margin-top:26px;max-width:none"><img src="/assets/images/tracker.webp" width="1080" height="780" alt="The overview page with an example portfolio" style="width:100%;height:auto;border-radius:20px;display:block"></p>
+</div>
+<div class="blk" id="why"><h2>Why it exists</h2><p>Broker apps show a gain in pounds and a percentage. Neither tells you whether you did better than putting the same money in an index fund on the same days, and few apps show which holding is causing the ups and downs. The tracker answers those two questions first.</p></div>
+<div class="blk" id="measure"><h2>What it measures</h2>
+ <ul class="lim">
+  <li><b>Your return.</b> The internal rate of return on your own cash flows, so money added last month counts for less than money added three years ago.</li>
+  <li><b>Investment return.</b> A time-weighted return, which removes the effect of when you added or withdrew money. Funds report returns this way.</li>
+  <li><b>Index comparison.</b> Every purchase is matched with the same amount in the index fund on the same day. When you take out a share of your portfolio, the same share is sold from the index fund.</li>
+  <li><b>Risk.</b> Weekly returns in pounds over up to three years give the volatility, the link to the index and each holding's share of the ups and downs.</li>
+  <li><b>Past falls.</b> Today's mix is replayed through four market falls since 2018. The page says how much of the portfolio had prices at the time.</li>
+  <li><b>Rebalancing.</b> New money goes to the holdings furthest below their targets, with the option to sell as well.</li>
+ </ul></div>
+<div class="blk" id="data"><h2>Prices</h2><p>A scheduled job collects closing prices, splits and dividends from Yahoo Finance and saves them as small files on the site. The page loads only the files for what you own. US and euro prices are converted to pounds at that day's exchange rate, and London prices quoted in pence are converted too.</p></div>
+<div class="blk" id="tests"><h2>Testing</h2><p>The calculations were written twice. The version on the page is JavaScript, and a separate version was written in Python with pandas. Both were given 40 random portfolios with purchases, part sales, splits, dividends and two currencies, and their results agreed to a tiny fraction of a penny. The comparison found two mistakes, which are now fixed: dividends paid on a day with no closing price were being missed, and the index comparison went wrong when a purchase and a sale fell on the same day.</p><p>A further set of tests with answers worked out by hand is in the <a class="lk" href="https://github.com/themarketbriefdaily/themarketbriefdaily/tree/main/tests">site's code</a>. The code was written with Claude, an AI assistant, working to my brief.</p></div>
+<div class="blk" id="privacy"><h2>Privacy</h2><p>There is no account and no server holding portfolios. Trades, notes and targets are saved by the browser on the device you use. You can download a backup to move them to another device, and delete everything from the Activity page.</p></div>
+<div class="blk" id="limits"><h2>Limits</h2><ul class="lim"><li><b>Closing prices only.</b> Prices update several times a weekday and are not live.</li><li><b>Shares and funds outside the list</b> need their prices entered by hand, and are left out of the risk page.</li><li><b>Dividends are before tax,</b> so US dividends will be higher than the amount a UK investor receives unless they are imported from the broker.</li><li><b>Pounds only.</b> There is no option for another home currency yet.</li><li><b>Past risk is a rough guide.</b> Three calm years will make a portfolio look safer than it is.</li></ul></div>
+</div></div></div>
+</main>
+<footer><div class="wrap">
+ <div class="top four">
+  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Investment research by Karlo Weeks.</p></div>
+  <div><p class="fh">Explore</p><ul><li><a href="/portfolio.html">My portfolio</a></li><li><a href="/tracker.html">Portfolio tracker</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/learn.html">Learn</a></li><li><a href="/course.html">Course</a></li><li><a href="/about.html">About Karlo</a></li></ul></div>
+  <div><p class="fh">Useful</p><ul><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li></ul></div>
+  <div><p class="fh">Contact</p><ul><li><a href="mailto:karlo.weeks@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/karloweeks/">LinkedIn</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+ </div>
+ <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>
+</div></footer>
+</body></html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fed monitor | The Market Brief Daily</title>
 <meta name="description" content="Which way US data is pushing the Federal Reserve: the liquidity quadrant, jobs, inflation and activity indicators against simple thresholds, plus a market-timing checklist. Updated from FRED every weekday.">
-<link rel="stylesheet" href="/assets/mbd.css?v=18">
+<link rel="stylesheet" href="/assets/mbd.css?v=20">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="canonical" href="https://themarketbriefdaily.com/fed-monitor.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Fed monitor | The Market Brief Daily"><meta property="og:description" content="Which way US data is pushing the Federal Reserve, updated every weekday."><meta property="og:url" content="https://themarketbriefdaily.com/fed-monitor.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <style>
@@ -61,14 +61,14 @@
  .quad{grid-template-columns:28px 1fr 1fr}.qc{min-height:0;padding:14px}.qc b{font-size:30px}.qc p{display:none}
  .row .val{font-size:22px}.spark{width:120px}
 }
-</style><script src="/assets/nav.js?v=18" defer></script></head>
+</style><script src="/assets/nav.js?v=20" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
  <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>
  <a class="mcr" href="/course.html">Course</a>
  <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
- <nav class="menu" id="menu" aria-label="Main"><a href="/portfolio.html">Portfolio</a><a href="/projects.html">Projects</a><a href="/learn.html" aria-current="true">Learn</a><a href="/course.html" class="cr">Course</a><a href="/about.html">About</a><a class="sr" href="/search.html">Search</a></nav>
+ <nav class="menu" id="menu" aria-label="Main"><a href="/portfolio.html">Portfolio</a><a href="/tracker.html">Tracker</a><a href="/projects.html">Projects</a><a href="/learn.html" aria-current="true">Learn</a><a href="/course.html" class="cr">Course</a><a href="/about.html">About</a><a class="sr" href="/search.html">Search</a></nav>
 </div></header>
 
 <main id="main">
@@ -95,9 +95,9 @@
 <footer><div class="wrap">
  <div class="top four">
   <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Investment research by Karlo Weeks.</p></div>
-  <div><h4>Explore</h4><ul><li><a href="/portfolio.html">Portfolio</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/learn.html">Learn</a></li><li><a href="/course.html">Course</a></li><li><a href="/about.html">About Karlo</a></li></ul></div>
-  <div><h4>Useful</h4><ul><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="mailto:karlo.weeks@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/karloweeks/">LinkedIn</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
+  <div><p class="fh">Explore</p><ul><li><a href="/portfolio.html">My portfolio</a></li><li><a href="/tracker.html">Portfolio tracker</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/learn.html">Learn</a></li><li><a href="/course.html">Course</a></li><li><a href="/about.html">About Karlo</a></li></ul></div>
+  <div><p class="fh">Useful</p><ul><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li></ul></div>
+  <div><p class="fh">Contact</p><ul><li><a href="mailto:karlo.weeks@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/karloweeks/">LinkedIn</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
  </div>
  <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>
 </div></footer>
@@ -150,7 +150,7 @@ fetch('/data/fed-monitor.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
     <div><dt>Last rate move</dt><dd>${lm?(lm.dir==='cut'?'Cut':'Hike')+' to '+lm.to.toFixed(2)+'% on '+day(lm.date):'–'}</dd></div>
     <div><dt>Balance sheet, last ${bsd.weeks||'–'} weeks</dt><dd>${bsd.changePct!=null?(bsd.changePct>0?'+':'')+bsd.changePct.toFixed(2)+'% ('+bsd.dir+')':'–'}</dd></div>
     <div><dt>10-year minus 2-year Treasury</dt><dd>${t10&&t2?((t10.value-t2.value)*100).toFixed(0)+' bp ('+t10.value.toFixed(2)+'% / '+t2.value.toFixed(2)+'%)':'–'}</dd></div>
-    <div><dt>Data refreshed</dt><dd>${new Date(D.asOf).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})} UTC</dd></div>
+    <div><dt>Data refreshed</dt><dd>${new Date(D.asOf).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})} UTC</dd></div>${D.kept&&D.kept.length?`<div><dt>Fed rate, balance sheet and surveys</dt><dd>Last read ${new Date(D.keptFrom).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</dd></div>`:''}
    </dl>
   </div>
  </div>

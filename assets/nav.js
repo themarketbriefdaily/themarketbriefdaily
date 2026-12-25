@@ -45,3 +45,6 @@ const open=()=>{if(!dlg){dlg=mk('dialog','qs','<form method="dialog"><label clas
 sl.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||!window.HTMLDialogElement)return;e.preventDefault();open()});sl.title='Search (press /)';
 addEventListener('keydown',e=>{const t=e.target,ty=t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);if((e.key==='/'&&!ty&&!e.ctrlKey&&!e.metaKey)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();if(!dlg||!dlg.open)open()}});
 })();
+
+/* Coloured table cells: use whichever of dark or white text is easier to read. */
+addEventListener('load',()=>document.querySelectorAll('td[style*="background"]').forEach(t=>{const m=getComputedStyle(t).backgroundColor.match(/[\d.]+/g);if(!m||m[3]==='0')return;const a=m[3]==null?1:+m[3],l=m.slice(0,3).map(v=>(v*a+255*(1-a))/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4),L=.2126*l[0]+.7152*l[1]+.0722*l[2];t.style.color=1.05/(L+.05)>(L+.05)/.0552?'#fff':'#0B1030'}));

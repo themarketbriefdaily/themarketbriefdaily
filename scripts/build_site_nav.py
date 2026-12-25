@@ -6,21 +6,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "18"
-NAV = [("Portfolio", "/portfolio.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("Course", "/course.html"), ("About", "/about.html")]
+V = "20"
+NAV = [("Portfolio", "/portfolio.html"), ("Tracker", "/tracker.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("Course", "/course.html"), ("About", "/about.html")]
 FOOT = [
-    ("Explore", [("/portfolio.html", "Portfolio"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/course.html", "Course"), ("/about.html", "About Karlo")]),
+    ("Explore", [("/portfolio.html", "My portfolio"), ("/tracker.html", "Portfolio tracker"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/course.html", "Course"), ("/about.html", "About Karlo")]),
     ("Useful", [("/methodology.html", "How I test ideas"), ("/fed-monitor.html", "Fed monitor"), ("/glossary.html", "Glossary"), ("/tools/dcf.html", "DCF calculator")]),
     ("Contact", [("mailto:karlo.weeks@gmail.com", "Email"), ("https://www.linkedin.com/in/karloweeks/", "LinkedIn"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
 SEQ = [("project-transmedics.html", "TransMedics"), ("project-nvidia.html", "Nvidia"), ("project-staples.html", "Consumer staples"), ("project-shell.html", "Shell"), ("project-unilever.html", "Unilever"), ("project-harbour.html", "Project Harbour"),
-       ("project-regimes.html", "Equity-bond correlation"), ("quant/v5c.html", "v5c strategy"), ("quant/gotobi.html", "Gotobi strategy")]
+       ("project-tracker.html", "Portfolio tracker"), ("project-regimes.html", "Equity-bond correlation"), ("quant/v5c.html", "v5c strategy"), ("quant/gotobi.html", "Gotobi strategy")]
 
 
 def section(f):
     if f == "course.html": return "Course"
     if f.startswith(("courses/", "tools/", "learn", "glossary", "fed-monitor")): return "Learn"
     if f == "portfolio.html": return "Portfolio"
+    if f == "tracker.html": return "Tracker"
     if f in ("about.html", "disclaimer.html"): return "About"
     if f.startswith(("quant/", "project", "posts")) or f == "methodology.html": return "Projects"
     return None
@@ -35,7 +36,7 @@ def header(f):
 
 
 def footer():
-    cols = "".join(f'\n  <div><h4>{t}</h4><ul>' + "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in ls) + "</ul></div>" for t, ls in FOOT)
+    cols = "".join(f'\n  <div><p class="fh">{t}</p><ul>' + "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in ls) + "</ul></div>" for t, ls in FOOT)
     return ('<footer><div class="wrap">\n <div class="top four">\n  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>'
             '<p>Investment research by Karlo Weeks.</p></div>' + cols +
             '\n </div>\n <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. '

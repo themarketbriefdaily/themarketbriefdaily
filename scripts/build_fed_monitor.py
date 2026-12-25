@@ -79,6 +79,52 @@ def fetch(sid):
     return []
 
 
+BLS = {"unrate": "LNS14000000", "payems": "CES0000000001", "cpi": "CUSR0000SA0", "core_cpi": "CUSR0000SA0L1E", "ppi": "WPSFD4"}
+
+
+def backups():
+    """The same figures from the agencies that publish them, for when FRED ignores this server (it blocks many cloud hosts)."""
+    out, y = {}, dt.date.today().year
+    try:  # Bureau of Labor Statistics, public API, no key
+        body = json.dumps({"seriesid": list(BLS.values()), "startyear": str(y - 3), "endyear": str(y)}).encode()
+        req = urllib.request.Request("https://api.bls.gov/publicAPI/v1/timeseries/data/", data=body, headers={**UA, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            got = json.loads(r.read())
+        names = {v: k for k, v in BLS.items()}
+        for s in got.get("Results", {}).get("series", []):
+            rows = []
+            for o in s["data"]:
+                try:
+                    if o["period"][1:] != "13":
+                        rows.append((f"{o['year']}-{o['period'][1:]}-01", float(o["value"].replace(",", ""))))
+                except ValueError:
+                    pass
+            if rows:
+                out[names[s["seriesID"]]] = sorted(rows)
+    except Exception as e:  # noqa: BLE001
+        print("  BLS:", e)
+    rates = {"dgs10": [], "dgs2": []}
+    for year in (y - 1, y):  # US Treasury, daily par yields
+        try:
+            url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+                   f"{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv")
+            for row in csv.DictReader(io.StringIO(get(url))):
+                d = dt.datetime.strptime(row["Date"], "%m/%d/%Y").date().isoformat()
+                for k, c in (("dgs10", "10 Yr"), ("dgs2", "2 Yr")):
+                    if row.get(c):
+                        rates[k].append((d, float(row[c])))
+        except Exception as e:  # noqa: BLE001
+            print(f"  Treasury {year}:", e)
+    out.update({k: sorted(v) for k, v in rates.items() if v})
+    try:  # VIX close
+        from fetch_data import yahoo_chart
+        h = yahoo_chart("^VIX", "5y", "1d")
+        out["vix"] = [(d, h["closes"][d]) for d in h["dates"]]
+    except Exception as e:  # noqa: BLE001
+        print("  VIX:", e)
+    return {k: v for k, v in out.items() if v}
+
+
 def at_or_before(s, d):
     v = [x for x in s if x[0] <= d]
     return v[-1] if v else None
@@ -149,9 +195,20 @@ def main():
     for n, (k, sid) in enumerate(SERIES.items()):
         raw[k] = fetch(sid)
         if n == 1 and not raw["fedfunds"] and not raw["balance"]:
-            print("FRED is not answering from this connection; keeping the previous Fed monitor data.")
-            sys.exit(1)
+            print("FRED is not answering from this connection; using the agencies' own data where possible.")
+            break
         print(f"  {k:11} {sid:20} {len(raw[k])} obs" + (f", latest {raw[k][-1]}" if raw[k] else " FAILED"))
+
+    old = json.loads(OUT.read_text()) if OUT.exists() else {}
+    if not raw["fedfunds"]:
+        raw = {k: raw.get(k) or [] for k in SERIES}
+        got = backups()
+        for k, v in got.items():
+            raw[k] = raw[k] or v
+            print(f"  {k:11} backup source {len(v)} obs, latest {v[-1]}")
+        if not got or not old:
+            print("No backup source answered; keeping the previous Fed monitor data.")
+            sys.exit(1)
 
     inputs = json.loads(INPUTS.read_text()) if INPUTS.exists() else {}
     T, E, N = "tighten", "ease", "neutral"
@@ -222,6 +279,9 @@ def main():
                   lambda v: band(v, 70, 90, (E, "Weak consumer mood"), (N, "Neutral consumer mood"), (T, "Strong consumer mood")), 1,
                   note="Substitute for the Conference Board index, which is licensed. Different scale (1966 = 100, long-run average about 85), so the video's 100–120 band is rescaled."),
     ]
+    was = {i["key"]: i for i in old.get("indicators", []) if not i.get("missing")}
+    kept = [i["key"] for i in ind if i.get("missing") and i["key"] in was]
+    ind = [was[i["key"]] if i["key"] in kept else i for i in ind]
     t = sum(1 for i in ind if i.get("signal") == T)
     e = sum(1 for i in ind if i.get("signal") == E)
     lean = "tightening" if t - e >= 2 else ("easing" if e - t >= 2 else "balanced")
@@ -238,6 +298,10 @@ def main():
         "dgs2": d2 and {"date": d2[0], "value": d2[1]},
     }
 
+    for k, v in markets.items():
+        if not v and old.get("markets", {}).get(k):
+            markets[k] = old["markets"][k]; kept.append(k)
+
     # ---- five boxes and traps ----
     md = inputs.get("marginDebt", {})
     margin_fall = None
@@ -253,7 +317,7 @@ def main():
          "detail": (f"Last move: {last_move['dir']} to {last_move['to']:.2f}% on {nice(last_move['date'])}" if last_move else "No recent move")},
         {"name": "Margin debt is falling (deleveraging)", "ok": margin_fall,
          "detail": (f"FINRA: ${md.get('latestBn'):,.0f}bn in {md.get('latestMonth')} vs ${md.get('previousBn'):,.0f}bn in {md.get('previousMonth')}"
-                    if margin_fall is not None else "Enter the last two FINRA months in fed-monitor-inputs.json")},
+                    if margin_fall is not None else "FINRA publishes this monthly. I have not added the latest figures yet.")},
         {"name": "A clear leading sector", "ok": ls.get("leading"),
          "detail": (ls.get("name", "") + (" — " + ls["note"] if ls.get("note") else "")) or "Your judgement"},
         {"name": "The leaders are beating earnings estimates", "ok": eb.get("value"), "detail": eb.get("note") or "Your judgement"},
@@ -279,6 +343,15 @@ def main():
         "indicators": ind, "markets": markets, "boxes": boxes, "traps": traps,
         "inputsUpdated": inputs.get("updated"),
     }
+    if kept or not ff:  # anything FRED alone publishes stays at its last reading, and the page says so
+        if not ff:
+            out["quadrant"] = old["quadrant"]
+            boxes[1] = old["boxes"][1]
+        if not hy:
+            traps[0] = old["traps"][0]
+        out["kept"] = sorted(set(kept)) + ([] if ff else ["fedfunds", "balance"])
+        out["keptFrom"] = old.get("keptFrom") if old.get("kept") else old.get("asOf")
+        out["source"] = "Bureau of Labor Statistics, US Treasury and Cboe, with earlier figures from FRED"
     missing = [i["key"] for i in ind if i.get("missing")]
     if len(missing) > 6:
         print("Too many series failed; keeping the previous file.", missing)
