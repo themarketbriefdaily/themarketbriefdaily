@@ -68,7 +68,7 @@ def main():
         s = re.sub(r'<footer><div class="wrap">.*?</footer>', lambda m: footer(), s, count=1, flags=re.S)
         s = re.sub(r"mbd\.css\?v=\d+", f"mbd.css?v={V}", s)
         s = re.sub(r'\s*<script src="/assets/nav\.js[^>]*></script>', "", s)
-        if 'class="hdr"' in s: s = s.replace("</head>", f'<script src="/assets/nav.js?v={V}" defer></script></head>', 1)
+        if 'class="hdr"' in s and f != "course.html": s = s.replace("</head>", f'<script src="/assets/nav.js?v={V}" defer></script></head>', 1)
         if 'id="main"' not in s: s = re.sub(r'<main(?![^>]*\bid=)', '<main id="main"', s, count=1)  # skip link target
         for i, (sf, t) in enumerate(SEQ):
             if sf != f: continue
