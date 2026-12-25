@@ -35,7 +35,7 @@ function example() {
 }
 async function start(own) {
   eg = !own; if (own) { let x = null; try { x = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} st = Object.assign(fresh(), x || {}); st.opt = Object.assign(fresh().opt, st.opt); if (!BEN.some(b => b[0] === st.opt.b)) st.opt.b = BEN[0][0]; }
-  else { st = example(); const p = st.plan; st.trades = p.map(t => ({ s: t.s })); await load(); st.trades = p.map((t, i) => { const s = S[t.s], d = TC.toDay(t.d), v = TC.at(s, d) * TC.rate(fx, s.c, d); return { s: t.s, d: t.d, k: t.k, q: +(t.amount / v).toFixed(4), p: +TC.at(s, d).toFixed(4), c: s.c, tot: t.amount, n: i }; }); }
+  else { st = example(); const pl = st.plan; st.trades = pl.map(t => ({ s: t.s })); await load(); st.trades = pl.map((t, i) => { const s = S[t.s], d = TC.toDay(t.d), p = TC.at(s, d) * s.sp.reduce((a, [x, r]) => x > d ? a * r : a, 1) /* the price paid that day, before later splits */, v = p * TC.rate(fx, s.c, d); return { s: t.s, d: t.d, k: t.k, q: +(t.amount / v).toFixed(4), p: +p.toFixed(4), c: s.c, tot: t.amount, n: i }; }); }
   await refresh();
 }
 const saved = () => { try { const x = JSON.parse(localStorage.getItem(KEY)); return !!(x && x.trades && x.trades.length); } catch (e) { return false; } };

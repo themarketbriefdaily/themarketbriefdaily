@@ -38,7 +38,6 @@ IITU.L|iShares S&P 500 Technology|Fund|Technology|United States
 3USL.L|WisdomTree S&P 500 3x Leveraged|Fund|Leveraged|United States
 SEMI.L|iShares Global Semiconductors|Fund|Technology|World
 SMGB.L|VanEck Semiconductors|Fund|Technology|World
-INRG.L|iShares Clean Energy|Fund|Energy|World
 ISF.L|iShares FTSE 100 (Dist)|Fund|Broad market|United Kingdom
 VUKE.L|Vanguard FTSE 100 (Dist)|Fund|Broad market|United Kingdom
 VUKG.L|Vanguard FTSE 100 (Acc)|Fund|Broad market|United Kingdom
@@ -170,6 +169,7 @@ RMV.L|Rightmove|Share|Communication|United Kingdom
 BTC-GBP|Bitcoin|Crypto|Crypto|World
 ETH-GBP|Ethereum|Crypto|Crypto|World"""
 ROWS = [r.split("|") for r in U.splitlines()]
+FUNDS = {r[0] for r in ROWS if r[2] in ("Fund", "Bonds", "Cash funds") and r[3] != "Leveraged"}
 
 
 def fname(sym):
@@ -198,7 +198,30 @@ def rows(c):
     px, pt = m.get("regularMarketPrice"), m.get("regularMarketTime")
     if px and pt and (not got or (pt + off) // 86400 >= max(got)):
         got[(pt + off) // 86400] = float(px)
-    return sorted(got.items())
+    return clean(sorted(got.items()), m.get("symbol", ""))
+
+
+def clean(r, sym):
+    """Yahoo sometimes puts a London fund's dollar price (or a price 100 times too small) in with its pound prices.
+    Remove single days like that, and start the history after any older stretch in the wrong unit."""
+    if not sym.endswith(".L"):
+        return r
+    cut = max((i for i in range(1, len(r)) if not 0.05 < r[i][1] / r[i - 1][1] < 20 and all(abs(r[j][1] / r[i][1] - 1) < .3 for j in range(i, min(i + 5, len(r))))), default=0)
+    r = r[cut:]
+    if sym in FUNDS:  # a broad fund does not move this far in a day and stay there, so the price before it was in dollars
+        r = r[max((i for i in range(1, len(r) - 1) if not 0.84 < r[i][1] / r[i - 1][1] < 1.19 and 0.94 < r[i + 1][1] / r[i][1] < 1.06), default=0):]
+    out = r[:1]
+    for i in range(1, len(r)):
+        k = r[i][1] / out[-1][1]
+        odd = k > 1.12 or k < 0.88
+        low = 1.12 if sym in FUNDS else 1.15
+        if odd and i + 1 < len(r) and abs(r[i + 1][1] / out[-1][1] - 1) < 0.05 and (low < k < 1.5 or 0.66 < k < 0.87 or k > 20 or k < 0.05):
+            continue
+        # newest price: nothing after it to compare with, so hold back a jump that a broad fund would not make
+        if i + 1 == len(r) and sym in FUNDS and not 0.82 < k < 1.18:
+            continue
+        out.append(r[i])
+    return out
 
 
 def money(c):
