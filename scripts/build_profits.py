@@ -26,12 +26,7 @@ def fetch(sym):
         got[k] = [(v["asOfDate"], v["reportedValue"]["raw"], v.get("currencyCode")) for v in x.get(k) or [] if v]
     y, t, s = (got[k] for k in TYPES.split(","))
     y, t, s = y[-4:], t[-1], s[-1]
-    shares = s[1]
-    px = ROOT / "data" / "px" / f"{sym}.json"  # a split after the last accounts changes the share count
-    if px.exists():
-        for day, ratio in json.loads(px.read_text()).get("sp", []):
-            if day > (dt.date.fromisoformat(s[0]) - dt.date(1970, 1, 1)).days:
-                shares *= ratio
+    shares = s[1]  # Yahoo already restates past share counts for later splits, so no adjustment is needed
     return row(sym, [round(v[1] / 1e6) for v in y], y[-1][0][:7], round(t[1] / 1e6), t[0][:7], round(shares / 1e6), t[2])
 
 
