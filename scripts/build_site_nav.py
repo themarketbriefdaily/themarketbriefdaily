@@ -6,11 +6,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "21"
+V = "22"
 NAV = [("Portfolio", "/portfolio.html"), ("Newsletter", "/newsletter.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("Course", "/course.html"), ("About", "/about.html")]
 FOOT = [
     ("Explore", [("/portfolio.html", "My portfolio"), ("/newsletter.html", "Newsletter"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/course.html", "Course"), ("/about.html", "About Karlo")]),
-    ("Useful", [("/methodology.html", "How I test ideas"), ("/fed-monitor.html", "Fed monitor"), ("/glossary.html", "Glossary"), ("/tools/dcf.html", "DCF calculator"), ("/tracker.html", "Portfolio tracker")]),
+    ("Useful", [("/what-the-price-assumes.html", "What the price assumes"), ("/methodology.html", "How I test ideas"), ("/fed-monitor.html", "Fed monitor"), ("/glossary.html", "Glossary"), ("/tools/dcf.html", "DCF calculator"), ("/tracker.html", "Portfolio tracker")]),
     ("Contact", [("mailto:karlo.weeks@gmail.com", "Email"), ("https://www.linkedin.com/in/karloweeks/", "LinkedIn"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
 SEQ = [("project-transmedics.html", "TransMedics"), ("project-nvidia.html", "Nvidia"), ("project-staples.html", "Consumer staples"), ("project-shell.html", "Shell"), ("project-unilever.html", "Unilever"), ("project-harbour.html", "Project Harbour"),
@@ -21,7 +21,7 @@ def section(f):
     if f == "course.html": return "Course"
     if f.startswith(("courses/", "tools/", "learn", "glossary", "fed-monitor")): return "Learn"
     if f == "portfolio.html": return "Portfolio"
-    if f == "tracker.html": return "Learn"
+    if f in ("tracker.html", "what-the-price-assumes.html"): return "Learn"
     if f == "newsletter.html" or f.startswith("posts/"): return "Newsletter"
     if f in ("about.html", "disclaimer.html"): return "About"
     if f.startswith(("quant/", "project", "posts")) or f == "methodology.html": return "Projects"

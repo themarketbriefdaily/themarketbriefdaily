@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DCF valuation calculator | The Market Brief Daily</title>
 <meta name="description" content="Free discounted cash flow calculator with a WACC and terminal growth sensitivity table. No sign-up.">
-<link rel="stylesheet" href="/assets/mbd.css?v=21">
+<link rel="stylesheet" href="/assets/mbd.css?v=22">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="canonical" href="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="DCF valuation calculator | The Market Brief Daily"><meta property="og:description" content="Free discounted cash flow calculator with a WACC and terminal growth sensitivity table. No sign-up."><meta property="og:url" content="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=21" defer></script></head>
+<link rel="canonical" href="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="DCF valuation calculator | The Market Brief Daily"><meta property="og:description" content="Free discounted cash flow calculator with a WACC and terminal growth sensitivity table. No sign-up."><meta property="og:url" content="https://themarketbriefdaily.com/tools/dcf.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=22" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
@@ -33,7 +33,7 @@
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin-bottom:24px}
 .kp div{background:#fff;padding:14px 16px}.kp small{display:block;font-size:12px;color:var(--ink2)}.kp b{display:block;font-family:Newsreader,Georgia,serif;font-size:26px;color:var(--ink);margin-top:2px}
 .kp .main{background:var(--ink)}.kp .main small{color:#bcd0c8}.kp .main b{color:#fff}
-.up{color:#2F4BFF}.dn{color:#C2391B}
+.up{color:#1F47D6}.dn{color:#C2391B}
 .nt{font-size:13px;color:var(--ink2);max-width:70ch;margin-top:14px}.err{color:#C2391B;font-size:14px;min-height:20px}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl thead th{border-bottom:2px solid var(--ink)}
 .tbl td.cur{outline:2px solid var(--brass);outline-offset:-2px;font-weight:600}
@@ -70,7 +70,7 @@
  <div class="top four">
   <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Investment research by Karlo Weeks.</p></div>
   <div><p class="fh">Explore</p><ul><li><a href="/portfolio.html">My portfolio</a></li><li><a href="/newsletter.html">Newsletter</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/learn.html">Learn</a></li><li><a href="/course.html">Course</a></li><li><a href="/about.html">About Karlo</a></li></ul></div>
-  <div><p class="fh">Useful</p><ul><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li><li><a href="/tracker.html">Portfolio tracker</a></li></ul></div>
+  <div><p class="fh">Useful</p><ul><li><a href="/what-the-price-assumes.html">What the price assumes</a></li><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li><li><a href="/tracker.html">Portfolio tracker</a></li></ul></div>
   <div><p class="fh">Contact</p><ul><li><a href="mailto:karlo.weeks@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/karloweeks/">LinkedIn</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
  </div>
  <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>
@@ -88,7 +88,7 @@ $('er').textContent=bad;if(bad){return}
 var b=run(p.wc,p.tg,p),k='<div class="main"><small>Value per share</small><b>'+fm(b.ps,2)+'</b></div><div><small>Enterprise value (m)</small><b>'+fm(b.ev)+'</b></div><div><small>Equity value (m)</small><b>'+fm(b.eq)+'</b></div><div><small>Terminal value share of EV</small><b>'+fm(100*b.pvt/b.ev)+'%</b></div>';
 if(p.px){var u=b.ps/p.px-1;k+='<div><small>Versus current price</small><b class="'+(u>=0?'up':'dn')+'">'+(u>=0?'+':'')+fm(100*u,1)+'%</b></div>'}$('kp').innerHTML=k;
 var lab=b.F.map(function(x){return 'Y'+x.t}).concat(['Terminal']),val=b.F.map(function(x){return x.d}).concat([b.pvt]);
-MBD.bar($('ch'),{labels:lab,series:[{name:'Present value',color:'#2F4BFF',colors:val.map(function(_,i){return i==val.length-1?'#FF6B4A':'#2F4BFF'}),values:val}],fmt:function(v){return fm(v)},valueLabels:b.F.length<=6});
+MBD.bar($('ch'),{labels:lab,series:[{name:'Present value',color:'#1F47D6',colors:val.map(function(_,i){return i==val.length-1?'#FF6B4A':'#1F47D6'}),values:val}],fmt:function(v){return fm(v)},valueLabels:b.F.length<=6});
 var ws=[-2,-1,0,1,2].map(function(i){return p.wc+i*0.01}),gs=[-1,-.5,0,.5,1].map(function(i){return p.tg+i*0.01}),h='<table class="tbl"><thead><tr><th>WACC \\ g</th>'+gs.map(function(g){return '<th>'+fm(g*100,1)+'%</th>'}).join('')+'</tr></thead><tbody>';
 ws.forEach(function(w,i){h+='<tr><td>'+fm(w*100,1)+'%</td>';gs.forEach(function(g,j){h+=(w>g)?'<td class="'+(i==2&&j==2?'cur':'')+'">'+fm(run(w,g,p).ps,2)+'</td>':'<td>n/a</td>'});h+='</tr>'});$('sens').innerHTML=h+'</tbody></table>';
 var q='<table class="tbl"><thead><tr><th>Year</th><th>Revenue</th><th>EBIT</th><th>NOPAT</th><th>Reinvestment</th><th>FCF</th><th>PV of FCF</th></tr></thead><tbody>';b.F.forEach(function(x){q+='<tr><td>'+x.t+'</td><td>'+fm(x.r)+'</td><td>'+fm(x.e)+'</td><td>'+fm(x.n)+'</td><td>'+fm(x.c)+'</td><td>'+fm(x.f)+'</td><td>'+fm(x.d)+'</td></tr>'});

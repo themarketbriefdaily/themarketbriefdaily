@@ -47,4 +47,4 @@ addEventListener('keydown',e=>{const t=e.target,ty=t.isContentEditable||/^(INPUT
 })();
 
 /* Coloured table cells: use whichever of dark or white text is easier to read. */
-addEventListener('load',()=>document.querySelectorAll('td[style*="background"]').forEach(t=>{const m=getComputedStyle(t).backgroundColor.match(/[\d.]+/g);if(!m||m[3]==='0')return;const a=m[3]==null?1:+m[3],l=m.slice(0,3).map(v=>(v*a+255*(1-a))/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4),L=.2126*l[0]+.7152*l[1]+.0722*l[2];t.style.color=1.05/(L+.05)>(L+.05)/.0552?'#fff':'#0B1030'}));
+addEventListener('load',()=>document.querySelectorAll('td[style*="background"]').forEach(t=>{const m=getComputedStyle(t).backgroundColor.match(/[\d.]+/g);if(!m||m[3]==='0')return;const a=m[3]==null?1:+m[3],l=m.slice(0,3).map(v=>(v*a+255*(1-a))/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4),L=.2126*l[0]+.7152*l[1]+.0722*l[2];t.style.color=1.05/(L+.05)>(L+.05)/.0552?'#fff':'#0B1736'}));

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bond yield calculator | The Market Brief Daily</title>
 <meta name="description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity.">
-<link rel="stylesheet" href="/assets/mbd.css?v=21">
+<link rel="stylesheet" href="/assets/mbd.css?v=22">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="canonical" href="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Bond yield calculator | The Market Brief Daily"><meta property="og:description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity."><meta property="og:url" content="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=21" defer></script></head>
+<link rel="canonical" href="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Bond yield calculator | The Market Brief Daily"><meta property="og:description" content="Free bond calculator: yield to maturity, duration, convexity, real yield and price sensitivity."><meta property="og:url" content="https://themarketbriefdaily.com/tools/bond-yield.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=22" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
@@ -33,7 +33,7 @@
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin-bottom:24px}
 .kp div{background:#fff;padding:14px 16px}.kp small{display:block;font-size:12px;color:var(--ink2)}.kp b{display:block;font-family:Newsreader,Georgia,serif;font-size:26px;color:var(--ink);margin-top:2px}
 .kp .main{background:var(--ink)}.kp .main small{color:#bcd0c8}.kp .main b{color:#fff}
-.up{color:#2F4BFF}.dn{color:#C2391B}
+.up{color:#1F47D6}.dn{color:#C2391B}
 .nt{font-size:13px;color:var(--ink2);max-width:70ch;margin-top:14px}.err{color:#C2391B;font-size:14px;min-height:20px}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl thead th{border-bottom:2px solid var(--ink)}
 .tbl td.cur{outline:2px solid var(--brass);outline-offset:-2px;font-weight:600}
@@ -62,7 +62,7 @@
  <div class="top four">
   <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a><p>Investment research by Karlo Weeks.</p></div>
   <div><p class="fh">Explore</p><ul><li><a href="/portfolio.html">My portfolio</a></li><li><a href="/newsletter.html">Newsletter</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/learn.html">Learn</a></li><li><a href="/course.html">Course</a></li><li><a href="/about.html">About Karlo</a></li></ul></div>
-  <div><p class="fh">Useful</p><ul><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li><li><a href="/tracker.html">Portfolio tracker</a></li></ul></div>
+  <div><p class="fh">Useful</p><ul><li><a href="/what-the-price-assumes.html">What the price assumes</a></li><li><a href="/methodology.html">How I test ideas</a></li><li><a href="/fed-monitor.html">Fed monitor</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/tools/dcf.html">DCF calculator</a></li><li><a href="/tracker.html">Portfolio tracker</a></li></ul></div>
   <div><p class="fh">Contact</p><ul><li><a href="mailto:karlo.weeks@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/karloweeks/">LinkedIn</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/disclaimer.html#privacy">Privacy</a></li></ul></div>
  </div>
  <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>
@@ -80,7 +80,7 @@ var r=y/m,mac=0,cx=0,pvt=0;for(var k=1;k<=n;k++){var f=cf+(k==n?F:0),d=f/Math.po
 mac=mac/pvt/m;var mod=mac/(1+r);cx=cx/pvt/(m*m);var cy=F*c/P,real=(1+y)/(1+inf)-1,up=pv(y+.01,cf,n,m,F)/P-1,dn=pv(y-.01,cf,n,m,F)/P-1;
 $('kp').innerHTML='<div class="main"><small>Yield to maturity</small><b>'+fm(y*100,2)+'%</b></div><div><small>Current yield</small><b>'+fm(cy*100,2)+'%</b></div><div><small>Real yield (Fisher)</small><b>'+fm(real*100,2)+'%</b></div><div><small>Macaulay duration (years)</small><b>'+fm(mac,2)+'</b></div><div><small>Modified duration</small><b>'+fm(mod,2)+'</b></div><div><small>Convexity</small><b>'+fm(cx,1)+'</b></div><div><small>Price if yield +1pp</small><b class="dn">'+fm(up*100,1)+'%</b></div><div><small>Price if yield &minus;1pp</small><b class="up">+'+fm(dn*100,1)+'%</b></div>';
 var xs=[],ys=[];for(var j=-3;j<=3;j+=1){var yy=y+j/100;if(yy>-0.4){xs.push(yy);ys.push(pv(yy,cf,n,m,F))}}
-MBD.line($('ch'),{x:xs,series:[{name:'Bond price',color:'#2F4BFF',values:ys}],fmt:function(v){return fm(v,1)},xfmt:function(v){return fm(v*100,1)+'%'},xlabel:'Yield to maturity',free:true,every:2,ref:[{x:y,label:'Your yield'}]})}
+MBD.line($('ch'),{x:xs,series:[{name:'Bond price',color:'#1F47D6',values:ys}],fmt:function(v){return fm(v,1)},xfmt:function(v){return fm(v*100,1)+'%'},xlabel:'Yield to maturity',free:true,every:2,ref:[{x:y,label:'Your yield'}]})}
 document.getElementById('f').addEventListener('input',go);window.addEventListener('load',go)})();
 const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>s&&io.observe(s));

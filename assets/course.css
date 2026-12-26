@@ -34,8 +34,8 @@
 :root{ --accent:#2f5fd0; --accent-soft:#eaf0fc; }
 
 /* generic progress bar */
-.pbar{ height:7px; background:var(--line); border-radius:99px; overflow:hidden; }
-.pbar > i{ display:block; height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .5s var(--ease); }
+.pbar{ height:7px; background:var(--line); border-radius:4px; overflow:hidden; }
+.pbar > i{ display:block; height:100%; width:0; background:var(--accent); border-radius:4px; transition:width .5s var(--ease); }
 .is-complete .pbar > i{ background:var(--green); }
 
 /* ─────────────────────────────────────────────────────────────
@@ -60,7 +60,7 @@
 .lesson-meta .cfa-badge{ margin-left:9px; vertical-align:middle; }
 .course-card .cc-badge{
   display:inline-flex; align-items:center; justify-content:center;
-  width:42px; height:42px; border-radius:10px; flex-shrink:0;
+  width:42px; height:42px; border-radius:4px; flex-shrink:0;
   background:var(--accent-soft); color:var(--accent);
   font-family:'Inter Tight',sans-serif; font-weight:800; font-size:.95rem;
 }
@@ -100,7 +100,7 @@ a{ color:var(--accent); }
 .topbar .tb-progress .pbar{ width:110px; }
 .topbar .tb-progress .pct{ font-size:12.5px; font-weight:700; color:var(--accent); min-width:34px; text-align:right; }
 .topbar .menu-btn{ display:none; }
-.topbar .pill{ font-size:12px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:4px 11px; border-radius:99px; white-space:nowrap; }
+.topbar .pill{ font-size:12px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:4px 11px; border-radius:4px; white-space:nowrap; }
 
 /* ─────────────────────────────────────────────────────────────
    COURSE INDEX
@@ -142,7 +142,7 @@ a{ color:var(--accent); }
 .lesson-item .li-go{ color:var(--muted-2); font-size:18px; }
 .lesson-item:hover .li-go{ color:var(--accent); }
 .lesson-item.soon{ opacity:.6; pointer-events:none; }
-.lesson-item .tag-soon{ font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); border:1px solid var(--line); padding:3px 9px; border-radius:99px; }
+.lesson-item .tag-soon{ font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); border:1px solid var(--line); padding:3px 9px; border-radius:4px; }
 
 /* ─────────────────────────────────────────────────────────────
    LESSON: app shell with curriculum rail
@@ -160,7 +160,7 @@ a{ color:var(--accent); }
 @media(max-width:880px){
   .curric{ position:fixed; top:54px; left:0; width:min(86vw,330px); z-index:55; transform:translateX(-102%); transition:transform .28s var(--ease); box-shadow:var(--shadow); }
   .curric.open-drawer{ transform:translateX(0); }
-  .topbar .menu-btn{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; color:var(--ink); }
+  .topbar .menu-btn{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid var(--line); border-radius:4px; background:#fff; cursor:pointer; color:var(--ink); }
   .scrim{ display:block; position:fixed; inset:54px 0 0; background:rgba(15,22,35,.32); opacity:0; pointer-events:none; transition:opacity .25s; z-index:54; }
   .scrim.show{ opacity:1; pointer-events:auto; }
 }
@@ -209,7 +209,7 @@ a{ color:var(--accent); }
 }
 .cl-topic:hover{ color:var(--ink); background:var(--rail-2); }
 .cl-topic.active{ color:var(--accent); border-left-color:var(--accent); font-weight:600; }
-.tag-soon{ font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted-2); border:1px solid var(--line); padding:2px 7px; border-radius:99px; align-self:center; margin-right:14px; }
+.tag-soon{ font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted-2); border:1px solid var(--line); padding:2px 7px; border-radius:4px; align-self:center; margin-right:14px; }
 
 /* CFA level badges */
 .cfa-badge{ flex-shrink:0; font-size:9.5px; font-weight:800; letter-spacing:.02em; padding:2px 6px; border-radius:5px; white-space:nowrap; }
@@ -276,18 +276,18 @@ a{ color:var(--accent); }
 /* worked example */
 .example{ border:1px solid var(--line); border-radius:var(--rad); margin:22px 0; overflow:hidden; background:var(--bg); }
 .example > .ex-head{ display:flex; align-items:center; gap:11px; padding:13px 18px; background:var(--rail); border-bottom:1px solid var(--line); }
-.example > .ex-head .ex-tag{ font-size:10.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:99px; }
+.example > .ex-head .ex-tag{ font-size:10.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:4px; }
 .example > .ex-head h4{ margin:0; font-size:.97rem; letter-spacing:0; text-transform:none; color:var(--ink); font-family:'Inter Tight',sans-serif; font-weight:700; }
 .example .ex-body{ padding:16px 20px; }
 .example .ex-body > p:first-child{ margin-top:0; }
-.example .given{ font-size:.9rem; color:var(--muted); background:var(--rail); border-radius:7px; padding:9px 13px; margin:12px 0; }
+.example .given{ font-size:.9rem; color:var(--muted); background:var(--rail); border-radius:4px; padding:9px 13px; margin:12px 0; }
 .example details{ border-top:1px dashed var(--line); margin-top:8px; }
 .example details summary{ cursor:pointer; list-style:none; padding:13px 0 4px; font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:8px; }
 .example details summary::-webkit-details-marker{ display:none; }
 .example details summary::before{ content:"▸"; transition:transform .2s; }
 .example details[open] summary::before{ transform:rotate(90deg); }
 .example .sol{ padding:4px 0; }
-.example .answer{ display:inline-block; margin-top:6px; font-weight:700; color:var(--ink); background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 22%,transparent); padding:6px 12px; border-radius:7px; }
+.example .answer{ display:inline-block; margin-top:6px; font-weight:700; color:var(--ink); background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 22%,transparent); padding:6px 12px; border-radius:4px; }
 
 /* tables */
 .reading-inner table{ width:100%; border-collapse:collapse; margin:18px 0; font-size:.92rem; }
