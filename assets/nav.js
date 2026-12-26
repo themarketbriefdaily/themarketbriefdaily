@@ -9,13 +9,13 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(b.getAttribute('ari
  const mi=document.activeElement&&document.activeElement.closest('.mi');if(mi)mi.querySelector('.top').focus();m.classList.add('shut')});
 m.addEventListener('mouseover',e=>{if(!e.target.closest('.dd'))m.classList.remove('shut')});m.addEventListener('focusin',e=>{if(!e.target.classList.contains('top'))m.classList.remove('shut')});
 /* header returns when scrolling up; progress line on long pages */
-const long=document.body.scrollHeight>innerHeight*3.5,bar=long?mk('div','prog'):null;if(bar){bar.setAttribute('aria-hidden','true');document.body.appendChild(bar)}
+const long=!$('.stg')&&document.body.scrollHeight>innerHeight*3.5,bar=long?mk('div','prog'):null;if(bar){bar.setAttribute('aria-hidden','true');document.body.appendChild(bar)}
 let last=scrollY,tick=false;
 const on=()=>{tick=false;const y=scrollY,up=y<last-4,dn=y>last+4;
- if(!root.classList.contains('menu-open')){if(y<420){}}
+ if(up||y<420)root.classList.remove('away');else if(dn&&!document.querySelector('.tk-bar'))root.classList.add('away');
  if(up||dn)last=y;if(bar)bar.style.transform='scaleX('+Math.min(1,y/(document.documentElement.scrollHeight-innerHeight))+')'};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(on)}},{passive:true});
-H.addEventListener('focusin',()=>{if(H.classList.contains('stick'))H.classList.add('show')});
+H.addEventListener('focusin',()=>root.classList.remove('away'));
 /* section jump on small screens */
 const L=[...document.querySelectorAll('.toc a,.ptoc a')].filter(a=>(a.getAttribute('href')||'').startsWith('#'));
 if(L.length>2){const j=mk('div','jump'),bt=mk('button','','Sections'),li=mk('nav','');bt.type='button';bt.setAttribute('aria-expanded','false');li.setAttribute('aria-label','Sections on this page');li.hidden=true;
