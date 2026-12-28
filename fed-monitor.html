@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fed monitor | The Market Brief Daily</title>
 <meta name="description" content="Which way US data is pushing the Federal Reserve: the liquidity quadrant, jobs, inflation and activity indicators against simple thresholds, plus a market-timing checklist. Updated from FRED every weekday.">
-<link rel="stylesheet" href="/assets/mbd.css?v=24">
+<link rel="stylesheet" href="/assets/mbd.css?v=25">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="canonical" href="https://themarketbriefdaily.com/fed-monitor.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Fed monitor | The Market Brief Daily"><meta property="og:description" content="Which way US data is pushing the Federal Reserve, updated every weekday."><meta property="og:url" content="https://themarketbriefdaily.com/fed-monitor.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--tight:#C2391B;--ease:#2F6FA6;--neu:#8D95B3}
 .fm-top{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
 .quad{display:grid;grid-template-columns:44px 1fr 1fr;grid-template-rows:1fr 1fr 34px;gap:6px;max-width:560px}
-.quad .ylab{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:var(--ink3);text-align:center}
-.quad .xlab{grid-column:2/4;font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;padding-top:6px}
+.quad .ylab{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;color:var(--ink3);text-align:center}
+.quad .xlab{grid-column:2/4;font-size:14px;color:var(--ink3);display:flex;justify-content:space-between;padding-top:6px}
 .qc{border:1px solid var(--hair);padding:18px 18px 20px;min-height:150px;background:#fff;position:relative}
 .qc b{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;display:block}
 .qc span{display:block;font-weight:600;font-size:14.5px;margin-top:8px}
-.qc p{font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.45}
+.qc p{font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.45}
 .qc.on{background:var(--green);color:#fff;border-color:var(--green)}
 .qc.on p{color:#CCD4F7}
-.qc.on::after{content:"Now";position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.55);padding:2px 8px}
+.qc.on::after{content:"Now";position:absolute;top:14px;right:14px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.55);padding:2px 8px}
 .verdict h2{font-weight:600;font-size:clamp(30px,3.2vw,44px);line-height:1.06;letter-spacing:-.03em}
 .verdict .lead{font-size:17.5px;color:var(--ink2);margin-top:16px;max-width:52ch}
 .tally{display:flex;margin-top:28px;height:12px;gap:2px}
@@ -33,22 +33,22 @@
 .grp{margin-top:56px}
 .grp h3{font-weight:600;font-size:22px;letter-spacing:-.01em;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .row{display:grid;grid-template-columns:minmax(0,1.5fr) 130px 150px minmax(0,1.3fr) 170px;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair)}
-.row .nm{font-weight:600;font-size:16px}.row .nm small{display:block;font-weight:400;color:var(--ink3);font-size:13px;margin-top:2px}
+.row .nm{font-weight:600;font-size:16px}.row .nm small{display:block;font-weight:400;color:var(--ink3);font-size:14px;margin-top:2px}
 .row .val{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-.row .val small{display:block;font-size:12.5px;font-weight:400;color:var(--ink3);letter-spacing:0}
-.row .rule{font-size:13.5px;color:var(--ink2)}
-.row .rule em{font-style:normal;display:block;color:var(--ink3);font-size:12.5px;margin-top:3px}
+.row .val small{display:block;font-size:14px;font-weight:400;color:var(--ink3);letter-spacing:0}
+.row .rule{font-size:14px;color:var(--ink2)}
+.row .rule em{font-style:normal;display:block;color:var(--ink3);font-size:14px;margin-top:3px}
 .pill{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
 .pill i{width:10px;height:10px;display:block;background:var(--c)}
-.pill small{display:block;font-weight:400;color:var(--ink3);font-size:12.5px}
+.pill small{display:block;font-weight:400;color:var(--ink3);font-size:14px}
 .spark{width:150px;height:40px;display:block;overflow:visible}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .chk{border-top:2px solid var(--ink)}
 .chk h3{font-weight:600;font-size:22px;padding:16px 0 4px}
 .chk>p{font-size:14.5px;color:var(--ink2);margin-bottom:10px}
 .ci{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--hair)}
-.ci .mk{width:22px;height:22px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:var(--c);margin-top:1px}
-.ci b{font-weight:600;font-size:15.5px;display:block}.ci span{font-size:13.5px;color:var(--ink2)}
+.ci .mk{width:22px;height:22px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--c);margin-top:1px}
+.ci b{font-weight:600;font-size:15.5px;display:block}.ci span{font-size:14px;color:var(--ink2)}
 .score{font-family:var(--serif);font-size:30px;font-weight:500;margin-top:16px}
 .notes2{columns:2;column-gap:56px;font-size:14.5px;color:var(--ink2)}
 .notes2 p{break-inside:avoid;margin-bottom:14px}
@@ -61,7 +61,7 @@
  .quad{grid-template-columns:28px 1fr 1fr}.qc{min-height:0;padding:14px}.qc b{font-size:30px}.qc p{display:none}
  .row .val{font-size:22px}.spark{width:120px}
 }
-</style><script src="/assets/nav.js?v=24" defer></script></head>
+</style><script src="/assets/nav.js?v=25" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
@@ -121,7 +121,7 @@ function decOf(i){return i.dp!=null?i.dp:(String(i.value).split('.')[1]||'').len
 function row(i){
  if(i.missing)return `<div class="row"><div class="nm">${esc(i.name)}</div><div class="val">–<small>no data this run</small></div><div></div><div class="rule">${esc(i.rule)}</div><div></div></div>`;
  const c=C[i.signal],d=decOf(i),isDaily=i.key==='claims';
- return `<div class="row"><div class="nm">${esc(i.name)}<small>${isDaily?'Week to '+day(i.date):mon(i.date)} · previous ${fmt(i.prev,i.unit,d)}</small></div>
+ return `<div class="row"><div class="nm">${esc(i.name)}<small>${isDaily?'Week to '+day(i.date):mon(i.date)}, previous ${fmt(i.prev,i.unit,d)}</small></div>
  <div class="val">${fmt(i.value,i.unit,d)}<small>${esc(i.reading)}</small></div>
  <div>${spark(i.spark,c)}</div>
  <div class="rule">${esc(i.rule)}${i.note?`<em>${esc(i.note)}</em>`:''}</div>
@@ -138,7 +138,7 @@ fetch('/data/fed-monitor.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
  const boxesYes=D.boxes.filter(b=>b.ok===true).length,trapsOk=D.traps.filter(b=>b.ok===true).length;
  document.getElementById('app').innerHTML=`
  <div class="fm-top">
-  <div><div class="quad"><div class="ylab">Policy rate: high or rising (top) · falling (bottom)</div>${cells}<div class="xlab"><span>Balance sheet growing</span><span>Balance sheet shrinking</span></div></div></div>
+  <div><div class="quad"><div class="ylab">Policy rate: high or rising at the top, falling at the bottom</div>${cells}<div class="xlab"><span>Balance sheet growing</span><span>Balance sheet shrinking</span></div></div></div>
   <div class="verdict">
    <h2>${head}</h2>
    <p class="lead">${ln.tighten} of ${tot} indicators point to tightening and ${ln.ease} to easing. The Fed is in quadrant ${esc(q.id||'–')}: ${q.id?Q[q.id][0].toLowerCase():'not enough data'}.</p>
@@ -147,7 +147,7 @@ fetch('/data/fed-monitor.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
    <div class="tally-k"><span><i style="background:var(--tight)"></i>Tightening ${ln.tighten}</span><span><i style="background:var(--neu)"></i>Neutral ${ln.neutral}</span><span><i style="background:var(--ease)"></i>Easing ${ln.ease}</span></div>
    <dl class="fmf">
     <div><dt>Fed funds target (upper bound)</dt><dd>${q.fedFunds?q.fedFunds[1].toFixed(2)+'%':'–'}</dd></div>
-    <div><dt>Last rate move</dt><dd>${lm?(lm.dir==='cut'?'Cut':'Hike')+' to '+lm.to.toFixed(2)+'% on '+day(lm.date):'–'}</dd></div>
+    <div><dt>Last rate move</dt><dd>${lm?(lm.dir==='cut'?'Cut':'Hike')+' to '+lm.to.toFixed(2)+'%, in effect from '+day(lm.date):'–'}</dd></div>
     <div><dt>Balance sheet, last ${bsd.weeks||'–'} weeks</dt><dd>${bsd.changePct!=null?(bsd.changePct>0?'+':'')+bsd.changePct.toFixed(2)+'% ('+bsd.dir+')':'–'}</dd></div>
     <div><dt>10-year minus 2-year Treasury</dt><dd>${t10&&t2?((t10.value-t2.value)*100).toFixed(0)+' bp ('+t10.value.toFixed(2)+'% / '+t2.value.toFixed(2)+'%)':'–'}</dd></div>
     <div><dt>Data refreshed</dt><dd>${new Date(D.asOf).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})} UTC</dd></div>${D.kept&&D.kept.length?`<div><dt>Fed rate, balance sheet and surveys</dt><dd>Last read ${new Date(D.keptFrom).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</dd></div>`:''}
@@ -156,8 +156,8 @@ fetch('/data/fed-monitor.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
  </div>
  ${groups.map(g=>`<div class="grp"><h3>${g}</h3>${D.indicators.filter(i=>i.group===g).map(row).join('')}</div>`).join('')}
  <div class="grp"><h3>Markets and credit</h3>
-  ${row({key:'vix',name:'VIX, expected S&P 500 volatility',date:vix&&vix.date,value:vix&&vix.value,dp:1,prev:null,unit:'',rule:'Under 20 calm · 20–30 nervous · over 30 fearful',reading:vix?(vix.value>30?'Fearful':vix.value>20?'Nervous':'Calm'):'',signal:'neutral',spark:vix&&vix.spark,missing:!vix}).replace(/previous –/,'daily close').replace(/<span class="pill"[\s\S]*?<\/span><\/span>/,'<span class="pill" style="--c:var(--neu)"><i></i><span>Sentiment, not a Fed signal</span></span>')}
-  ${row({key:'hy',name:'High-yield credit spread over Treasuries',date:hy&&hy.date,value:hy&&hy.value,dp:2,prev:null,unit:'%',rule:'Normal up to 8–10% · credit crunch 15–20%',reading:hy?(hy.value>=15?'Credit crunch':hy.value>=8?'Stressed':'Normal'):'',signal:'neutral',spark:hy&&hy.spark,missing:!hy}).replace(/previous –/,'daily close').replace(/<span class="pill"[\s\S]*?<\/span><\/span>/,'<span class="pill" style="--c:var(--neu)"><i></i><span>Stress gauge</span></span>')}
+  ${row({key:'vix',name:'VIX, expected S&P 500 volatility',date:vix&&vix.date,value:vix&&vix.value,dp:1,prev:null,unit:'',rule:'Under 20 calm, 20 to 30 nervous, over 30 fearful',reading:vix?(vix.value>30?'Fearful':vix.value>20?'Nervous':'Calm'):'',signal:'neutral',spark:vix&&vix.spark,missing:!vix}).replace(/previous –/,'daily close').replace(/<span class="pill"[\s\S]*?<\/span><\/span>/,'<span class="pill" style="--c:var(--neu)"><i></i><span>Sentiment, not a Fed signal</span></span>')}
+  ${row({key:'hy',name:'High-yield credit spread over Treasuries',date:hy&&hy.date,value:hy&&hy.value,dp:2,prev:null,unit:'%',rule:'Normal up to 8 to 10%, credit crunch at 15 to 20%',reading:hy?(hy.value>=15?'Credit crunch':hy.value>=8?'Stressed':'Normal'):'',signal:'neutral',spark:hy&&hy.spark,missing:!hy}).replace(/previous –/,'daily close').replace(/<span class="pill"[\s\S]*?<\/span><\/span>/,'<span class="pill" style="--c:var(--neu)"><i></i><span>Stress gauge</span></span>')}
  </div>
  <div class="checks" style="margin-top:80px">
   <div class="chk"><h3>Five-box timing checklist</h3><p>All five together have tended to mark a good time to buy broad risk.</p><div class="score">${boxesYes} of 5 met</div>${chk(D.boxes)}</div>

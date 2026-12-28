@@ -155,7 +155,7 @@ def main():
         if prev.get("lockDate"):
             c["lockDate"] = True
         c.update({k: prev[k] for k in ("url", "short") if prev.get(k)})  # link to the written note
-        if prev.get("lockEntry"):  # record covers the first purchases only; later ones are disclosed on the page
+        if prev.get("lockEntry"):  # figures entered by hand; update them after a new purchase
             c.update({k: prev[k] for k in ("entryPrice", "entryDate", "lots", "lockEntry")})
         calls.append(c)
     for tk, prev in old.items():  # positions you have since sold stay on the record as closed

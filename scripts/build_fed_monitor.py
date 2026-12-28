@@ -314,7 +314,7 @@ def main():
         {"name": "Fear is high: VIX above 30", "ok": None if not vix else vix[1] > 30,
          "detail": f"VIX {vix[1]:.1f} on {nice(vix[0])}" if vix else "No data"},
         {"name": "The Fed is not raising rates", "ok": None if not ff else not hiked_recently,
-         "detail": (f"Last move: {last_move['dir']} to {last_move['to']:.2f}% on {nice(last_move['date'])}" if last_move else "No recent move")},
+         "detail": (f"Last move: {last_move['dir']} to {last_move['to']:.2f}%, in effect from {nice(last_move['date'])}" if last_move else "No recent move")},
         {"name": "Margin debt is falling (deleveraging)", "ok": margin_fall,
          "detail": (f"FINRA: ${md.get('latestBn'):,.0f}bn in {md.get('latestMonth')} vs ${md.get('previousBn'):,.0f}bn in {md.get('previousMonth')}"
                     if margin_fall is not None else "FINRA publishes this monthly. I have not added the latest figures yet.")},

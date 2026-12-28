@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>v5c regime allocation | The Market Brief Daily</title>
 <meta name="description" content="v5c, a regime-aware S&amp;P 500 allocation: audited backtest, significance tests, trading costs, live record and limitations.">
-<link rel="stylesheet" href="/assets/mbd.css?v=24">
+<link rel="stylesheet" href="/assets/mbd.css?v=25">
 <style>
 .page{display:grid;grid-template-columns:200px 1fr;gap:64px}
 .page>div{min-width:0}
@@ -17,16 +17,16 @@
 .blk>p,.blk .lead{color:var(--ink2);max-width:68ch;font-size:16.5px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-bottom:28px}
 .facts div{padding:18px 20px 18px 0}.facts div+div{padding-left:20px;border-left:1px solid var(--hair)}
-.facts span{display:block;font-size:13.5px;color:var(--ink3)}.facts b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.15}.facts small{font-size:13.5px;color:var(--ink2)}
+.facts span{display:block;font-size:14px;color:var(--ink3)}.facts b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.15}.facts small{font-size:14px;color:var(--ink2)}
 .dl2{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 .dl2 div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px}.dl2 dt{color:var(--ink2)}.dl2 dd{font-weight:600;text-align:right}
 table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
-.t th{font-weight:500;font-size:13.5px;color:var(--ink3);text-align:right;padding:10px 12px;border-bottom:2px solid var(--ink)}
+.t th{font-weight:500;font-size:14px;color:var(--ink3);text-align:right;padding:10px 12px;border-bottom:2px solid var(--ink)}
 .t td{padding:12px;border-bottom:1px solid var(--hair);text-align:right}
 .t th:first-child,.t td:first-child{text-align:left;padding-left:0}
 .t td.k{font-weight:600}
 .t td.txt{text-align:left;color:var(--ink2);font-size:14.5px;max-width:42ch}
-.note{font-size:13px;color:var(--ink3);margin-top:14px;max-width:80ch}
+.note{font-size:14px;color:var(--ink3);margin-top:14px;max-width:80ch}
 .rules{counter-reset:r;list-style:none;margin-top:22px;border-top:2px solid var(--ink)}
 .rules li{display:grid;grid-template-columns:44px 210px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
 .rules li::before{counter-increment:r;content:counter(r);color:var(--ink3);font-weight:600}
@@ -40,13 +40,13 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 @media (max-width:1060px){.page{grid-template-columns:1fr;gap:0}.toc{display:none}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--hair)}.dl2{grid-template-columns:1fr}.rules li{grid-template-columns:30px 1fr}.rules li span{grid-column:2}.t{font-size:14px}.t td,.t th{padding:10px 6px}.scroll{overflow-x:auto}}
 .heat{border-collapse:separate;border-spacing:3px;margin-top:26px;font-size:14.5px}
 .heat caption{caption-side:top;text-align:left;color:var(--ink2);font-size:14px;padding-bottom:8px}
-.heat th{font-weight:500;color:var(--ink3);font-size:13px;padding:6px 10px;text-align:center}
+.heat th{font-weight:500;color:var(--ink3);font-size:14px;padding:6px 10px;text-align:center}
 .heat tbody th{text-align:right}
 .heat td{width:84px;height:44px;text-align:center;font-weight:600}
 .heat td.ch{outline:2px solid #0B1736;outline-offset:-2px}
 </style>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="canonical" href="https://themarketbriefdaily.com/quant/v5c.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="v5c regime allocation | The Market Brief Daily"><meta property="og:description" content="v5c, a regime-aware S&amp;P 500 allocation: audited backtest, significance tests, trading costs, live record and limitations."><meta property="og:url" content="https://themarketbriefdaily.com/quant/v5c.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=24" defer></script></head>
+<link rel="canonical" href="https://themarketbriefdaily.com/quant/v5c.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="v5c regime allocation | The Market Brief Daily"><meta property="og:description" content="v5c, a regime-aware S&amp;P 500 allocation: audited backtest, significance tests, trading costs, live record and limitations."><meta property="og:url" content="https://themarketbriefdaily.com/quant/v5c.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=25" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
@@ -58,14 +58,14 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 
 <main id="main">
 <div class="phead"><img src="/assets/images/the-shard.jpg" alt="The City of London">
- <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/projects.html#strategies">Strategies</a> / v5c</div><h1>v5c regime allocation</h1><p>A regime-aware allocation to the S&amp;P 500 with managed futures, gold and Treasuries as diversifiers. Backtested from 2008, corrected for look-ahead, trading costs and borrowing interest, and run live for two months in 2026.</p><a class="btn" style="margin-top:26px" href="/quant/factsheet.html">Monthly returns and factsheet</a></div></div>
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/projects.html#strategies">Projects</a> / v5c</div><h1>v5c allocation strategy</h1><p>A set of rules that moves money between the S&amp;P 500, managed futures, gold and Treasuries. Tested from 2008 after trading and borrowing costs.</p><a class="btn" style="margin-top:26px" href="/quant/factsheet.html">Monthly returns and factsheet</a></div></div>
 
 <div class="sec"><div class="wrap page">
-<nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#performance">Performance</a><a href="#years">Calendar years</a><a href="#evidence">Statistical tests</a><a href="#improve">Variants tested</a><a href="#risk">Risk profile</a><a href="#drawdowns">Drawdowns</a><a href="#stability">Stability</a><a href="#robust">Robustness</a><a href="#rules">How it works</a><a href="#costs">Trading costs</a><a href="#live">Live record</a><a href="#limits">Limitations</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#performance">Performance</a><a href="#rules">How it works</a><a href="#live">Live record</a><a href="#limits">Limitations</a><a href="#full">Full results</a></nav>
 <div>
 <div class="blk" id="overview">
  <div class="pe"><b>In plain English</b><p>This is a set of rules for how much to hold in shares. It holds more when markets are calm and less when they look stressed. Tested on history it beat the S&amp;P 500, but it borrowed to do it, and since 2023 it has done no better for the risk taken. The results are not strong enough to say the strategy works.</p></div>
- <div class="callout" id="correction" style="margin-top:0;margin-bottom:26px"><b>Corrected on 23 December 2026</b><p>These figures are lower than the ones first published. The model charged the 3x fund its fee and a borrowing spread, but left out the interest rate on what it borrows. I found this by comparing the model with two real 3x funds. It now charges that interest, credits interest on idle cash, and measures the Sharpe ratio above the return on cash. The annual return falls from 20.8% to 19.2%, and the Sharpe ratio from 0.91 to 0.85 on the same definition. Since 2023, when borrowing became expensive, v5c has matched the index and not beaten it for the risk taken.</p></div><div class="facts"><div><span>Annual return</span><b>19.2%</b><small>S&amp;P 500: 13.6%</small></div><div><span>Sharpe ratio</span><b>0.85</b><small>S&amp;P 500: 0.65</small></div><div><span>Volatility</span><b>21.9%</b><small>S&amp;P 500: 20.7%</small></div><div><span>Maximum drawdown</span><b>−27.1%</b><small>S&amp;P 500: −32.4%</small></div></div>
+ <div class="facts"><div><span>Annual return</span><b>19.2%</b><small>S&amp;P 500: 13.6%</small></div><div><span>Sharpe ratio</span><b>0.85</b><small>S&amp;P 500: 0.65</small></div><div><span>Volatility</span><b>21.9%</b><small>S&amp;P 500: 20.7%</small></div><div><span>Maximum drawdown</span><b>−27.1%</b><small>S&amp;P 500: −32.4%</small></div></div><div class="callout" id="correction" style="margin:0 0 26px"><b>Corrected on 23 December 2026</b><p>These figures are lower than the ones first published. The model charged the 3x fund its fee and a borrowing spread, but left out the interest rate on what it borrows. I found this by comparing the model with two real 3x funds. It now charges that interest, credits interest on idle cash, and measures the Sharpe ratio above the return on cash. The annual return falls from 20.8% to 19.2%, and the Sharpe ratio from 0.91 to 0.85 on the same definition. Since 2023, when borrowing became expensive, v5c has matched the index and not beaten it for the risk taken.</p></div>
  <dl class="dl2"><div><dt>Stage</dt><dd>Backtested, corrected Dec 2026</dd></div><div><dt>Period</dt><dd>2 Jan 2008 to 17 Jun 2026</dd></div><div><dt>Equity exposure</dt><dd>S&amp;P 500, 1x and 3x</dd></div><div><dt>Diversifiers</dt><dd>Managed futures, gold, Treasuries</dd></div><div><dt>Rebalancing</dt><dd>Monthly, daily risk checks</dd></div><div><dt>Currency</dt><dd>Sterling</dd></div><div><dt>Status</dt><dd>Edge not proven</dd></div><div><dt>Live record</dt><dd>Jun to Aug 2026, halted</dd></div></dl>
  <p class="note">All figures are from a hypothetical backtest in sterling with a one-day signal lag, trading costs and the interest paid inside the 3x fund. Sharpe ratios are measured above the Treasury bill rate. Past and simulated performance does not predict future returns.</p>
 </div>
@@ -78,6 +78,34 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 <tr><td>Annual return</td><td class="k">19.2%</td><td>13.6%</td><td class="k">21.6%</td><td>16.2%</td><td class="k">20.8%</td><td>14.5%</td><td class="k">23.1%</td><td>18.6%</td></tr><tr><td>Volatility</td><td class="k">21.9%</td><td>20.7%</td><td class="k">22.7%</td><td>20.1%</td><td class="k">23.1%</td><td>19.1%</td><td class="k">24.9%</td><td>16.6%</td></tr><tr><td>Sharpe ratio</td><td class="k">0.85</td><td>0.65</td><td class="k">0.87</td><td>0.73</td><td class="k">0.78</td><td>0.62</td><td class="k">0.78</td><td>0.84</td></tr><tr><td>Maximum drawdown</td><td class="k">−27.1%</td><td>−32.4%</td><td class="k">−27.1%</td><td>−26.0%</td><td class="k">−27.1%</td><td>−21.8%</td><td class="k">−27.1%</td><td>−21.8%</td></tr></tbody></table></div>
 </div>
 
+<div class="blk" id="rules"><h2>How it works</h2><p>The rules below are fixed in code. Weights are set at each month end and checked daily.</p>
+ <ol class="rules">
+  <li><b>Regime</b><span>Contango when three-month VIX is above spot VIX, and an uptrend when the S&amp;P 500 is above its 210-day average. Each must persist for three month ends before the regime changes.</span></li>
+  <li><b>Equity sizing</b><span>Targets 30% volatility in a bull regime with up to 3x leverage, 10% in contango at 1x, and no equity in a crisis regime.</span></li>
+  <li><b>Diversifiers</b><span>Managed futures always, plus gold and long Treasuries only when each is above its 200-day average, weighted by inverse volatility. 30% of the book in a bull regime, 60% in contango, 50% in a crisis.</span></li>
+  <li><b>Credit gate</b><span>When high-yield bonds fall below their 200-day average, equity exposure is capped at the contango level.</span></li>
+  <li><b>Risk overlay</b><span>Equity is cut daily when realised volatility rises well above its one-year median, and total portfolio volatility is capped at 28%.</span></li>
+  <li><b>Trading</b><span>Weights move only when the change exceeds five percentage points, to limit turnover.</span></li>
+ </ol>
+ <p class="note">Before 2019 the managed-futures sleeve uses a simple trend-following proxy built from equities, gold, Treasuries and commodities, because the fund used today did not exist.</p>
+</div>
+
+<div class="blk" id="live"><h2>Live record</h2><p>v5c was run with real money in a small personal account from 24 June to 24 August 2026. An emergency stop halted it after a duplicate-fill execution bug in the order software caused live losses. It has not traded since. The live period is too short, and too affected by the bug, to say anything about the strategy's edge, so it is reported here as a record rather than as evidence.</p>
+ <div class="callout"><b>What changed</b><p>The order software was repaired in October 2026: it now refuses to trade without timestamped bid and ask quotes, and reconciles every known order with the broker before acting. The emergency stop remains on.</p></div>
+</div>
+
+<div class="blk" id="limits"><h2>Limitations</h2>
+ <ul class="lim">
+  <li><b>Design search.</b> The settings were chosen from many tried designs on the same history, so the backtest flatters the strategy. The deflated Sharpe ratio above shows how much that matters.</li>
+  <li><b>Interest rates.</b> Leverage costs more when rates are high. Most of the lead over the index was earned when borrowing cost almost nothing.</li>
+  <li><b>Leverage.</b> Much of the return comes from holding a 3x leveraged ETF in calm bull markets. A sudden crash inside a month could cause losses larger than the backtest shows.</li>
+  <li><b>Proxies.</b> Managed futures before 2019 and the 3x ETF before it launched are modelled, not traded instruments.</li>
+  <li><b>Availability.</b> The managed-futures fund used is listed in the US and may not be available to UK retail investors in an ISA. A UCITS alternative would behave differently.</li>
+  <li><b>Data.</b> Prices are daily adjusted closes from a free source, which may contain errors.</li>
+ </ul>
+</div>
+
+<details class="full" id="full"><summary><b>Full results</b><span>Calendar years, statistical tests, versions tried, risk, robustness and trading costs</span></summary>
 <div class="blk" id="years"><h2>Calendar years</h2><p>v5c made money in 15 of 19 calendar years and beat the S&amp;P 500 in 11. Its biggest gains came in 2013, 2019, 2021 and 2024, strong bull markets in which it held leveraged equity. It trailed the index in 2009, 2011, 2012, 2015, 2016, 2018, 2020 and the first half of 2026.</p>
  <div class="bars" id="bars" aria-hidden="true"><svg id="bsvg"></svg><div class="tip" id="btip"></div></div>
  <div class="scroll"><table class="t"><thead><tr><th scope="col">Year</th><th scope="col">v5c</th><th scope="col">S&amp;P 500</th><th scope="col">Difference, points</th></tr></thead><tbody><tr><td>2008</td><td class="k">30.6%</td><td>−14.3%</td><td>+44.9</td></tr><tr><td>2009</td><td class="k">7.1%</td><td>14.4%</td><td>−7.3</td></tr><tr><td>2010</td><td class="k">36.0%</td><td>20.6%</td><td>+15.4</td></tr><tr><td>2011</td><td class="k">−2.9%</td><td>2.0%</td><td>−4.9</td></tr><tr><td>2012</td><td class="k">6.3%</td><td>10.6%</td><td>−4.3</td></tr><tr><td>2013</td><td class="k">52.1%</td><td>29.6%</td><td>+22.5</td></tr><tr><td>2014</td><td class="k">25.5%</td><td>20.2%</td><td>+5.3</td></tr><tr><td>2015</td><td class="k">−3.9%</td><td>6.4%</td><td>−10.3</td></tr><tr><td>2016</td><td class="k">28.5%</td><td>35.1%</td><td>−6.6</td></tr><tr><td>2017</td><td class="k">34.0%</td><td>11.3%</td><td>+22.7</td></tr><tr><td>2018</td><td class="k">−11.0%</td><td>1.0%</td><td>−12.0</td></tr><tr><td>2019</td><td class="k">45.6%</td><td>27.0%</td><td>+18.6</td></tr><tr><td>2020</td><td class="k">4.9%</td><td>13.8%</td><td>−8.9</td></tr><tr><td>2021</td><td class="k">58.4%</td><td>30.0%</td><td>+28.4</td></tr><tr><td>2022</td><td class="k">−6.2%</td><td>−8.4%</td><td>+2.2</td></tr><tr><td>2023</td><td class="k">20.6%</td><td>19.5%</td><td>+1.1</td></tr><tr><td>2024</td><td class="k">41.6%</td><td>26.7%</td><td>+14.9</td></tr><tr><td>2025</td><td class="k">12.4%</td><td>9.7%</td><td>+2.7</td></tr><tr><td>2026 (to 17 Jun)</td><td class="k">5.9%</td><td>9.3%</td><td>−3.4</td></tr></tbody></table></div>
@@ -125,42 +153,16 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
  <div class="callout"><b>Split-sample test</b><p>Choosing the best of the 50 variations using 2008 to 2016 only, then running it on 2017 to 2026, gives a Sharpe of 0.84 against 0.64 for the S&amp;P 500. Of the 50, 49 beat the index in the later period, ranging from 0.64 to 0.86. This tests the settings, not the overall design, which was built with the whole history in view.</p></div>
 </div>
 
-<div class="blk" id="rules"><h2>How it works</h2><p>The rules below are fixed in code. Weights are set at each month end and checked daily.</p>
- <ol class="rules">
-  <li><b>Regime</b><span>Contango when three-month VIX is above spot VIX, and an uptrend when the S&amp;P 500 is above its 210-day average. Each must persist for three month ends before the regime changes.</span></li>
-  <li><b>Equity sizing</b><span>Targets 30% volatility in a bull regime with up to 3x leverage, 10% in contango at 1x, and no equity in a crisis regime.</span></li>
-  <li><b>Diversifiers</b><span>Managed futures always, plus gold and long Treasuries only when each is above its 200-day average, weighted by inverse volatility. 30% of the book in a bull regime, 60% in contango, 50% in a crisis.</span></li>
-  <li><b>Credit gate</b><span>When high-yield bonds fall below their 200-day average, equity exposure is capped at the contango level.</span></li>
-  <li><b>Risk overlay</b><span>Equity is cut daily when realised volatility rises well above its one-year median, and total portfolio volatility is capped at 28%.</span></li>
-  <li><b>Trading</b><span>Weights move only when the change exceeds five percentage points, to limit turnover.</span></li>
- </ol>
- <p class="note">Before 2019 the managed-futures sleeve uses a simple trend-following proxy built from equities, gold, Treasuries and commodities, because the fund used today did not exist.</p>
-</div>
-
 <div class="blk" id="costs"><h2>Trading costs</h2><p>The strategy trades on about 26 days a year and turns over about 4.9 times its value each year, mostly in the 3x S&amp;P 500 ETF. Using typical bid-ask spreads for each ETF, trading costs come to about 0.57% a year, within a range of 0.3% to 1.1%. The 3x fund also pays interest on the money it borrows. When Treasury bills pay 5%, that costs the fund about 10% a year. It is charged every day at the bill rate, on top of the fund's 0.95% fee and a 0.8% borrowing spread. All figures on this page are after these costs.</p>
  <dl class="dl2" style="margin-top:20px"><div><dt>Average weight, 3x S&amp;P 500</dt><dd>44.8%</dd></div><div><dt>Average weight, 1x S&amp;P 500</dt><dd>8.7%</dd></div><div><dt>Average weight, managed futures</dt><dd>23.1%</dd></div><div><dt>Average weight, gold and Treasuries</dt><dd>11.5%</dd></div></dl>
 </div>
-
-<div class="blk" id="live"><h2>Live record</h2><p>v5c was run with real money in a small personal account from 24 June to 24 August 2026, with about £1,200 deposited. On 24 August an emergency stop halted it after a duplicate-fill execution bug in the order software caused live losses. It has not traded since. The live period is too short, and too affected by the bug, to say anything about the strategy's edge, so it is reported here as a record rather than as evidence.</p>
- <div class="callout"><b>What changed</b><p>The order software was repaired in October 2026: it now refuses to trade without timestamped bid and ask quotes, and reconciles every known order with the broker before acting. The emergency stop remains on.</p></div>
-</div>
-
-<div class="blk" id="limits" style="padding-bottom:0"><h2>Limitations</h2>
- <ul class="lim">
-  <li><b>Design search.</b> The settings were chosen from many tried designs on the same history, so the backtest flatters the strategy. The deflated Sharpe ratio above shows how much that matters.</li>
-  <li><b>Interest rates.</b> Leverage costs more when rates are high. Most of the lead over the index was earned when borrowing cost almost nothing.</li>
-  <li><b>Leverage.</b> Much of the return comes from holding a 3x leveraged ETF in calm bull markets. A sudden crash inside a month could cause losses larger than the backtest shows.</li>
-  <li><b>Proxies.</b> Managed futures before 2019 and the 3x ETF before it launched are modelled, not traded instruments.</li>
-  <li><b>Availability.</b> The managed-futures fund used is listed in the US and may not be available to UK retail investors in an ISA. A UCITS alternative would behave differently.</li>
-  <li><b>Data.</b> Prices are daily adjusted closes from a free source, which may contain errors.</li>
- </ul>
-</div>
+</details>
 </div></div></div>
 
 <nav class="nextup" aria-label="More projects"><div class="wrap"><a href="/project-regimes.html"><span>Previous</span><b>Equity-bond correlation</b></a><a href="/quant/gotobi.html"><span>Next</span><b>Gotobi strategy</b></a></div></nav>
 <div class="split" id="institutional">
  <div class="ph"><img src="/assets/images/glass-tower.jpg" alt="Office floors lit at night in a glass tower" loading="lazy"></div>
- <div class="tx"><h2>Strategy write-up</h2><p>Email me for the write-up and model notes.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=v5c%20write-up%20request" style="margin-top:28px">Request access</a></div>
+ <div class="tx"><h2>Strategy write-up</h2><p>Email me for the write-up and model notes.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=v5c%20write-up%20request" style="margin-top:28px">Email me</a></div>
 </div>
 </main>
 <footer><div class="wrap">
@@ -192,7 +194,7 @@ function draw(){const st=D.stats[cur],i0=Math.max(0,D.d.findIndex(x=>x>=st.start
  const P=(s,f)=>s.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+f(v).toFixed(1)).join('');
  [[ds,BC],[dv,GC]].forEach(([s,c])=>{g.appendChild(el('path',{d:P(s,DY)+'L'+X(n-1)+' '+y0+'L0 '+y0+'Z',fill:c,'fill-opacity':.1}));g.appendChild(el('path',{d:P(s,DY),fill:'none',stroke:c,'stroke-width':1.4}))});
  g.appendChild(el('path',{d:P(ns,Y),fill:'none',stroke:BC,'stroke-width':1.75}));g.appendChild(el('path',{d:P(nv,Y),fill:'none',stroke:GC,'stroke-width':2.25}));
- const lab=(v,t,dy)=>{const y=Y(v)+4+dy;const a1=el('text',{x:W-R+10,y,style:'font:600 13px var(--sans);fill:#0B1736'});a1.textContent='£'+Math.round(v).toLocaleString('en-GB');const a2=el('text',{x:W-R+10,y:y+15,class:'ax'});a2.textContent=t;g.append(a1,a2)};
+ const lab=(v,t,dy)=>{const y=Y(v)+4+dy;const a1=el('text',{x:W-R+10,y,style:'font:600 14px var(--sans);fill:#0B1736'});a1.textContent='£'+Math.round(v).toLocaleString('en-GB');const a2=el('text',{x:W-R+10,y:y+15,class:'ax'});a2.textContent=t;g.append(a1,a2)};
  const gap=Y(ns[n-1])-Y(nv[n-1]),off=gap<34?(34-gap)/2:0;lab(nv[n-1],'v5c',-off);lab(ns[n-1],'S&P 500',off);
  const cl=el('line',{y1:T,y2:y0+dh,stroke:'#0B1736','stroke-opacity':.3,opacity:0}),m1=el('circle',{r:4,fill:GC,stroke:'#fff','stroke-width':2,opacity:0}),m2=el('circle',{r:4,fill:BC,stroke:'#fff','stroke-width':2,opacity:0});g.append(cl,m2,m1);
  V={n,R,show(i){hi=i;const on=i>=0;[cl,m1,m2].forEach(e=>e.setAttribute('opacity',on?1:0));tip.style.opacity=on?1:0;if(!on)return;const x=X(i);cl.setAttribute('x1',x);cl.setAttribute('x2',x);m1.setAttribute('cx',x);m1.setAttribute('cy',Y(nv[i]));m2.setAttribute('cx',x);m2.setAttribute('cy',Y(ns[i]));
@@ -221,7 +223,7 @@ function rdraw(){const W=Math.max(280,rpl.clientWidth),H=W<560?220:280,R=W<560?8
  const yrs=[...new Set(RL.d.map(x=>x.slice(0,4)))],ev=Math.ceil(yrs.length/Math.max(3,Math.floor((W-R)/72)));yrs.forEach((y,k)=>{if(k%ev)return;const i=RL.d.findIndex(x=>x.startsWith(y));if(k&&i<4)return;const t=el('text',{x:X(i),y:H-6,class:'ax','text-anchor':k?'middle':'start'});t.textContent=y;rsv.appendChild(t)});
  const P=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');rsv.appendChild(el('path',{d:P(RL.s),fill:'none',stroke:BC,'stroke-width':1.75}));rsv.appendChild(el('path',{d:P(RL.v),fill:'none',stroke:GC,'stroke-width':2.25}));
  const ya=Y(RL.v[n-1]),yb=Y(RL.s[n-1]),off=Math.abs(ya-yb)<18?(18-Math.abs(ya-yb))/2:0;
- [[RL.v[n-1],'v5c',ya<yb?-off:off],[RL.s[n-1],'S&P 500',ya<yb?off:-off]].forEach(([v,t,o])=>{const a=el('text',{x:W-R+10,y:Y(v)+4+o,style:'font:600 13px var(--sans);fill:#0B1736'});a.textContent=v.toFixed(2)+' '+t;rsv.appendChild(a)});
+ [[RL.v[n-1],'v5c',ya<yb?-off:off],[RL.s[n-1],'S&P 500',ya<yb?off:-off]].forEach(([v,t,o])=>{const a=el('text',{x:W-R+10,y:Y(v)+4+o,style:'font:600 14px var(--sans);fill:#0B1736'});a.textContent=v.toFixed(2)+' '+t;rsv.appendChild(a)});
  const cl=el('line',{y1:T,y2:H-B,stroke:'#0B1736','stroke-opacity':.3,opacity:0});rsv.appendChild(cl);
  RV={n,R,show(i){const on=i>=0;cl.setAttribute('opacity',on?1:0);rtp.style.opacity=on?1:0;if(!on)return;const x=X(i);cl.setAttribute('x1',x);cl.setAttribute('x2',x);rtp.textContent='';const dd=document.createElement('div');dd.className='d';dd.textContent='Three years to '+fmt(RL.d[i]);rtp.appendChild(dd);[['v5c',GC,RL.v[i]],['S&P 500',BC,RL.s[i]]].forEach(([nm,c,v])=>{const r=document.createElement('div');r.className='r';r.style.setProperty('--c',c);const ic=document.createElement('i'),b=document.createElement('b'),sp=document.createElement('span');b.textContent=v.toFixed(2);sp.textContent=nm;r.append(ic,b,sp);rtp.appendChild(r)});const tw=rtp.offsetWidth;let lx=x+14;if(lx+tw>W)lx=x-tw-14;rtp.style.left=Math.max(0,lx)+'px'}}}
 rpl.addEventListener('pointermove',e=>{const r=rsv.getBoundingClientRect();RV.show(Math.max(0,Math.min(RV.n-1,Math.round((e.clientX-r.left)/(r.width-RV.R)*(RV.n-1)))))});rpl.addEventListener('pointerleave',()=>RV.show(-1));
@@ -229,7 +231,7 @@ rpl.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key
 /* toc highlight */
 const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>s&&io.observe(s));
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{draw();bars();rdraw()},120)});draw();bars();rdraw();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{draw();bars();rdraw()},120)});(()=>{const f=document.getElementById('full'),op=()=>{const e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(e&&f.contains(e)){f.open=true;e.scrollIntoView()}};f.addEventListener('toggle',()=>dispatchEvent(new Event('resize')));addEventListener('hashchange',op);addEventListener('beforeprint',()=>{f.open=true});op()})();draw();bars();rdraw();
 </script>
 </body>
 </html>

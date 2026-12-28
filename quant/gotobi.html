@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gotobi USD/JPY | The Market Brief Daily</title>
 <meta name="description" content="Gotobi USD/JPY: a Tokyo payment-day calendar effect, backtested over 554 trades, tested against placebo calendars and now paper traded.">
-<link rel="stylesheet" href="/assets/mbd.css?v=24">
+<link rel="stylesheet" href="/assets/mbd.css?v=25">
 <style>
 .page{display:grid;grid-template-columns:200px 1fr;gap:64px}
 .page>div{min-width:0}
@@ -17,16 +17,16 @@
 .blk>p,.blk .lead{color:var(--ink2);max-width:68ch;font-size:16.5px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-bottom:28px}
 .facts div{padding:18px 20px 18px 0}.facts div+div{padding-left:20px;border-left:1px solid var(--hair)}
-.facts span{display:block;font-size:13.5px;color:var(--ink3)}.facts b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.15}.facts small{font-size:13.5px;color:var(--ink2)}
+.facts span{display:block;font-size:14px;color:var(--ink3)}.facts b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.15}.facts small{font-size:14px;color:var(--ink2)}
 .dl2{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 .dl2 div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px}.dl2 dt{color:var(--ink2)}.dl2 dd{font-weight:600;text-align:right}
 table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
-.t th{font-weight:500;font-size:13.5px;color:var(--ink3);text-align:right;padding:10px 12px;border-bottom:2px solid var(--ink)}
+.t th{font-weight:500;font-size:14px;color:var(--ink3);text-align:right;padding:10px 12px;border-bottom:2px solid var(--ink)}
 .t td{padding:12px;border-bottom:1px solid var(--hair);text-align:right}
 .t th:first-child,.t td:first-child{text-align:left;padding-left:0}
 .t td.k{font-weight:600}
 .t td.txt{text-align:left;color:var(--ink2);font-size:14.5px;max-width:42ch}
-.note{font-size:13px;color:var(--ink3);margin-top:14px;max-width:80ch}
+.note{font-size:14px;color:var(--ink3);margin-top:14px;max-width:80ch}
 .rules{counter-reset:r;list-style:none;margin-top:22px;border-top:2px solid var(--ink)}
 .rules li{display:grid;grid-template-columns:44px 210px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
 .rules li::before{counter-increment:r;content:counter(r);color:var(--ink3);font-weight:600}
@@ -40,13 +40,13 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 @media (max-width:1060px){.page{grid-template-columns:1fr;gap:0}.toc{display:none}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--hair)}.dl2{grid-template-columns:1fr}.rules li{grid-template-columns:30px 1fr}.rules li span{grid-column:2}.t{font-size:14px}.t td,.t th{padding:10px 6px}.scroll{overflow-x:auto}}
 .heat{border-collapse:separate;border-spacing:3px;margin-top:26px;font-size:14.5px}
 .heat caption{caption-side:top;text-align:left;color:var(--ink2);font-size:14px;padding-bottom:8px}
-.heat th{font-weight:500;color:var(--ink3);font-size:13px;padding:6px 10px;text-align:center}
+.heat th{font-weight:500;color:var(--ink3);font-size:14px;padding:6px 10px;text-align:center}
 .heat tbody th{text-align:right}
 .heat td{width:84px;height:44px;text-align:center;font-weight:600}
 .heat td.ch{outline:2px solid #0B1736;outline-offset:-2px}
 </style>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="canonical" href="https://themarketbriefdaily.com/quant/gotobi.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Gotobi USD/JPY | The Market Brief Daily"><meta property="og:description" content="Gotobi USD/JPY: a Tokyo payment-day calendar effect, backtested over 554 trades, tested against placebo calendars and now paper traded."><meta property="og:url" content="https://themarketbriefdaily.com/quant/gotobi.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=24" defer></script></head>
+<link rel="canonical" href="https://themarketbriefdaily.com/quant/gotobi.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="Gotobi USD/JPY | The Market Brief Daily"><meta property="og:description" content="Gotobi USD/JPY: a Tokyo payment-day calendar effect, backtested over 554 trades, tested against placebo calendars and now paper traded."><meta property="og:url" content="https://themarketbriefdaily.com/quant/gotobi.html"><meta property="og:image" content="https://themarketbriefdaily.com/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><script src="/assets/nav.js?v=25" defer></script></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
@@ -58,7 +58,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 
 <main id="main">
 <div class="phead"><img src="/assets/images/tower-bridge-night.jpg" alt="Tower Bridge at night">
- <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/projects.html#strategies">Strategies</a> / Gotobi</div><h1>Gotobi USD/JPY</h1><p>A calendar effect around the Tokyo fixing on Japanese payment days. Backtested over 554 trades from 2019, tested against 10,000 placebo calendars, and paper traded since 25 November 2026.</p></div></div>
+ <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/projects.html#strategies">Projects</a> / Gotobi</div><h1>Gotobi USD/JPY</h1><p>A calendar effect around the Tokyo fixing on Japanese payment days. Backtested over 554 trades from 2019, tested against 10,000 placebo calendars, and paper traded since 25 November 2026.</p></div></div>
 
 <div class="sec"><div class="wrap page">
 <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#rule">The rule</a><a href="#backtest">Backtest</a><a href="#evidence">Statistical tests</a><a href="#anatomy">Where it comes from</a><a href="#costs">Costs</a><a href="#paper">Paper trading</a><a href="#limits">Limitations</a></nav>
@@ -141,7 +141,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 <nav class="nextup" aria-label="More projects"><div class="wrap"><a href="/quant/v5c.html"><span>Previous</span><b>v5c strategy</b></a><a href="/projects.html"><span>Back to</span><b>All projects</b></a></div></nav>
 <div class="split" id="institutional">
  <div class="ph"><img src="/assets/images/glass-tower.jpg" alt="Office floors lit at night in a glass tower" loading="lazy"></div>
- <div class="tx"><h2>Trade data</h2><p>Email me for the write-up and the trade log.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=Gotobi%20write-up%20request" style="margin-top:28px">Request access</a></div>
+ <div class="tx"><h2>Trade data</h2><p>Email me for the write-up and the trade log.</p><a class="btn" href="mailto:karlo.weeks@gmail.com?subject=Gotobi%20write-up%20request" style="margin-top:28px">Email me</a></div>
 </div>
 </main>
 <footer><div class="wrap">
@@ -167,7 +167,7 @@ function cdraw(){const W=Math.max(280,cp.clientWidth),H=W<560?240:320,R=W<560?70
  [0,200,400,600,800,1000].filter(v=>v<=mx+50).forEach(v=>{cs.appendChild(el('line',{x1:0,x2:W-R,y1:Y(v),y2:Y(v),stroke:v?'#E6E9F5':'#9BA3BF'}));const t=el('text',{x:0,y:Y(v)-6,class:'ax'});t.textContent=v+' pips';cs.appendChild(t)});
  [...new Set(C.d.map(x=>x.slice(0,4)))].forEach((y,k)=>{const i=C.d.findIndex(x=>x.startsWith(y));if(W<560&&k%2)return;const t=el('text',{x:X(i),y:H-6,class:'ax','text-anchor':k?'middle':'start'});t.textContent=y;cs.appendChild(t)});
  const p=C.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');cs.appendChild(el('path',{d:p+'L'+X(n-1)+' '+Y(0)+'L0 '+Y(0)+'Z',fill:GC,'fill-opacity':.08}));cs.appendChild(el('path',{d:p,fill:'none',stroke:GC,'stroke-width':2}));
- const lb=el('text',{x:W-R+10,y:Y(C.v[n-1])+4,style:'font:600 13px var(--sans);fill:#0B1736'});lb.textContent='+'+Math.round(C.v[n-1])+' pips';cs.appendChild(lb);
+ const lb=el('text',{x:W-R+10,y:Y(C.v[n-1])+4,style:'font:600 14px var(--sans);fill:#0B1736'});lb.textContent='+'+Math.round(C.v[n-1])+' pips';cs.appendChild(lb);
  const cl=el('line',{y1:T,y2:H-B,stroke:'#0B1736','stroke-opacity':.3,opacity:0}),m=el('circle',{r:4,fill:GC,stroke:'#fff','stroke-width':2,opacity:0});cs.append(cl,m);
  CV={n,R,show(i){const on=i>=0;[cl,m].forEach(e=>e.setAttribute('opacity',on?1:0));ct.style.opacity=on?1:0;if(!on)return;const x=X(i);cl.setAttribute('x1',x);cl.setAttribute('x2',x);m.setAttribute('cx',x);m.setAttribute('cy',Y(C.v[i]));
   const d=i?(C.v[i]-C.v[i-1]):C.v[0];tipRows(ct,'Trade '+(i+1)+', '+fmt(C.d[i]),[['cumulative',GC,(C.v[i]>0?'+':'')+C.v[i].toFixed(0)+' pips'],['this trade','#9BA3BF',(d>0?'+':'')+d.toFixed(1)+' pips']]);place(ct,x,W)}}}
