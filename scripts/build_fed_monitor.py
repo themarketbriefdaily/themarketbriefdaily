@@ -351,7 +351,8 @@ def main():
             traps[0] = old["traps"][0]
         out["kept"] = sorted(set(kept)) + ([] if ff else ["fedfunds", "balance"])
         out["keptFrom"] = old.get("keptFrom") if old.get("kept") else old.get("asOf")
-        out["source"] = "Bureau of Labor Statistics, US Treasury and Cboe, with earlier figures from FRED"
+        if not ff:
+            out["source"] = "Bureau of Labor Statistics, US Treasury and Cboe, with earlier figures from FRED"
     missing = [i["key"] for i in ind if i.get("missing")]
     if len(missing) > 6:
         print("Too many series failed; keeping the previous file.", missing)
