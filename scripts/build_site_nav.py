@@ -6,20 +6,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ("_build", "outputs", "logs", "docs", "dataold", "hub-strategies", "assets", "scripts", "config", "node_modules")
-V = "28"
+V = "29"
 NAV = [("Portfolio", "/portfolio.html"), ("Newsletter", "/newsletter.html"), ("Projects", "/projects.html"), ("Learn", "/learn.html"), ("Course", "/course.html"), ("About", "/about.html")]
 FOOT = [
     ("Explore", [("/portfolio.html", "My portfolio"), ("/commentary.html", "Market commentary"), ("/newsletter.html", "Newsletter"), ("/projects.html", "Projects"), ("/learn.html", "Learn"), ("/course.html", "Course"), ("/about.html", "About Karlo")]),
-    ("Useful", [("/what-the-price-assumes.html", "What the price assumes"), ("/methodology.html", "How I test ideas"), ("/fed-monitor.html", "Fed monitor"), ("/glossary.html", "Glossary"), ("/tools/dcf.html", "DCF calculator"), ("/tracker.html", "Portfolio tracker")]),
+    ("Useful", [("/what-the-price-assumes.html", "What the price assumes"), ("/methodology.html", "How I test ideas"), ("/fed-monitor.html", "Fed monitor"), ("/market-simulation.html", "Market simulation"), ("/glossary.html", "Glossary"), ("/tools/dcf.html", "DCF calculator"), ("/tracker.html", "Portfolio tracker")]),
     ("Contact", [("mailto:karlo.weeks@gmail.com", "Email"), ("https://www.linkedin.com/in/karloweeks/", "LinkedIn"), ("/disclaimer.html", "Disclaimer"), ("/disclaimer.html#privacy", "Privacy")]),
 ]
 SEQ = [("project-transmedics.html", "TransMedics"), ("project-nvidia.html", "Nvidia"), ("project-staples.html", "Consumer staples"), ("project-shell.html", "Shell"), ("project-unilever.html", "Unilever"), ("project-harbour.html", "Project Harbour"),
        ("project-tracker.html", "Portfolio tracker"), ("project-regimes.html", "Equity-bond correlation"), ("quant/v5c.html", "v5c strategy"), ("quant/gotobi.html", "Gotobi strategy")]
 
+MARK = ('<svg class="mk" width="32" height="27" viewBox="-1 1 50 41" aria-hidden="true"><path class="m2" d="M23 27L36 6L45 38" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
+        '<path class="m1" d="M3 38L12 15L23 27" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>')
+
 
 def section(f):
     if f == "course.html": return "Course"
-    if f.startswith(("courses/", "tools/", "learn", "glossary", "fed-monitor")): return "Learn"
+    if f.startswith(("courses/", "tools/", "learn", "glossary", "fed-monitor", "market-simulation")): return "Learn"
     if f == "portfolio.html" or f.startswith("commentary"): return "Portfolio"
     if f in ("tracker.html", "what-the-price-assumes.html"): return "Learn"
     if f == "newsletter.html" or f.startswith("posts/"): return "Newsletter"
@@ -31,14 +34,14 @@ def section(f):
 def header(f):
     sec = section(f)
     links = "".join(f'<a href="{h}"' + (' class="cr"' if n == "Course" else "") + (' aria-current="page"' if "/" + f == h else ' aria-current="true"' if n == sec else "") + f'>{n}</a>' for n, h in NAV)
-    return ('<header class="hdr"><div class="wrap">\n <a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>\n'
+    return ('<header class="hdr"><div class="wrap">\n <a class="brand" href="/">' + MARK + '<span>The Market Brief Daily</span></a>\n'
             ' <a class="mcr" href="/course.html">Course</a>\n <button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>\n'
             ' <nav class="menu" id="menu" aria-label="Main">' + links + '<a class="sr" href="/search.html">Search</a></nav>\n</div></header>')
 
 
 def footer():
     cols = "".join(f'\n  <div><p class="fh">{t}</p><ul>' + "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in ls) + "</ul></div>" for t, ls in FOOT)
-    return ('<footer><div class="wrap">\n <div class="top four">\n  <div><a class="brand" href="/"><i aria-hidden="true"></i>The Market Brief Daily</a>'
+    return ('<footer><div class="wrap">\n <div class="top four">\n  <div><a class="brand" href="/">' + MARK + '<span>The Market Brief Daily</span></a>'
             '<p>Investment research by Karlo Weeks.</p></div>' + cols +
             '\n </div>\n <div class="legal">© 2026 The Market Brief Daily. For information and education only. Nothing here is advice or a recommendation to buy or sell. '
             'Investments can fall as well as rise. Backtested results are hypothetical. No client money is managed.</div>\n</div></footer>')
@@ -68,6 +71,7 @@ def main():
         s = re.sub(r'<header class="hdr">.*?</header>', lambda m: header(f), s, count=1, flags=re.S)
         s = re.sub(r'<footer><div class="wrap">.*?</footer>', lambda m: footer(), s, count=1, flags=re.S)
         s = re.sub(r"mbd\.css\?v=\d+", f"mbd.css?v={V}", s)
+        s = re.sub(r"<body[^>]*>", lambda m: re.sub(r'\s*data-s="[^"]*"', "", m[0])[:-1] + f' data-s="{section(f) or "Home"}">', s, count=1)
         s = re.sub(r'\s*<script src="/assets/nav\.js[^>]*></script>', "", s)
         if 'class="hdr"' in s and f != "course.html": s = s.replace("</head>", f'<script src="/assets/nav.js?v={V}" defer></script></head>', 1)
         if 'id="main"' not in s: s = re.sub(r'<main(?![^>]*\bid=)', '<main id="main"', s, count=1)  # skip link target

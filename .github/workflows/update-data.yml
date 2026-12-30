@@ -56,11 +56,15 @@ jobs:
         continue-on-error: true
         run: python scripts/build_profits.py
 
+      - name: Refresh the home page data
+        continue-on-error: true
+        run: python scripts/build_home.py data
+
       - name: Commit updated data
         run: |
           git config user.name  "tmbd-data-bot"
           git config user.email "actions@github.com"
-          git add data/ticker.json data/macro.json data/funds-history.json data/fed-monitor.json data/track-record.json data/px data/profits.json
+          git add data/ticker.json data/macro.json data/funds-history.json data/fed-monitor.json data/track-record.json data/px data/profits.json data/home.json
           if git diff --cached --quiet; then
             echo "No data changes."
           else

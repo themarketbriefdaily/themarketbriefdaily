@@ -5,12 +5,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/covers"
-W, H, G, B, P, S, M, Q = 800, 400, "#8C9DFF", "#FF9478", "#F3F5FC", "#FFD447", "#46549E", "#C4CCF2"
-FONT = base64.b64encode((ROOT / "assets/fonts/schibsted-cover.woff2").read_bytes()).decode()  # an <img> SVG can't use the page's font
+W, H, G, B, P, S, M, Q = 800, 400, "#8C9DFF", "#FF9478", "#F3F5FC", "#FFD23F", "#46549E", "#C4CCF2"
+FONT = base64.b64encode((ROOT / "assets/fonts/instrument-cover.woff2").read_bytes()).decode()  # an <img> SVG can't use the page's font
 
 
 def txt(x, y, s, fill=Q, size=28, anchor="start"): return f'<text x="{x:.0f}" y="{y:.0f}" fill="{fill}" font-size="{size}" text-anchor="{anchor}">{escape(str(s))}</text>'
-def svg(name, title, body): (OUT / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><style>@font-face{{font-family:c;src:url(data:font/woff2;base64,{FONT})}}text{{font-family:c,sans-serif;font-weight:600;letter-spacing:-.01em}}</style><rect width="{W}" height="{H}" fill="#0B1736"/>{txt(40, 62, title, P, 31)}{body}</svg>', encoding="utf-8")
+def svg(name, title, body): (OUT / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><style>@font-face{{font-family:c;src:url(data:font/woff2;base64,{FONT})}}text{{font-family:c,sans-serif;font-weight:600;letter-spacing:-.01em}}</style><rect width="{W}" height="{H}" fill="#0B1638"/>{txt(40, 62, title, P, 31)}{body}</svg>', encoding="utf-8")
 def path(xs, ys): return "".join(f"{'L' if i else 'M'}{x:.1f} {y:.1f}" for i, (x, y) in enumerate(zip(xs, ys)))
 
 
@@ -36,7 +36,7 @@ def bars(name, title, vals, labels, fmt, hot, line=None):
         cx = 40 + (i + .5) * s; c = S if i == hot else M
         b += f'<rect x="{cx - s * .39:.1f}" y="{Y(v):.1f}" width="{s * .78:.1f}" height="{340 - Y(v):.1f}" fill="{c}"/>'
         inside = line and 340 - Y(v) > 60   # keeps the figures clear of the dashed line
-        b += txt(cx, 322 if inside else Y(v) - 12, fmt(v), ("#0B1736" if i == hot else P) if inside else (S if i == hot else P), 28, "middle") + txt(cx, 380, l, P if i == hot else Q, 25 if max(map(len, labels)) * 13.5 < s else 21, "middle")
+        b += txt(cx, 322 if inside else Y(v) - 12, fmt(v), ("#0B1638" if i == hot else P) if inside else (S if i == hot else P), 28, "middle") + txt(cx, 380, l, P if i == hot else Q, 25 if max(map(len, labels)) * 13.5 < s else 21, "middle")
     if line: b += f'<path d="M40 {Y(line[0]):.1f}H760" stroke="{B}" stroke-width="3" stroke-dasharray="9 8"/>' + txt(40, Y(line[0]) - 14, line[1], B, 27)
     svg(name, title, b)
 

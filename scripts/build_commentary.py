@@ -68,7 +68,7 @@ def rows(cs):
 def head(title, desc, path):
     t, d = esc(title), esc(desc)
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{t} | The Market Brief Daily</title>\n'
-            f'<meta name="description" content="{d}">\n<link rel="preload" href="/assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/mbd.css?v=1">\n<link rel="icon" href="/assets/favicon.svg">\n'
+            f'<meta name="description" content="{d}">\n<link rel="preload" href="/assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/mbd.css?v=1">\n<link rel="icon" href="/assets/favicon.svg">\n'
             f'<link rel="canonical" href="{SITE}{path}"><meta property="og:type" content="article"><meta property="og:site_name" content="The Market Brief Daily"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}">'
             f'<meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>\n'
             '<body>\n<a class="vh skip" href="#main">Skip to content</a>\n<header class="hdr"></header>\n\n<main id="main">')
