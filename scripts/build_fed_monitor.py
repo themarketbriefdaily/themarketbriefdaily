@@ -225,9 +225,9 @@ def main():
     bs_dir, bs_chg = None, None
     if bs:
         for weeks in (13, 26):
-            old = at_or_before(bs, shift(bs[-1][0], days=7 * weeks))
-            if old:
-                bs_chg = round((bs[-1][1] / old[1] - 1) * 100, 2)
+            then = at_or_before(bs, shift(bs[-1][0], days=7 * weeks))
+            if then:
+                bs_chg = round((bs[-1][1] / then[1] - 1) * 100, 2)
                 if abs(bs_chg) >= 0.25 or weeks == 26:
                     bs_dir = "rising" if bs_chg > 0 else "falling"
                     bs_weeks = weeks
